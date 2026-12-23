@@ -987,6 +987,7 @@ body.sim-on .tabs{position:static}
 .lector .sub,.lector .lead{text-align:justify;text-wrap:pretty}
 .placeholder{max-width:none}
 @media (max-width:560px){:where(.main, .lector) :where(p, li){text-align:left;hyphens:auto;-webkit-hyphens:auto}.apunte :where(p, li, .callout){text-align:justify}}
+.angosto{text-align:left!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2029,3 +2030,11 @@ if(window.Nube&&Nube.noLeidos())setTimeout(()=>toast(`Tienes ${Nube.noLeidos()} 
 <script src="js/sim/sql-wasm.js"></script>
 <script src="js/sim/simulador.js"></script>
 <script src="js/nube.js"></script>
+
+<script>
+/* Justificado solo donde la línea es ancha; en columnas angostas se alinea a la izquierda para evitar huecos */
+(function(){const SEL=".main p,.main li,.lector p,.lector li,.ra-head h3";let t;
+ function ajustar(){document.querySelectorAll(SEL).forEach(e=>{const w=e.clientWidth;if(w)e.classList.toggle("angosto",w<430)})}
+ function pronto(){clearTimeout(t);t=setTimeout(ajustar,60)}
+ new MutationObserver(pronto).observe(document.body,{childList:true,subtree:true});addEventListener("resize",pronto);addEventListener("load",ajustar)})();
+</script>
