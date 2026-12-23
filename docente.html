@@ -170,6 +170,7 @@ a.arch{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellips
     <button role="tab" aria-selected="false" data-vista="contenido"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V4.5M8 7h8M8 11h6"/></svg>Contenido y fechas</button>
     <hr>
     <button role="tab" aria-selected="false" data-vista="reportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>Reporte de situación</button>
+    <button role="tab" aria-selected="false" data-vista="tareas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg>Tareas</button>
     <button role="tab" aria-selected="false" data-vista="avisos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>Avisos</button>
     <button role="tab" aria-selected="false" data-vista="grupos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Grupos y ciclos</button>
   </nav>
@@ -216,7 +217,7 @@ function nomTema(id) {
 }
 const ICO_ARCH = { img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>' };
 const icoArch = r => `<svg aria-hidden="true" viewBox="0 0 24 24" class="ico">${ICO_ARCH[Visor.tipo(r)] || '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'}</svg>`;
-const nomRef = e => e.tipo === "practica" ? `Práctica ${e.ref} · ${(PRACTICAS.find(p => String(p.n) === e.ref) || {}).nombre || ""}` : nomTema(e.ref);
+const nomRef = e => e.tipo === "tarea" ? `Tarea · ${((D.tareas || []).find(t => String(t.id) === e.ref) || {}).titulo || "(borrada)"}` : e.tipo === "practica" ? `Práctica ${e.ref} · ${(PRACTICAS.find(p => String(p.n) === e.ref) || {}).nombre || ""}` : nomTema(e.ref);
 const nombreLista = a => [a.ap_paterno, a.ap_materno, a.nombres].filter(Boolean).join(" ");
 const orden = (x, y) => (x.ap_paterno + " " + x.ap_materno + " " + x.nombres).localeCompare(y.ap_paterno + " " + y.ap_materno + " " + y.nombres, "es");
 function csv(nombre, filas) {
@@ -224,7 +225,7 @@ function csv(nombre, filas) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/csv" })); a.download = nombre; a.click();
 }
 
-let vista = "hoy", D = { programacion: [], grupos: [], alumnos: [], vistos: [], intentos: [], entregas: [], presencia: [], conexiones: [], notas: [], avisos: [], leidos: [], asistencia: [], feed: [], participacion: [] };
+let vista = "hoy", D = { tareas: [], programacion: [], grupos: [], alumnos: [], vistos: [], intentos: [], entregas: [], presencia: [], conexiones: [], notas: [], avisos: [], leidos: [], asistencia: [], feed: [], participacion: [] };
 let raPart = "";
 let fechaLista = hoyISO(), soloPend = true;
 
@@ -256,7 +257,8 @@ function filtrados() {
   return D.alumnos.filter(a => ids.has(a.grupo_id) && (!g || String(a.grupo_id) === g) && (!q || (a.nombre + " " + (a.matricula || "")).toLowerCase().includes(q))).sort(orden);
 }
 const de = (lista, id) => lista.filter(x => x.user_id === id);
-const datosDe = id => ({ intentos: de(D.intentos, id), entregas: de(D.entregas, id), participacion: de(D.participacion, id) });
+const tareasDeAl = id => { const a = D.alumnos.find(x => x.id === id) || {}; return (D.tareas || []).filter(t => !t.grupo_id || t.grupo_id === a.grupo_id); };
+const datosDe = id => ({ intentos: de(D.intentos, id), entregas: de(D.entregas, id), participacion: de(D.participacion, id), tareas: tareasDeAl(id) });
 const claveGrupo = id => (D.grupos.find(g => g.id === id) || {}).clave || "—";
 const enLinea = id => { const p = D.presencia.find(x => x.user_id === id); return p && Date.now() - new Date(p.ultimo) < 150000 ? p : null; };
 
@@ -363,7 +365,7 @@ function pendientes(v, al) {
   const ra = raEnCurso(ids), riesgo = al.map(a => ({ a, x: alertas(a).filter(c => c[0] === "rojo") })).filter(f => f.x.length);
   if (!pc.some(e => e.id === pendSel)) pendSel = pc.length ? pc[0].id : null;
   const e = pc.find(x => x.id === pendSel), a = e ? nom[e.user_id] || {} : null;
-  const tipo = e => e.tipo === "ejercicios" ? "Ejercicios" : e.tipo === "evidencia" ? "Actividad de evaluación" : "Práctica";
+  const tipo = e => e.tipo === "tarea" ? "Tarea" : e.tipo === "ejercicios" ? "Ejercicios" : e.tipo === "evidencia" ? "Actividad de evaluación" : "Práctica";
   const rutas = e ? (e.archivo || "").split("\n").filter(Boolean) : [];
   v.innerHTML = `<div class="bandeja"><section class="card blista">
     <div class="bgrupo">POR CALIFICAR · ${pc.length}</div>
@@ -387,7 +389,7 @@ function pendientes(v, al) {
 
 /* ───────── Calificaciones: alumnos × temas / prácticas / actividades ───────── */
 let tipoCal = "temas", raCal = "";
-const TITULOS = { hoy: "Hoy", pendientes: "Pendientes", alumnos: "Alumnos", vivo: "En vivo", trabajos: "Calificaciones", asistencia: "Asistencia", boleta: "Boleta parcial", contenido: "Contenido y fechas", reportes: "Reporte de situación", entregas: "Historial de entregas", avisos: "Avisos", grupos: "Grupos y ciclos" };
+const TITULOS = { hoy: "Hoy", pendientes: "Pendientes", alumnos: "Alumnos", vivo: "En vivo", trabajos: "Calificaciones", asistencia: "Asistencia", boleta: "Boleta parcial", contenido: "Contenido y fechas", reportes: "Reporte de situación", entregas: "Historial de entregas", avisos: "Avisos", tareas: "Tareas", grupos: "Grupos y ciclos" };
 function trabajos(v, al) {
   const ras = TODOS_RA.filter(r => !raCal || r.code === raCal);
   let cols;
@@ -493,10 +495,10 @@ function pintar() {
   if ($("#drawer").hidden) drawerAl = null;
   registrar();
   if (!navigator.onLine) guardarCacheD();
-  $("#filtros").hidden = vista === "grupos" || vista === "avisos";
-  $("#seps").hidden = vista === "grupos" || vista === "avisos";
+  $("#filtros").hidden = vista === "grupos" || vista === "avisos" || vista === "tareas";
+  $("#seps").hidden = vista === "grupos" || vista === "avisos" || vista === "tareas";
   const g = $("#grupo").value ? " · Grupo " + claveGrupo(+$("#grupo").value) : "";
-  $("#titulo").textContent = (TITULOS[vista] || "") + (vista === "grupos" || vista === "avisos" ? "" : g); $("#subt").textContent = "";
+  $("#titulo").textContent = (TITULOS[vista] || "") + (vista === "grupos" || vista === "avisos" || vista === "tareas" ? "" : g); $("#subt").textContent = "";
   { const ids = new Set(filtrados().map(a => a.id)), np = porCalificar(ids).length, nv = filtrados().filter(a => enLinea(a.id)).length;
     $("#bd-pendientes").textContent = np || ""; $("#bd-vivo").textContent = nv || ""; }
   const v = $("#vista"), al = filtrados();
@@ -504,6 +506,7 @@ function pintar() {
   if (vista === "contenido") return contenido(v, al);
   if (vista === "grupos") return grupos(v);
   if (vista === "avisos") return avisos(v);
+  if (vista === "tareas") return tareasV(v);
   if (!D.alumnos.length) { v.innerHTML = `<p class="vacio card">Aún no hay alumnos registrados. Comparte la dirección de la plataforma para que creen su cuenta.</p>`; return; }
   if (vista === "hoy") return hoy(v, al);
   if (vista === "pendientes") return pendientes(v, al);
@@ -708,6 +711,40 @@ function reportes(v, al) {
   enlazarFilas(v);
 }
 
+
+/* ───────── Tareas: el docente las publica por R.A; los alumnos las suben y se califican en Pendientes ───────── */
+function tareasV(v) {
+  const gm = gruposMateria(), hoyS = new Date().toISOString().slice(0, 10);
+  const alDe = t => D.alumnos.filter(a => t.grupo_id ? a.grupo_id === t.grupo_id : gm.some(g => g.id === a.grupo_id));
+  v.innerHTML = `<form class="card form" id="fta"><h3 style="margin:0 0 4px">Nueva tarea</h3>
+    <p class="det" style="margin:0 0 8px">Las tareas de cada R.A valen 20 puntos de ese R.A (se promedian; la que no entreguen cuenta 0). Los alumnos las ven en su pestaña <b>Tareas</b> y suben fotos o archivos.</p>
+    <div class="row"><div><label for="ta-r">R.A</label><select id="ta-r" required>${TODOS_RA.map(r => `<option value="${r.code}">R.A ${r.code} · ${esc(r.nombre.split(",")[0].slice(0, 60))}</option>`).join("")}</select></div>
+    <div><label for="ta-g">Para</label><select id="ta-g"><option value="">Todos los grupos</option>${gm.map(g => `<option value="${g.id}">Grupo ${esc(g.clave)}</option>`).join("")}</select></div>
+    <div><label for="ta-l">Fecha límite</label><input id="ta-l" type="date"></div></div>
+    <label for="ta-t">Título</label><input id="ta-t" required maxlength="140" placeholder="Ej. Investiga tres SGBD y compáralos">
+    <label for="ta-x">Instrucciones</label><textarea id="ta-x" rows="3" placeholder="Qué deben hacer y qué deben subir (foto del cuaderno, PDF, archivo…)"></textarea>
+    <button class="btn" style="margin-top:10px">Publicar tarea</button></form>
+  <div class="card wrap">${D.tareas.length ? `<table><thead><tr><th>R.A</th><th>Tarea</th><th>Para</th><th>Límite</th><th class="n">Entregaron</th><th class="n">Por calificar</th><th></th></tr></thead><tbody>${[...D.tareas].sort((a, b) => a.ra.localeCompare(b.ra) || String(a.creado).localeCompare(String(b.creado))).map(t => {
+    const al = alDe(t), es = D.entregas.filter(e => e.tipo === "tarea" && e.ref === String(t.id)), quien = new Set(es.map(e => e.user_id));
+    const pend = [...quien].filter(u => calMasReciente(es.filter(e => e.user_id === u)) == null).length;
+    return `<tr><td>R.A ${esc(t.ra)}</td><td><b>${esc(t.titulo)}</b>${t.instrucciones ? `<span class="det" style="display:block;white-space:pre-wrap">${esc(t.instrucciones)}</span>` : ""}</td><td>${t.grupo_id ? "Grupo " + esc(claveGrupo(t.grupo_id)) : "Todos"}</td><td class="det">${t.limite ? fecha(t.limite + "T12:00") + (t.limite < hoyS ? " · vencida" : "") : "—"}</td><td class="n">${quien.size} de ${al.length}</td><td class="n">${pend ? `<b>${pend}</b>` : "0"}</td><td><button class="btn btn-ghost sm" data-tborrar="${t.id}">Borrar</button></td></tr>`;
+  }).join("")}</tbody></table>` : `<p class="vacio">Aún no has publicado tareas.</p>`}</div>
+  <p class="det">Para calificarlas entra a <b>Pendientes</b>: ahí aparecen con los archivos que subieron.</p>`;
+  $("#fta").onsubmit = async e => {
+    e.preventDefault();
+    const fila = { materia: MAT, ra: $("#ta-r").value, grupo_id: $("#ta-g").value ? +$("#ta-g").value : null, titulo: $("#ta-t").value.trim(), instrucciones: $("#ta-x").value.trim() || null, limite: $("#ta-l").value || null };
+    if (requiereRed("publicar tareas")) return;
+    const { data, error } = await sb.from("tareas").insert(fila).select().single();
+    if (error) return toast("No se pudo publicar la tarea.");
+    D.tareas.push(data); pintar(); toast("Tarea publicada. Los alumnos la verán en su pestaña Tareas.");
+  };
+  v.querySelectorAll("[data-tborrar]").forEach(b => b.onclick = async () => {
+    if (!confirm("¿Borrar esta tarea? Las entregas de los alumnos se conservan, pero ya no contarán en la boleta.")) return;
+    if (requiereRed("borrar tareas")) return;
+    await sb.from("tareas").delete().eq("id", +b.dataset.tborrar);
+    D.tareas = D.tareas.filter(t => t.id !== +b.dataset.tborrar); pintar();
+  });
+}
 function avisos(v) {
   v.innerHTML = `<form class="card form" id="fav"><h3 style="margin:0 0 4px">Nuevo aviso</h3>
     <div class="row"><div><label for="av-t">Título</label><input id="av-t" required maxlength="120"></div>
@@ -884,7 +921,7 @@ async function cargarVivo() {
   D.presencia = p; D.conexiones = c; D.feed = f.data || [];
 }
 async function cargar() {
-  const [ci, g, cs, p, v, i, e, n, av, le, pa, rp, pg] = await Promise.all([
+  const [ci, g, cs, p, v, i, e, n, av, le, pa, rp, pg, ta] = await Promise.all([
     todo("clave, activo, creado", "ciclos", q => q.order("creado")),
     todo("id, ciclo, clave, semestre", "grupos"),
     todo("grupo_id, materia", "clases"),
@@ -898,8 +935,9 @@ async function cargar() {
     todo("user_id, ra, calificacion, tareas", "participacion", q => q.eq("materia", MAT)),
     todo("user_id, lote, datos, mensaje, creado", "reportes", q => q.eq("materia", MAT).order("creado", { ascending: false })),
     todo("grupo_id, tipo, ref, estado, limite", "programacion", q => q.eq("materia", MAT)),
+    todo("id, ra, grupo_id, titulo, instrucciones, limite, creado", "tareas", q => q.eq("materia", MAT).order("creado")),
   ]);
-  Object.assign(D, { ciclos: ci, grupos: g, clases: cs, alumnos: p, vistos: v, intentos: i, entregas: e, notas: n, avisos: av, leidos: le, participacion: pa, reportes: rp, programacion: pg });
+  Object.assign(D, { ciclos: ci, grupos: g, clases: cs, alumnos: p, vistos: v, intentos: i, entregas: e, notas: n, avisos: av, leidos: le, participacion: pa, reportes: rp, programacion: pg, tareas: ta });
   await Promise.all([cargarVivo(), cargarAsistencia()]);
   guardarCacheD();
 }

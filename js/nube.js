@@ -11,7 +11,7 @@
 
   const N = window.Nube = {
     demo, soloLectura: false,
-    datos: { intentos: [], entregas: [], participacion: [] },
+    datos: { intentos: [], entregas: [], participacion: [], tareas: [] },
     avisos: [], leidos: new Set(), notas: [], reporte: null, programacion: [],   // programacion: apertura y fechas límite del grupo
     noLeidos() { return this.avisos.filter(a => !this.leidos.has(a.id)).length; },
   };
@@ -93,7 +93,7 @@
     if (!activo()) { N.datos.entregas.push(reg); return true; }
     const archivos = file instanceof HTMLFormElement
       ? [...file.querySelectorAll("input[type=file]")].map(i => i.files[0]).filter(Boolean)
-      : file ? [file] : [];
+      : Array.isArray(file) ? file.filter(Boolean) : file ? [file] : [];
     if (archivos.length && !navigator.onLine) { alert("Necesitas internet para subir archivos. Tu trabajo no se envió; vuelve a intentarlo cuando regrese la conexión."); return false; }
     const rutas = [];
     for (const f of archivos) { const r = await subir(tipo, ref, f); if (!r) return false; rutas.push(r); }
@@ -132,18 +132,20 @@
       q,
       sb.from("avisos_leidos").select("aviso_id").eq("user_id", uid),
       sb.from("notas").select("id, texto, materia, creado").eq("user_id", uid).eq("visible_alumno", true).order("creado", { ascending: false }),
-      sb.from("entregas").select("tipo, ref, puntos, calificacion, comentario, creado").eq("user_id", uid).eq("materia", M),
+      sb.from("entregas").select("tipo, ref, puntos, archivo, calificacion, comentario, creado").eq("user_id", uid).eq("materia", M),
       sb.from("participacion").select("ra, calificacion, tareas").eq("user_id", uid).eq("materia", M),
       sb.from("reportes").select("id, datos, mensaje, creado").eq("user_id", uid).eq("materia", M).order("creado", { ascending: false }).limit(1),
       sb.from("programacion").select("tipo, ref, estado, limite").eq("materia", M).eq("grupo_id", perfil.grupo_id || -1),
+      sb.from("tareas").select("id, ra, grupo_id, titulo, instrucciones, limite, creado").eq("materia", M).order("creado"),
     ].map(q => Promise.resolve(q).catch(e => ({ error: e }))));
     if (res.some(r => r.error && Cola.sinRed(r.error))) return false;
-    const [{ data: av }, { data: le }, { data: no }, { data: en }, { data: pa }, { data: rp }, { data: pg }] = res;
+    const [{ data: av }, { data: le }, { data: no }, { data: en }, { data: pa }, { data: rp }, { data: pg }, { data: ta }] = res;
     N.avisos = (av || []).filter(a => !a.materia || a.materia === M); N.leidos = new Set((le || []).map(x => x.aviso_id)); N.notas = (no || []).filter(n => !n.materia || n.materia === M);
     if (en) N.datos.entregas = en;
     if (pa) N.datos.participacion = pa;
     if (rp) N.reporte = rp[0] || null;
     if (pg) N.programacion = pg;
+    if (ta) N.datos.tareas = ta.filter(t => !t.grupo_id || t.grupo_id === perfil.grupo_id);
     return true;
   }
   const CACHE = "aula-cache-alumno-" + M;
@@ -154,6 +156,8 @@
     if (demo) {
       pintarPerfil({ nombre: "Alumno de prueba", grupo: "000", matricula: "demo" });
       N.avisos = [{ id: 1, titulo: "Bienvenidos a la plataforma", texto: "Aquí verás los avisos de tu docente.", creado: new Date().toISOString() }];
+      const en7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+      N.datos.tareas = [{ id: 1, ra: "1.1", titulo: "Ejemplo: investiga tres SGBD", instrucciones: "Busca tres sistemas gestores de bases de datos (uno libre, uno comercial y uno NoSQL). Escribe en tu cuaderno para qué sirve cada uno y toma foto de tu página.", limite: en7, creado: new Date().toISOString() }];
       botonSalir("Salir", () => { localStorage.removeItem(KEY); location.href = "index.html"; });
       arrancar(); return;
     }
@@ -190,7 +194,7 @@
       conRed = false;
       ({ perfil, tv, ints } = cache);
       N.avisos = cache.avisos || []; N.leidos = new Set(cache.leidos || []); N.notas = cache.notas || []; N.reporte = cache.reporte || null; N.programacion = cache.programacion || [];
-      N.datos.entregas = cache.entregas || []; N.datos.participacion = cache.participacion || [];
+      N.datos.entregas = cache.entregas || []; N.datos.participacion = cache.participacion || []; N.datos.tareas = cache.tareas || [];
     }
     window.AULA_SEXO = perfil.sexo || null;
     pintarPerfil({ nombre: perfil.nombre, matricula: perfil.matricula, grupo: perfil.grupos && perfil.grupos.clave });
@@ -204,7 +208,7 @@
         else localStorage.removeItem(KEY);
       }
     } catch (e) {}
-    if (!soloLectura && conRed) guardarCache({ uid, perfil, tv, ints, avisos: N.avisos, leidos: [...N.leidos], notas: N.notas, reporte: N.reporte, programacion: N.programacion, entregas: N.datos.entregas, participacion: N.datos.participacion });
+    if (!soloLectura && conRed) guardarCache({ uid, perfil, tv, ints, avisos: N.avisos, leidos: [...N.leidos], notas: N.notas, reporte: N.reporte, programacion: N.programacion, entregas: N.datos.entregas, participacion: N.datos.participacion, tareas: N.datos.tareas });
     if (soloLectura) {
       bandaLectura(perfil.nombre);
       botonSalir("Cerrar vista", () => { try { localStorage.removeItem(KEY); } catch (e) {} window.close(); location.href = "docente.html"; });

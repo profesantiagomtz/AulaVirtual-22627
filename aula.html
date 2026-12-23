@@ -83,7 +83,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn svg.i{width:16px;height:16px}
 
 /* Pestañas */
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:24px;padding:6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:24px;padding:6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4}
 .tab{background:none;border:0;border-radius:8px;padding:13px 16px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-weight:600;font-size:16px;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease)}
 .tab svg.i{width:20px;height:20px}
 .tab:hover{background:var(--accent-soft);color:var(--accent)}
@@ -998,6 +998,14 @@ body.sim-on .tabs{position:static}
 .placeholder{max-width:none}
 @media (max-width:560px){:where(.main, .lector) :where(p, li){text-align:left;hyphens:auto;-webkit-hyphens:auto}.apunte :where(p, li, .callout){text-align:justify}}
 .angosto{text-align:left!important}
+
+/* --- Tareas --- */
+.tareas-ra{margin-top:18px}
+.tarea-row{align-items:flex-start}
+.tarea-row .btn.sm{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.tarea-ins{white-space:pre-wrap;color:var(--fg)!important;margin:4px 0}
+.tarea-com{background:var(--hl);border-radius:6px;padding:4px 8px;margin-top:6px;color:var(--fg)!important}
+@media (max-width:560px){.tarea-row{flex-wrap:wrap}.tarea-row .btn.sm{width:100%;justify-content:center}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1050,6 +1058,7 @@ body.sim-on .tabs{position:static}
     <button class="tab" role="tab" data-tab="apuntes"><svg class="i"><use href="#i-book"/></svg>Apuntes y ejercicios</button>
     <button class="tab" role="tab" data-tab="practicas"><svg class="i"><use href="#i-flask"/></svg>Prácticas</button>
     <button class="tab" role="tab" data-tab="simulador"><svg class="i"><use href="#i-sliders"/></svg>Simulador</button>
+    <button class="tab" role="tab" data-tab="tareas"><svg class="i"><use href="#i-file"/></svg>Tareas<span class="badge num" id="badge-tareas" hidden></span></button>
     <button class="tab" role="tab" data-tab="boleta"><svg class="i"><use href="#i-check"/></svg>Boleta</button>
     <button class="tab" role="tab" data-tab="avisos"><svg class="i"><use href="#i-bookmark"/></svg>Avisos<span class="badge num" id="badge-avisos" hidden></span></button>
   </nav>
@@ -1081,7 +1090,7 @@ function tagLimite(d,hecho){if(!d)return "";const f=new Date(d+"T12:00").toLocal
 const LETRAS="ABCDEFG", KEY="aula-alumno-"+MATERIA.id;
 document.querySelectorAll("[data-materia]").forEach(el=>{const k=el.dataset.materia;el.textContent=k==="sub"?[MATERIA.clave,MATERIA.semestre,MATERIA.carrera].filter(Boolean).join(" · "):MATERIA[k]||el.textContent});
 document.title=MATERIA.nombre+" · Aula virtual";
-if(!MATERIA.simulador){const b=document.querySelector('[data-tab=simulador]');if(b)b.remove();document.querySelector(".tabs").style.gridTemplateColumns="repeat(4,minmax(0,1fr))"}
+if(!MATERIA.simulador){const b=document.querySelector('[data-tab=simulador]');if(b)b.remove();document.querySelector(".tabs").style.gridTemplateColumns="repeat(5,minmax(0,1fr))"}
 let tab="apuntes", unidad=1, abierto=null, consulta=0, leyendo=null;
 
 const $=s=>document.querySelector(s);
@@ -1116,7 +1125,7 @@ function pintarResume(){
 
 function pintarSide(){
   const side=$("#side");
-  if(tab==="simulador"||tab==="boleta"||tab==="avisos"){side.hidden=true;$("#body").classList.add("full");return}
+  if(tab==="simulador"||tab==="boleta"||tab==="avisos"||tab==="tareas"){side.hidden=true;$("#body").classList.add("full");return}
   side.hidden=false;$("#body").classList.remove("full");
   side.innerHTML=`<h2>Unidades <small>toca una para abrirla</small></h2>`+UNIDADES.map((u,ix)=>{
     const t=totalIncisos(u), v=vistosEn(u), [uc,us]=colU(u.n);
@@ -1227,6 +1236,39 @@ function vistaAvisos(){
   return `<div class="unit-head"><span class="u">De tu docente</span><h2>Avisos y mensajes</h2></div>
   <div class="avl" style="margin-top:12px">${items.length?items.map(a=>`<article class="av ${a.k==="nota"?"nota":!N.leidos.has(a.id)?"nuevo":""}">
     <h3>${a.k==="nota"?"Mensaje para ti":esc(a.titulo)}${a.k==="aviso"&&a.user_id?' <span class="pill pill-pend">Solo para ti</span>':""}</h3><p>${esc(a.texto)}</p><small>${fe(a.creado)}</small></article>`).join(""):`<div class="av"><p>Aún no hay avisos.</p></div>`}</div>`;
+}
+
+/* ===== Tareas: las publica el docente por R.A, el alumno sube fotos o archivos (valen 20 % del R.A) ===== */
+const tareasPend=()=>{const N=window.Nube;if(!N)return 0;return (N.datos.tareas||[]).filter(t=>!N.datos.entregas.some(e=>e.tipo==="tarea"&&e.ref===String(t.id))).length};
+function vistaTareas(){
+  const N=window.Nube||{datos:{tareas:[],entregas:[]}}, defs=N.datos.tareas||[];
+  const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const head=`<div class="unit-head"><span class="u">De tu docente · valen 20 puntos de cada R.A</span><h2>Tareas</h2></div>
+   <p style="margin:6px 0 14px;color:var(--muted)">Sube una foto clara de tu cuaderno o el archivo que se pida. Puedes subir varias fotos a la vez, y si te equivocas, sube una versión nueva: se califica la más reciente.</p>`;
+  if(!defs.length)return head+`<div class="placeholder">${ico("file")}Todavía no hay tareas. Cuando tu docente publique una, aparecerá aquí.</div>`;
+  return head+UNIDADES.flatMap(u=>u.ras.map(ra=>({u,ra}))).map(({u,ra})=>{
+    const ts=defs.filter(t=>t.ra===ra.code);if(!ts.length)return "";const [uc,us]=colU(u.n);
+    return `<section class="ra deco tareas-ra" style="--uc:${uc};--us:${us}"><span class="tape" aria-hidden="true"></span>
+      <div class="ra-head"><div class="ra-head-t"><span class="ra-code"><span class="ra-chip">R.A ${ra.code}</span> Unidad ${u.n}</span><h3><span class="ul">${esc(ra.nombre)}</span></h3></div></div>
+      <ol class="items">${ts.map(t=>{const es=N.datos.entregas.filter(e=>e.tipo==="tarea"&&e.ref===String(t.id)).sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
+        const ult=es[0], cal=calMasReciente(es), hecho=!!ult;
+        return `<li class="item${hecho?" done":""}"><div class="row tarea-row">
+          <span class="status" title="${hecho?"Entregada":"Pendiente"}">${hecho?ico("check"):""}</span>
+          <div class="open" style="cursor:default"><span class="t"><span class="lbl">${esc(t.titulo)}</span></span>
+            ${t.instrucciones?`<span class="s tarea-ins">${esc(t.instrucciones)}</span>`:""}
+            <span class="s">${tagLimite(t.limite,hecho)}${hecho?`<span class="tag ${cal!=null?"tag-cal":""} num">${cal!=null?"Calificación "+(+cal).toFixed(1):"Entregada · tu docente la revisará"}</span>`:""}${es.length>1?`<span class="tag">${es.length} versiones</span>`:""}</span>
+            ${ult&&ult.comentario?`<span class="s tarea-com"><b>Comentario:</b> ${esc(ult.comentario)}</span>`:""}
+          </div>
+          <button class="btn ${hecho?"btn-ghost":"btn-primary"} sm" data-tarea="${t.id}">${ico("down")}${hecho?"Subir otra versión":"Subir tarea"}</button>
+        </div></li>`}).join("")}</ol></section>`}).join("");
+}
+function enlazarTareas(){
+  document.querySelectorAll("[data-tarea]").forEach(b=>b.onclick=()=>{const inp=document.createElement("input");inp.type="file";inp.multiple=true;inp.accept="image/*,.pdf,.docx,.doc,.xlsx,.pptx,.txt,.sql,.zip,.accdb";
+    inp.onchange=async()=>{if(!inp.files.length)return;toast(`Subiendo ${inp.files.length===1?"tu tarea":inp.files.length+" archivos"}…`,"file");
+      const ok=window.Nube?await Nube.entrega("tarea",b.dataset.tarea,null,null,[...inp.files]):true;
+      if(!ok){toast("No se pudo subir. Revisa tu conexión e inténtalo de nuevo.","file");return}
+      toast("¡Tarea enviada! Tu docente la revisará.","check");const y=window.scrollY;render();window.scrollTo({top:y})};inp.click()});
+  const bd=document.getElementById("badge-tareas");if(bd){const n=tareasPend();bd.textContent=n||"";bd.hidden=!n}
 }
 function vistaPracticas(){
   const u=UNIDADES.find(x=>x.n===unidad), lista=PRACTICAS.filter(p=>p.u===unidad);
@@ -1988,7 +2030,7 @@ function render(){
   if(lee)$("#lector").innerHTML=vistaLector(leyendo);
   pintarResume();pintarSide();pintarBannerRep();
   $("#body").classList.toggle("sim-mode",tab==="simulador");document.body.classList.toggle("sim-on",tab==="simulador"&&!leyendo);
-  $("#main").innerHTML=tab==="apuntes"?vistaApuntes():tab==="practicas"?vistaPracticas():tab==="boleta"?vistaBoleta():tab==="avisos"?vistaAvisos():vistaSimulador();
+  $("#main").innerHTML=tab==="apuntes"?vistaApuntes():tab==="practicas"?vistaPracticas():tab==="boleta"?vistaBoleta():tab==="tareas"?vistaTareas():tab==="avisos"?vistaAvisos():vistaSimulador();
   if(tab==="simulador"&&typeof WBUI!=="undefined")WBUI.mount($("#wbHost"));
   {const hp=document.getElementById("wbHostP");if(hp&&typeof WBUI!=="undefined")WBUI.mount(hp)}
   {const n=window.Nube?Nube.noLeidos():0,b=$("#badge-avisos");if(b){b.hidden=!n;b.textContent=n}}
@@ -2038,6 +2080,7 @@ function render(){
   document.querySelectorAll("[data-apuntes]").forEach(b=>b.onclick=e=>{e.stopPropagation();CONTENIDO[b.dataset.apuntes]?verApuntes(b.dataset.apuntes):toast("Los apuntes de este tema todavía no están disponibles","file")});
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;abierto=null;render()});
+const _renderT=render;render=function(){_renderT.apply(this,arguments);enlazarTareas()};
 render();
 window.alCambiarNube=()=>{const y=window.scrollY;render();window.scrollTo({top:y})};
 if(window.Nube&&Nube.noLeidos())setTimeout(()=>toast(`Tienes ${Nube.noLeidos()} ${Nube.noLeidos()===1?"aviso nuevo":"avisos nuevos"}`,"bookmark"),600);

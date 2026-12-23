@@ -75,8 +75,8 @@ create table public.entregas (
   id bigint generated always as identity primary key,
   user_id uuid not null references public.perfiles(id) on delete cascade,
   materia text not null,
-  tipo text not null check (tipo in ('ejercicios','practica','evidencia')),
-  ref text not null,                       -- tema '1.1-3' o práctica '3'
+  tipo text not null check (tipo in ('ejercicios','practica','evidencia','tarea')),
+  ref text not null,                       -- tema '1.1-3', práctica '3' o id de la tarea
   respuestas jsonb,
   puntos numeric,
   archivo text,                            -- rutas en el bucket 'evidencias', una por línea
@@ -128,6 +128,18 @@ create table public.participacion (
   calificacion numeric check (calificacion between 0 and 10),   -- cuaderno completo, forrado y con apuntes
   tareas numeric check (tareas between 0 and 10),
   primary key (user_id, materia, ra)
+);
+
+-- Tareas que publica el docente por R.A (valen 20 % del R.A). Los alumnos las suben como entregas tipo 'tarea' (ref = id).
+create table public.tareas (
+  id bigint generated always as identity primary key,
+  materia text not null,
+  ra text not null,                                                 -- '1.1'
+  grupo_id bigint references public.grupos(id) on delete cascade,   -- null = todos los grupos
+  titulo text not null,
+  instrucciones text,
+  limite date,
+  creado timestamptz not null default now()
 );
 
 -- ───────────── Notas, avisos ─────────────
@@ -279,6 +291,7 @@ alter table public.asistencia enable row level security;
 alter table public.participacion enable row level security;
 alter table public.notas enable row level security;
 alter table public.reportes enable row level security;
+alter table public.tareas enable row level security;
 alter table public.avisos enable row level security;
 alter table public.avisos_leidos enable row level security;
 alter table public.programacion enable row level security;
@@ -324,6 +337,10 @@ create policy "docente publica reportes" on public.reportes for all using (publi
 
 create policy "ver notas" on public.notas for select using (public.es_docente() or (user_id = auth.uid() and visible_alumno));
 create policy "docente escribe notas" on public.notas for all using (public.es_docente()) with check (public.es_docente());
+
+create policy "ver tareas" on public.tareas for select using (
+  public.es_docente() or grupo_id is null or grupo_id = public.mi_grupo());
+create policy "docente publica tareas" on public.tareas for all using (public.es_docente()) with check (public.es_docente());
 
 create policy "ver avisos" on public.avisos for select using (
   public.es_docente() or user_id = auth.uid()

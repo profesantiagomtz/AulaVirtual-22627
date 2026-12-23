@@ -9,7 +9,7 @@ const SECS_AUTO=it=>it.tipo==="multi"||it.tipo==="selects";
 const TODOS_RA=UNIDADES.flatMap(u=>u.ras.map(r=>({...r,u:u.n})));
 function temasDeRA(ra){return ra.incisos.map((_,i)=>`${ra.code}-${i}`).filter(id=>CONTENIDO[id]&&typeof CONTENIDO[id]==="object"&&Array.isArray(CONTENIDO[id].ejercicios))}
 function actividadDeRA(ra){return `${ra.code}-${ra.incisos.length-1}`}
-/* datos = {intentos:[{tema,intento,aciertos,total}], entregas:[{tipo,ref,puntos,calificacion,creado}], participacion:[{ra,calificacion}]} de UN alumno */
+/* datos = {intentos:[{tema,intento,aciertos,total}], entregas:[{tipo,ref,puntos,calificacion,creado}], participacion:[{ra,calificacion,tareas}], tareas:[{id,ra,titulo,limite}] (las de su grupo)} de UN alumno */
 function calTemaDatos(id,datos){
   const c=CONTENIDO[id];if(!c||typeof c!=="object"||!Array.isArray(c.ejercicios))return null;
   const ints=datos.intentos.filter(i=>i.tema===id).sort((a,b)=>a.intento-b.intento);
@@ -30,7 +30,11 @@ function boletaDe(datos){
     const promPrac=pracs.length?pracs.reduce((a,p)=>a+(p.cal||0),0)/pracs.length:null;
     const actId=actividadDeRA(ra), actEs=datos.entregas.filter(e=>e.tipo==="evidencia"&&e.ref===actId);
     const act={entregada:actEs.length>0,cal:calMasReciente(actEs)};
-    const pa=part.find(x=>x.ra===ra.code), particip=pa&&pa.calificacion!=null?+pa.calificacion:null, tareas=pa&&pa.tareas!=null?+pa.tareas:null;
+    const pa=part.find(x=>x.ra===ra.code), particip=pa&&pa.calificacion!=null?+pa.calificacion:null;
+    /* Tareas: si el docente publicó tareas de este R.A, promedio de sus calificaciones (sin entregar = 0); si no, lo capturado a mano */
+    const defs=(datos.tareas||[]).filter(t=>t.ra===ra.code);
+    const tareasL=defs.map(t=>{const es=datos.entregas.filter(e=>e.tipo==="tarea"&&e.ref===String(t.id));return {id:t.id,titulo:t.titulo,limite:t.limite,entregada:es.length>0,cal:calMasReciente(es)}});
+    const tareas=defs.length?(tareasL.some(t=>t.entregada)?tareasL.reduce((a,t)=>a+(t.cal||0),0)/tareasL.length:null):(pa&&pa.tareas!=null?+pa.tareas:null);
     const partes=[promTemas,promPrac].filter((x,i)=>i===0?temas.length:pracs.length);
     const promPlat=partes.length?partes.reduce((a,x)=>a+(x||0),0)/partes.length:null;
     const w={actividad:PESO.actividad,plataforma:promPlat==null?0:PESO.plataforma,tareas:PESO.tareas,cuaderno:PESO.cuaderno};
@@ -39,7 +43,7 @@ function boletaDe(datos){
     const pts={actividad:(act.cal||0)*w.actividad/10,plataforma:(promPlat||0)*w.plataforma/10,tareas:(tareas||0)*w.tareas/10,cuaderno:(particip||0)*w.cuaderno/10};
     const cal=(pts.actividad+pts.plataforma+pts.tareas+pts.cuaderno)/tw*10;
     const pond=ra.incisos[ra.incisos.length-1][2].pond;
-    return {code:ra.code,u:ra.u,nombre:ra.nombre,pond,temas,promTemas,pracs,promPrac,promPlat,act,particip,cuaderno:particip,tareas,w,tw,pts,cal:Math.round(cal*10)/10};
+    return {code:ra.code,u:ra.u,nombre:ra.nombre,pond,temas,promTemas,pracs,promPrac,promPlat,act,particip,cuaderno:particip,tareas,tareasL,w,tw,pts,cal:Math.round(cal*10)/10};
   });
   const final=Math.round(ras.reduce((a,r)=>a+r.cal*r.pond,0)/ras.reduce((a,r)=>a+r.pond,0)*10)/10;
   return {ras,final};
@@ -57,6 +61,7 @@ function reporteDe(datos,hastaRA){
     r.temas.forEach(t=>{const nom=ra.incisos[+t.id.split("-")[1]][0];
       if(!t.k||!t.k.ej)faltan.push({tipo:"Ejercicios",ra:r.code,texto:`Ejercicios del tema «${nom}»`});
       if(!t.k||!t.k.qz)faltan.push({tipo:"Mini-evaluación",ra:r.code,texto:`Mini-evaluación del tema «${nom}»`});});
+    (r.tareasL||[]).forEach(t=>{if(!t.entregada)faltan.push({tipo:"Tarea",ra:r.code,texto:`Tarea: ${t.titulo}`});else if(t.cal==null)revisar.push(`Tarea: ${t.titulo}`)});
     r.pracs.forEach(p=>{if(!p.entregada)faltan.push({tipo:"Práctica",ra:r.code,texto:`Práctica ${p.n}: ${p.nombre}`});else if(p.cal==null)revisar.push(`Práctica ${p.n}`)});
     const act=ra.incisos[ra.incisos.length-1][0];
     if(!r.act.entregada)faltan.push({tipo:"Actividad de evaluación",ra:r.code,texto:`${act} (vale 60 % del R.A ${r.code})`});
