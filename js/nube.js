@@ -136,7 +136,7 @@
       sb.from("participacion").select("ra, calificacion, tareas").eq("user_id", uid).eq("materia", M),
       sb.from("reportes").select("id, datos, mensaje, creado").eq("user_id", uid).eq("materia", M).order("creado", { ascending: false }).limit(1),
       sb.from("programacion").select("tipo, ref, estado, limite").eq("materia", M).eq("grupo_id", perfil.grupo_id || -1),
-      sb.from("tareas").select("id, ra, grupo_id, titulo, instrucciones, limite, creado").eq("materia", M).order("creado"),
+      sb.from("tareas").select("id, ra, tema, grupo_id, titulo, instrucciones, limite, creado").eq("materia", M).order("creado"),
     ].map(q => Promise.resolve(q).catch(e => ({ error: e }))));
     if (res.some(r => r.error && Cola.sinRed(r.error))) return false;
     const [{ data: av }, { data: le }, { data: no }, { data: en }, { data: pa }, { data: rp }, { data: pg }, { data: ta }] = res;
@@ -157,7 +157,7 @@
       pintarPerfil({ nombre: "Alumno de prueba", grupo: "000", matricula: "demo" });
       N.avisos = [{ id: 1, titulo: "Bienvenidos a la plataforma", texto: "Aquí verás los avisos de tu docente.", creado: new Date().toISOString() }];
       const en7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
-      N.datos.tareas = (typeof TAREAS_SUGERIDAS !== "undefined" ? TAREAS_SUGERIDAS : []).filter(t => t.ra === "1.1" || t.ra === "1.2").map((t, i) => ({ id: i + 1, ra: t.ra, titulo: t.titulo, instrucciones: t.instrucciones, limite: en7, creado: new Date().toISOString() }));
+      N.datos.tareas = (typeof TAREAS_SUGERIDAS !== "undefined" ? TAREAS_SUGERIDAS : []).map((t, i) => ({ id: i + 1, ra: t.ra, titulo: t.titulo, instrucciones: t.instrucciones, limite: en7, creado: new Date().toISOString() }));
       botonSalir("Salir", () => { localStorage.removeItem(KEY); location.href = "index.html"; });
       arrancar(); return;
     }

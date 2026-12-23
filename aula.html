@@ -83,7 +83,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn svg.i{width:16px;height:16px}
 
 /* Pestañas */
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:24px;padding:6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:24px;padding:6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4}
 .tab{background:none;border:0;border-radius:8px;padding:13px 16px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-weight:600;font-size:16px;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease)}
 .tab svg.i{width:20px;height:20px}
 .tab:hover{background:var(--accent-soft);color:var(--accent)}
@@ -1023,6 +1023,18 @@ body.sim-on .tabs{position:static}
 .tarea-row .open{gap:2px}
 .tarea-row .open .lbl{font-size:16px}
 .ra.deco .ra-head h3{text-align:left!important;text-wrap:balance}
+
+.tarea-item>details>summary{list-style:none;cursor:pointer}
+.tarea-item>details>summary::-webkit-details-marker{display:none}
+.tarea-item{background:color-mix(in srgb,var(--uc,#1d4ea3) 5%,#fff)}
+.tarea-item .status{border-style:dashed}
+.tag-tarea{background:var(--uc,var(--accent));color:#fff;font-weight:700;margin-right:4px}
+.tarea-det{padding:0 20px 14px 58px;display:grid;gap:8px;justify-items:start}
+.tarea-det .tarea-box{width:100%;margin:0}
+.tarea-det .btn.sm{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px}
+.tarea-det .tarea-com{margin:0;background:var(--hl);border-radius:6px;padding:6px 10px}
+.tarea-item.bloq{opacity:.75}
+@media (max-width:560px){.tarea-det{padding:0 14px 14px}.tarea-det .btn.sm{width:100%;justify-content:center}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1075,7 +1087,6 @@ body.sim-on .tabs{position:static}
     <button class="tab" role="tab" data-tab="apuntes"><svg class="i"><use href="#i-book"/></svg>Apuntes y ejercicios</button>
     <button class="tab" role="tab" data-tab="practicas"><svg class="i"><use href="#i-flask"/></svg>Prácticas</button>
     <button class="tab" role="tab" data-tab="simulador"><svg class="i"><use href="#i-sliders"/></svg>Simulador</button>
-    <button class="tab" role="tab" data-tab="tareas"><svg class="i"><use href="#i-file"/></svg>Tareas<span class="badge num" id="badge-tareas" hidden></span></button>
     <button class="tab" role="tab" data-tab="boleta"><svg class="i"><use href="#i-check"/></svg>Boleta</button>
     <button class="tab" role="tab" data-tab="avisos"><svg class="i"><use href="#i-bookmark"/></svg>Avisos<span class="badge num" id="badge-avisos" hidden></span></button>
   </nav>
@@ -1107,7 +1118,7 @@ function tagLimite(d,hecho){if(!d)return "";const f=new Date(d+"T12:00").toLocal
 const LETRAS="ABCDEFG", KEY="aula-alumno-"+MATERIA.id;
 document.querySelectorAll("[data-materia]").forEach(el=>{const k=el.dataset.materia;el.textContent=k==="sub"?[MATERIA.clave,MATERIA.semestre,MATERIA.carrera].filter(Boolean).join(" · "):MATERIA[k]||el.textContent});
 document.title=MATERIA.nombre+" · Aula virtual";
-if(!MATERIA.simulador){const b=document.querySelector('[data-tab=simulador]');if(b)b.remove();document.querySelector(".tabs").style.gridTemplateColumns="repeat(5,minmax(0,1fr))"}
+if(!MATERIA.simulador){const b=document.querySelector('[data-tab=simulador]');if(b)b.remove();document.querySelector(".tabs").style.gridTemplateColumns="repeat(4,minmax(0,1fr))"}
 let tab="apuntes", unidad=1, abierto=null, consulta=0, leyendo=null;
 
 const $=s=>document.querySelector(s);
@@ -1291,13 +1302,39 @@ function vistaTareas(){
           <button class="btn ${hecho?"btn-ghost":"btn-primary"} sm" data-tarea="${t.id}">${ico("down")}${hecho?"Subir otra versión":"Subir tarea"}</button>
         </div></li>`}).join("")}</ol></section>`}).join("");
 }
+function temaDeTarea(t){if(t.tema!=null&&t.tema!=="")return +t.tema;const sug=(typeof TAREAS_SUGERIDAS!=="undefined"?TAREAS_SUGERIDAS:[]).find(x=>x.titulo===t.titulo&&x.ra===t.ra);const m=sug&&sug.tras.match(/Tema ([A-G])/);return m?"ABCDEFG".indexOf(m[1])+1:null}
+function itemTarea(t,ra){
+  const N=window.Nube, esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const tema=temaDeTarea(t), temaId=tema!=null?`${ra.code}-${tema}`:null, nomTema=tema!=null&&ra.incisos[tema]?`${letra(tema,ra.incisos.length)}${ra.incisos[tema][0]}`:"";
+  const listo=!temaId||st.visto.includes(temaId), abierta=listo||REVISION;
+  const es=N.datos.entregas.filter(e=>e.tipo==="tarea"&&e.ref===String(t.id)).sort((a,b)=>String(b.creado).localeCompare(String(a.creado)));
+  const ult=es[0], cal=calMasReciente(es), hecho=!!ult;
+  if(!abierta)return `<li class="item tarea-item bloq"><div class="row"><span class="status">${ico("lock")}</span><span class="open" style="cursor:default"><span class="t"><span class="lbl"><span class="tag tag-tarea">Tarea</span> ${esc(t.titulo)}</span></span><span class="s">Se abre cuando termines el tema «${esc(nomTema)}».</span></span></div></li>`;
+  return `<li class="item tarea-item${hecho?" done":""}"><details${hecho?"":" open"}><summary class="row">
+      <span class="status" title="${hecho?"Entregada":"Pendiente"}">${hecho?ico("check"):""}</span>
+      <span class="open"><span class="t"><span class="lbl"><span class="tag tag-tarea">Tarea</span> ${esc(t.titulo)}</span></span>
+      <span class="s">${tagLimite(t.limite,hecho)}${hecho?`<span class="tag ${cal!=null?"tag-cal":""} num">${cal!=null?"Calificación "+(+cal).toFixed(1):"Entregada · tu docente la revisará"}</span>`:""}${es.length>1?`<span class="tag">${es.length} versiones</span>`:""}${!listo&&REVISION?`<span class="tag">${ico("lock")} Modo revisión: el alumno la verá al terminar «${esc(nomTema)}»</span>`:""}</span></span>
+    </summary>
+    <div class="tarea-det">${ult&&ult.comentario?`<p class="tarea-com"><b>Comentario de tu docente:</b> ${esc(ult.comentario)}</p>`:""}
+      ${t.instrucciones?partesTarea(t.instrucciones,esc):""}
+      <button class="btn ${hecho?"btn-ghost":"btn-primary"} sm" data-tarea="${t.id}">${ico("down")}${hecho?"Subir otra versión":"Subir tarea"}</button></div></details></li>`}
 function enlazarTareas(){
+  const N=window.Nube;
+  if(N&&tab==="apuntes"&&!leyendo){
+    const u=UNIDADES.find(x=>x.n===unidad);
+    (u?u.ras:[]).forEach(ra=>{const ts=(N.datos.tareas||[]).filter(t=>t.ra===ra.code);if(!ts.length)return;
+      const ol=[...document.querySelectorAll(`#main [data-open^="${ra.code}-"]`)].map(b=>b.closest("ol"))[0];if(!ol)return;
+      ts.forEach(t=>{const tema=temaDeTarea(t);let ref=tema!=null?ol.querySelector(`[data-open="${ra.code}-${tema}"]`):null;ref=ref&&ref.closest("li");
+        const act=ol.querySelector(`[data-open="${ra.code}-${ra.incisos.length-1}"]`);
+        const html=itemTarea(t,ra);
+        if(ref){let pos=ref;while(pos.nextElementSibling&&pos.nextElementSibling.classList.contains("tarea-item"))pos=pos.nextElementSibling;pos.insertAdjacentHTML("afterend",html)}
+        else if(act)act.closest("li").insertAdjacentHTML("beforebegin",html);else ol.insertAdjacentHTML("beforeend",html)})});
+  }
   document.querySelectorAll("[data-tarea]").forEach(b=>b.onclick=()=>{const inp=document.createElement("input");inp.type="file";inp.multiple=true;inp.accept="image/*,.pdf,.docx,.doc,.xlsx,.pptx,.txt,.sql,.zip,.accdb";
     inp.onchange=async()=>{if(!inp.files.length)return;toast(`Subiendo ${inp.files.length===1?"tu tarea":inp.files.length+" archivos"}…`,"file");
       const ok=window.Nube?await Nube.entrega("tarea",b.dataset.tarea,null,null,[...inp.files]):true;
       if(!ok){toast("No se pudo subir. Revisa tu conexión e inténtalo de nuevo.","file");return}
       toast("¡Tarea enviada! Tu docente la revisará.","check");const y=window.scrollY;render();window.scrollTo({top:y})};inp.click()});
-  const bd=document.getElementById("badge-tareas");if(bd){const n=tareasPend();bd.textContent=n||"";bd.hidden=!n}
 }
 function vistaPracticas(){
   const u=UNIDADES.find(x=>x.n===unidad), lista=PRACTICAS.filter(p=>p.u===unidad);

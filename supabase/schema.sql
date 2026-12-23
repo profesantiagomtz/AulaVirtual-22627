@@ -135,6 +135,7 @@ create table public.tareas (
   id bigint generated always as identity primary key,
   materia text not null,
   ra text not null,                                                 -- '1.1'
+  tema int,                                                         -- inciso tras el que aparece (1 = tema A); se abre al terminar ese tema
   grupo_id bigint references public.grupos(id) on delete cascade,   -- null = todos los grupos
   titulo text not null,
   instrucciones text,
