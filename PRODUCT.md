@@ -7,14 +7,14 @@
 web
 
 ## Users
-- **Docente (Profe, Ing. Santiago Martínez González):** único docente; da varias materias del CONALEP (PT-B Informática) a varios grupos por ciclo. Usa el panel en su computadora, en el laboratorio durante la clase y en casa para calificar. Necesita ver y controlar todo: alumnos, ciclos, materias, contenido, ejercicios, prácticas, actividades de evaluación, asistencia, avance y alertas.
+- **Docente (Profe, Ing. Santiago Martínez González):** único docente; da varias materias (PT-B Informática) a varios grupos por ciclo. Usa el panel en su computadora, en el laboratorio durante la clase y en casa para calificar. Necesita ver y controlar todo: alumnos, ciclos, materias, contenido, ejercicios, prácticas, actividades de evaluación, asistencia, avance y alertas.
 - **Alumnos:** 4.º semestre; la mayoría solo tiene celular; en laboratorio usan computadoras compartidas donde no pueden instalar nada.
 
 ## Product Purpose
 Aula virtual personal del docente (no oficial de la escuela), alineada al programa oficial. El alumno estudia apuntes, contesta ejercicios y mini-evaluaciones, hace prácticas guiadas y entrega evidencias; el docente sigue el avance en tiempo real, califica, pasa lista y publica reportes de situación. Éxito: el docente sabe en segundos quién va bien, quién va en riesgo y qué tiene que calificar.
 
 ## Positioning
-Hecha a la medida del programa CONALEP de cada módulo (Unidad → R.A → temas → actividad de evaluación, ponderaciones oficiales) con la regla de calificación del docente calculada en vivo (R.A de 100 pts = actividad de evaluación 60 + ejercicios en la plataforma 15 + tareas 20 + cuaderno 5).
+Hecha a la medida del programa de cada módulo (Unidad → R.A → temas → actividad de evaluación, ponderaciones oficiales) con la regla de calificación del docente calculada en vivo (R.A de 100 pts = actividad de evaluación 60 + ejercicios en la plataforma 15 + tareas 20 + cuaderno 5).
 
 ## Operating Context
 - Clase presencial en laboratorio: el docente proyecta o mira el panel mientras los alumnos trabajan; pasa lista, ve quién está dentro.

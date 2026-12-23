@@ -1,8 +1,8 @@
-// Materia: Construcción de Bases de Datos (CONALEP COBD-20). Es la PLANTILLA para agregar otras materias:
+// Materia: Construcción de Bases de Datos (COBD-20). Es la PLANTILLA para agregar otras materias:
 // copia este archivo como js/materias/<id>.js, cambia MATERIA y llena UNIDADES, PRACTICAS y CONTENIDO
 // con la misma estructura, y regístrala en js/materias/index.js.
 const MATERIA={id:"cobd",clave:"COBD-20",nombre:"Construcción de Bases de Datos",semestre:"4.º semestre",carrera:"PT-B en Informática",
-  programa:"Programa CONALEP COBD-20",simulador:true,editorER:["1.1-3"]};
+  programa:"Material didáctico elaborado por el Ing. Santiago Martínez González",simulador:true,editorER:["1.1-3"]};
 const UNIDADES=[
  {n:1,nombre:"Diseño de bases de datos relacionales",horas:60,ras:[
   {code:"1.1",horas:15,nombre:"Elabora el diseño conceptual de la base de datos, a partir de técnicas de recolección de información y el análisis de los requerimientos funcionales del usuario",
