@@ -1,10 +1,10 @@
 // Motor de calificación y reportes. Funciona con la materia cargada (UNIDADES, PRACTICAS, CONTENIDO de js/materias/<id>.js).
 /* ───────── Reglas de calificación (acordadas con el docente) ─────────
-   R.A = actividad de evaluación 60 % + temas 20 % + prácticas 15 % + participación 5 %.
-   Tema = ejercicios 60 % + primer intento de la mini-evaluación 40 %.
-   Si un R.A no tiene prácticas, su 15 % pasa a temas. Lo no entregado cuenta 0.
+   R.A (100 pts) = actividad de evaluación 60 + trabajo en la plataforma 15 + tareas 20 + cuaderno 5   (Profe, 22-dic).
+   Plataforma = promedio de temas (ejercicios 60 % + primer intento de la mini-evaluación 40 %) y prácticas, mitad y mitad;
+   si el R.A no tiene prácticas, solo temas. Tareas y cuaderno los captura el docente (0 a 10). Lo no entregado cuenta 0.
    Módulo = suma de cada R.A por su ponderación (15/20/20/15/10/10/10). */
-const PESO={actividad:60,temas:20,practicas:15,participacion:5};
+const PESO={actividad:60,plataforma:15,tareas:20,cuaderno:5};
 const SECS_AUTO=it=>it.tipo==="multi"||it.tipo==="selects";
 const TODOS_RA=UNIDADES.flatMap(u=>u.ras.map(r=>({...r,u:u.n})));
 function temasDeRA(ra){return ra.incisos.map((_,i)=>`${ra.code}-${i}`).filter(id=>CONTENIDO[id]&&typeof CONTENIDO[id]==="object"&&Array.isArray(CONTENIDO[id].ejercicios))}
@@ -30,14 +30,16 @@ function boletaDe(datos){
     const promPrac=pracs.length?pracs.reduce((a,p)=>a+(p.cal||0),0)/pracs.length:null;
     const actId=actividadDeRA(ra), actEs=datos.entregas.filter(e=>e.tipo==="evidencia"&&e.ref===actId);
     const act={entregada:actEs.length>0,cal:calMasReciente(actEs)};
-    const pa=part.find(x=>x.ra===ra.code), particip=pa&&pa.calificacion!=null?+pa.calificacion:null;
-    const w={actividad:PESO.actividad,participacion:PESO.participacion,
-      practicas:pracs.length?PESO.practicas:0,temas:PESO.temas+(pracs.length?0:PESO.practicas)};
-    if(promTemas==null){w.actividad+=w.temas;w.temas=0}
-    const tw=w.temas+w.practicas+w.actividad+w.participacion;
-    const cal=((promTemas||0)*w.temas+(promPrac||0)*w.practicas+(act.cal||0)*w.actividad+(particip||0)*w.participacion)/tw;
+    const pa=part.find(x=>x.ra===ra.code), particip=pa&&pa.calificacion!=null?+pa.calificacion:null, tareas=pa&&pa.tareas!=null?+pa.tareas:null;
+    const partes=[promTemas,promPrac].filter((x,i)=>i===0?temas.length:pracs.length);
+    const promPlat=partes.length?partes.reduce((a,x)=>a+(x||0),0)/partes.length:null;
+    const w={actividad:PESO.actividad,plataforma:promPlat==null?0:PESO.plataforma,tareas:PESO.tareas,cuaderno:PESO.cuaderno};
+    if(promPlat==null)w.actividad+=PESO.plataforma;
+    const tw=w.actividad+w.plataforma+w.tareas+w.cuaderno;
+    const pts={actividad:(act.cal||0)*w.actividad/10,plataforma:(promPlat||0)*w.plataforma/10,tareas:(tareas||0)*w.tareas/10,cuaderno:(particip||0)*w.cuaderno/10};
+    const cal=(pts.actividad+pts.plataforma+pts.tareas+pts.cuaderno)/tw*10;
     const pond=ra.incisos[ra.incisos.length-1][2].pond;
-    return {code:ra.code,u:ra.u,nombre:ra.nombre,pond,temas,promTemas,pracs,promPrac,act,particip,w,tw,cal:Math.round(cal*10)/10};
+    return {code:ra.code,u:ra.u,nombre:ra.nombre,pond,temas,promTemas,pracs,promPrac,promPlat,act,particip,cuaderno:particip,tareas,w,tw,pts,cal:Math.round(cal*10)/10};
   });
   const final=Math.round(ras.reduce((a,r)=>a+r.cal*r.pond,0)/ras.reduce((a,r)=>a+r.pond,0)*10)/10;
   return {ras,final};
@@ -60,7 +62,7 @@ function reporteDe(datos,hastaRA){
     if(!r.act.entregada)faltan.push({tipo:"Actividad de evaluación",ra:r.code,texto:`${act} (vale 60 % del R.A ${r.code})`});
     else if(r.act.cal==null)revisar.push(act);
     let cal=r.cal;
-    if(r.act.entregada&&r.act.cal==null){const tw=r.tw-r.w.actividad;cal=tw?Math.round(((r.promTemas||0)*r.w.temas+(r.promPrac||0)*r.w.practicas+(r.particip||0)*r.w.participacion)/tw*10)/10:null}
+    if(r.act.entregada&&r.act.cal==null){const tw=r.tw-r.w.actividad;cal=tw?Math.round((r.pts.plataforma+r.pts.tareas+r.pts.cuaderno)/tw*100)/10:null}
     return {code:r.code,cal,pond:r.pond,actCal:r.act.cal,actEntregada:r.act.entregada};
   });
   const conCal=rasRep.filter(r=>r.cal!=null), pond=conCal.reduce((a,r)=>a+r.pond,0);

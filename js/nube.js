@@ -133,7 +133,7 @@
       sb.from("avisos_leidos").select("aviso_id").eq("user_id", uid),
       sb.from("notas").select("id, texto, materia, creado").eq("user_id", uid).eq("visible_alumno", true).order("creado", { ascending: false }),
       sb.from("entregas").select("tipo, ref, puntos, calificacion, comentario, creado").eq("user_id", uid).eq("materia", M),
-      sb.from("participacion").select("ra, calificacion").eq("user_id", uid).eq("materia", M),
+      sb.from("participacion").select("ra, calificacion, tareas").eq("user_id", uid).eq("materia", M),
       sb.from("reportes").select("id, datos, mensaje, creado").eq("user_id", uid).eq("materia", M).order("creado", { ascending: false }).limit(1),
       sb.from("programacion").select("tipo, ref, estado, limite").eq("materia", M).eq("grupo_id", perfil.grupo_id || -1),
     ].map(q => Promise.resolve(q).catch(e => ({ error: e }))));

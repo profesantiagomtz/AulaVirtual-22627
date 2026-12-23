@@ -361,12 +361,12 @@ quiz:[
 <li>Cuando termines, presiona <b>Entregar actividad</b>. Tu docente verá tus reglas del negocio y tu diagrama.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Requerimientos</td><td class="num">15</td><td>Describe la organización y la información que necesita, con evidencia de la entrevista.</td></tr>
-<tr><td>Entidades</td><td class="num">20</td><td>Identifica todas las entidades necesarias, sin duplicados.</td></tr>
-<tr><td>Atributos y claves</td><td class="num">20</td><td>Cada entidad tiene atributos pertinentes y una clave correcta.</td></tr>
-<tr><td>Relaciones y cardinalidad</td><td class="num">30</td><td>Las relaciones tienen nombre y su cardinalidad corresponde al caso.</td></tr>
-<tr><td>Notación y presentación</td><td class="num">15</td><td>Usa correctamente la simbología del diagrama entidad/relación; el documento es claro y ordenado.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 15 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Requerimientos</td><td class="num">9</td><td>Describe la organización y la información que necesita, con evidencia de la entrevista.</td></tr>
+<tr><td>Entidades</td><td class="num">12</td><td>Identifica todas las entidades necesarias, sin duplicados.</td></tr>
+<tr><td>Atributos y claves</td><td class="num">12</td><td>Cada entidad tiene atributos pertinentes y una clave correcta.</td></tr>
+<tr><td>Relaciones y cardinalidad</td><td class="num">18</td><td>Las relaciones tienen nombre y su cardinalidad corresponde al caso.</td></tr>
+<tr><td>Notación y presentación</td><td class="num">9</td><td>Usa correctamente la simbología del diagrama entidad/relación; el documento es claro y ordenado.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 15 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "1.2-0":`
 <p>En el R.A 1.1 dibujaste el plano general de la base de datos: el diagrama entidad/relación. Ahora toca convertir ese plano en <b>tablas</b>, que es la forma en que MySQL y los demás sistemas gestores relacionales guardan la información.</p>
@@ -772,12 +772,12 @@ quiz:[["¿Cuál es el objetivo principal de la normalización?", ["Que la base d
 <li>Entrega un PDF o fotos claras de tu cuaderno con los pasos anteriores, usando el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Transformación del modelo</td><td class="num">20</td><td>Aplica correctamente las reglas: una tabla por entidad, FK en el lado N y tabla intermedia en cada N:M.</td></tr>
-<tr><td>Claves primarias y foráneas</td><td class="num">20</td><td>Cada tabla tiene clave primaria y cada clave foránea apunta a una clave primaria existente.</td></tr>
-<tr><td>Primera y segunda forma normal</td><td class="num">20</td><td>Elimina los valores múltiples y las dependencias parciales, y explica cada cambio.</td></tr>
-<tr><td>Tercera forma normal</td><td class="num">25</td><td>Elimina las dependencias transitivas; ningún dato se guarda dos veces.</td></tr>
-<tr><td>Presentación</td><td class="num">15</td><td>El esquema relacional es claro, ordenado y usa la notación vista en clase.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 20 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Transformación del modelo</td><td class="num">12</td><td>Aplica correctamente las reglas: una tabla por entidad, FK en el lado N y tabla intermedia en cada N:M.</td></tr>
+<tr><td>Claves primarias y foráneas</td><td class="num">12</td><td>Cada tabla tiene clave primaria y cada clave foránea apunta a una clave primaria existente.</td></tr>
+<tr><td>Primera y segunda forma normal</td><td class="num">12</td><td>Elimina los valores múltiples y las dependencias parciales, y explica cada cambio.</td></tr>
+<tr><td>Tercera forma normal</td><td class="num">15</td><td>Elimina las dependencias transitivas; ningún dato se guarda dos veces.</td></tr>
+<tr><td>Presentación</td><td class="num">9</td><td>El esquema relacional es claro, ordenado y usa la notación vista en clase.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 20 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "1.3-0":`
 <p>Ya tienes el diseño conceptual (R.A 1.1) y el diseño lógico normalizado (R.A 1.2). Ahora vas a construir la base de datos de verdad, dentro de un sistema gestor. A esto se le llama <b>diseño físico</b>: decidir cómo se guardará cada tabla, con qué tipos de datos y con qué reglas.</p>
@@ -953,12 +953,12 @@ quiz:[["¿Qué instrucción crea una tabla?", ["CREATE TABLE", "ALTER TABLE", "I
 <li>Sube tu archivo .sql y capturas de pantalla de SHOW TABLES, del DESCRIBE de dos tablas y del diagrama generado, con el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Script de creación</td><td class="num">25</td><td>El script crea la base y todas las tablas en el orden correcto, sin errores.</td></tr>
-<tr><td>Tipos de datos</td><td class="num">15</td><td>Cada columna usa un tipo de dato adecuado a su contenido.</td></tr>
-<tr><td>Claves y restricciones</td><td class="num">25</td><td>Define claves primarias, claves foráneas y restricciones que cumplen las reglas del negocio.</td></tr>
-<tr><td>Base implementada</td><td class="num">20</td><td>Las capturas muestran la base funcionando en el SGBD y el uso de ALTER TABLE.</td></tr>
-<tr><td>Diagrama por ingeniería inversa</td><td class="num">15</td><td>El diagrama generado coincide con el diseño lógico entregado.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 20 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Script de creación</td><td class="num">15</td><td>El script crea la base y todas las tablas en el orden correcto, sin errores.</td></tr>
+<tr><td>Tipos de datos</td><td class="num">9</td><td>Cada columna usa un tipo de dato adecuado a su contenido.</td></tr>
+<tr><td>Claves y restricciones</td><td class="num">15</td><td>Define claves primarias, claves foráneas y restricciones que cumplen las reglas del negocio.</td></tr>
+<tr><td>Base implementada</td><td class="num">12</td><td>Las capturas muestran la base funcionando en el SGBD y el uso de ALTER TABLE.</td></tr>
+<tr><td>Diagrama por ingeniería inversa</td><td class="num">9</td><td>El diagrama generado coincide con el diseño lógico entregado.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 20 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "2.1-0":`
 <p>En la unidad 1 diseñaste y construiste la base de datos: ya tienes las tablas, pero están vacías. En este resultado de aprendizaje aprenderás a <b>llenarla, consultarla y cuidarla</b> con el lenguaje SQL.</p>
@@ -1402,12 +1402,12 @@ quiz:[["¿Qué es un disparador?", ["Un programa que se ejecuta solo al insertar
 <li>Sube tu archivo .sql y un PDF con las capturas, con el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Inserción y actualización</td><td class="num">20</td><td>Los INSERT, UPDATE y DELETE se ejecutan sin errores y respetan las claves.</td></tr>
-<tr><td>Consultas</td><td class="num">25</td><td>Las consultas usan operadores, funciones de agregado y agrupación correctamente.</td></tr>
-<tr><td>Combinación de tablas</td><td class="num">15</td><td>Los JOIN unen las tablas por su clave foránea y dan el resultado esperado.</td></tr>
-<tr><td>Disparadores</td><td class="num">30</td><td>Los tres disparadores funcionan y cumplen su regla del negocio.</td></tr>
-<tr><td>Evidencia</td><td class="num">10</td><td>El script está ordenado y comentado, y las capturas muestran cada prueba.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 15 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Inserción y actualización</td><td class="num">12</td><td>Los INSERT, UPDATE y DELETE se ejecutan sin errores y respetan las claves.</td></tr>
+<tr><td>Consultas</td><td class="num">15</td><td>Las consultas usan operadores, funciones de agregado y agrupación correctamente.</td></tr>
+<tr><td>Combinación de tablas</td><td class="num">9</td><td>Los JOIN unen las tablas por su clave foránea y dan el resultado esperado.</td></tr>
+<tr><td>Disparadores</td><td class="num">18</td><td>Los tres disparadores funcionan y cumplen su regla del negocio.</td></tr>
+<tr><td>Evidencia</td><td class="num">6</td><td>El script está ordenado y comentado, y las capturas muestran cada prueba.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 15 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "2.2-0":`
 <p>Ya sabes insertar, consultar y proteger los datos con disparadores. Pero el usuario final (el cajero, la secretaria, el director) no va a escribir SQL: necesita <b>pantallas para capturar</b> y <b>reportes para leer</b>.</p>
@@ -1673,11 +1673,11 @@ quiz:[["¿Para qué sirve un formulario?", ["Para capturar o modificar datos sin
 <li>Sube tu script de vistas, los archivos del formulario y del reporte, y capturas de las pruebas con el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Vistas</td><td class="num">30</td><td>Las tres vistas funcionan y cumplen su propósito: unir, proteger y resumir.</td></tr>
-<tr><td>Formulario</td><td class="num">30</td><td>Guarda los datos en la base, usa controles adecuados y consultas preparadas.</td></tr>
-<tr><td>Reporte</td><td class="num">30</td><td>Presenta título, fecha, datos con formato, orden y totales correctos.</td></tr>
-<tr><td>Evidencia</td><td class="num">10</td><td>Los archivos están completos y las capturas muestran cada prueba.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 10 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Vistas</td><td class="num">18</td><td>Las tres vistas funcionan y cumplen su propósito: unir, proteger y resumir.</td></tr>
+<tr><td>Formulario</td><td class="num">18</td><td>Guarda los datos en la base, usa controles adecuados y consultas preparadas.</td></tr>
+<tr><td>Reporte</td><td class="num">18</td><td>Presenta título, fecha, datos con formato, orden y totales correctos.</td></tr>
+<tr><td>Evidencia</td><td class="num">6</td><td>Los archivos están completos y las capturas muestran cada prueba.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 10 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "3.1-0":`
 <p>En la unidad 2 aprendiste a manipular y presentar los datos. Pero en la vida real muchas personas usan la base <b>al mismo tiempo</b> y a veces hay fallas: se va la luz, se cae la red o un programa marca error a la mitad. ¿Cómo se asegura que los datos no queden incompletos o revueltos?</p>
@@ -1861,11 +1861,11 @@ quiz:[["Hay concurrencia cuando…", ["Varias transacciones usan la base al mism
 <li>Sube tu script .sql y un PDF con las capturas y tus explicaciones, con el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Transacciones</td><td class="num">30</td><td>Usa START TRANSACTION, COMMIT, ROLLBACK y SAVEPOINT correctamente y demuestra la atomicidad.</td></tr>
-<tr><td>Bloqueo en dos fases</td><td class="num">20</td><td>Identifica la fase de crecimiento y la de decrecimiento en su ejecución.</td></tr>
-<tr><td>Concurrencia</td><td class="num">30</td><td>Ejecuta transacciones concurrentes con bloqueos, provoca y explica el interbloqueo y compara niveles de aislamiento.</td></tr>
-<tr><td>Evidencia y explicación</td><td class="num">20</td><td>El script está comentado y las capturas muestran cada prueba con su explicación.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 10 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Transacciones</td><td class="num">18</td><td>Usa START TRANSACTION, COMMIT, ROLLBACK y SAVEPOINT correctamente y demuestra la atomicidad.</td></tr>
+<tr><td>Bloqueo en dos fases</td><td class="num">12</td><td>Identifica la fase de crecimiento y la de decrecimiento en su ejecución.</td></tr>
+<tr><td>Concurrencia</td><td class="num">18</td><td>Ejecuta transacciones concurrentes con bloqueos, provoca y explica el interbloqueo y compara niveles de aislamiento.</td></tr>
+<tr><td>Evidencia y explicación</td><td class="num">12</td><td>El script está comentado y las capturas muestran cada prueba con su explicación.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 10 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`,
 "3.2-0":`
 <p>Ya cuidas la integridad de los datos con transacciones. Ahora falta la <b>confidencialidad</b>: que cada persona vea y cambie solo lo que le corresponde, que la información sensible no se pueda leer aunque alguien la robe, y que los datos se puedan recuperar si algo sale mal.</p>
@@ -2000,12 +2000,12 @@ quiz:[["Un respaldo incremental copia…", ["Toda la base", "Solo los cambios de
 <li>Sube tu script .sql, el archivo .bat y un PDF con las capturas, con el botón <b>Subir evidencia</b>.</li></ol>
 <h4>Rúbrica</h4>
 <div class="tbl-wrap"><table class="tbl rub"><thead><tr><th>Criterio</th><th>Puntos</th><th>Lo que se evalúa</th></tr></thead><tbody>
-<tr><td>Usuarios y roles</td><td class="num">25</td><td>Crea roles y usuarios acordes con los puestos de la organización.</td></tr>
-<tr><td>Restricciones de acceso</td><td class="num">25</td><td>Aplica el mínimo privilegio y demuestra accesos permitidos y rechazados, y el uso de REVOKE.</td></tr>
-<tr><td>Cifrado de información</td><td class="num">25</td><td>Cifra los datos sensibles con AES, guarda contraseñas con SHA2 y demuestra que no se leen sin la llave.</td></tr>
-<tr><td>Respaldo</td><td class="num">15</td><td>Respalda, restaura en una base de prueba y deja listo el respaldo automatizado.</td></tr>
-<tr><td>Evidencia</td><td class="num">10</td><td>El script está comentado y las capturas muestran cada prueba.</td></tr>
-<tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>Equivale al 10 % del módulo.</td></tr></tbody></table></div>
+<tr><td>Usuarios y roles</td><td class="num">15</td><td>Crea roles y usuarios acordes con los puestos de la organización.</td></tr>
+<tr><td>Restricciones de acceso</td><td class="num">15</td><td>Aplica el mínimo privilegio y demuestra accesos permitidos y rechazados, y el uso de REVOKE.</td></tr>
+<tr><td>Cifrado de información</td><td class="num">15</td><td>Cifra los datos sensibles con AES, guarda contraseñas con SHA2 y demuestra que no se leen sin la llave.</td></tr>
+<tr><td>Respaldo</td><td class="num">9</td><td>Respalda, restaura en una base de prueba y deja listo el respaldo automatizado.</td></tr>
+<tr><td>Evidencia</td><td class="num">6</td><td>El script está comentado y las capturas muestran cada prueba.</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>60</b></td><td>La actividad vale 60 de los 100 puntos del R.A. Los otros 40 salen de los ejercicios en la plataforma (15), las tareas (20) y tu cuaderno completo, forrado y con todos los apuntes (5). El R.A equivale al 10 % del módulo.</td></tr></tbody></table></div>
 <div class="callout">Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.</div>`
 };
 /* Animaciones paso a paso (normalización): tablas que se transforman */

@@ -1164,7 +1164,7 @@ function vistaApuntes(){
           <span class="status" title="${done?"Visto":cur?"Aquí te quedaste":"Pendiente"}">${done?ico("check"):""}</span>
           <button class="open" data-open="${id}" aria-expanded="${open}">
             <span class="t"><span class="n num">${i+1}.</span><span class="lbl">${letra(i,total)}${nom}</span></span>
-            <span class="s">${ev?`Ponderación <b class="num">${ev.pond} %</b>`:sub}${ev?'<span class="tag tag-eval">Evaluación</span>'+tagLimite(PROG("ra",ra.code).limite,st.visto.includes(id)):""}${calTema(id)?`<span class="tag tag-cal num">Calificación ${calTema(id).cal.toFixed(1)}</span>`:""}${cur?'<span class="tag tag-here">Aquí te quedaste</span>':""}</span>
+            <span class="s">${ev?`Vale <b class="num">60 pts</b> del R.A · el R.A es el <b class="num">${ev.pond} %</b> del módulo`:sub}${ev?'<span class="tag tag-eval">Evaluación</span>'+tagLimite(PROG("ra",ra.code).limite,st.visto.includes(id)):""}${calTema(id)?`<span class="tag tag-cal num">Calificación ${calTema(id).cal.toFixed(1)}</span>`:""}${cur?'<span class="tag tag-here">Aquí te quedaste</span>':""}</span>
           </button>
           ${i>0&&!ev?`<button class="icon-btn" data-dl="${nom}" data-apuntes="${id}" aria-label="Descargar apuntes de ${nom}">${ico("down")}<span class="lbl">Apuntes</span></button>`:`<span class="icon-btn" aria-hidden="true" style="visibility:hidden">${ico("down")}<span class="lbl">Apuntes</span></span>`}
         </div>
@@ -1209,14 +1209,14 @@ function vistaBoleta(){
   const cl=x=>x==null?"":x<6?"bajo":"ok";
   return `${window.Nube&&Nube.reporte?`<div class="unit-head"><span class="u">Publicado por tu docente</span><h2>Mi situación</h2></div>${vistaReporte()}<div style="height:24px"></div>`:""}<div class="unit-head"><span class="u">Calificación en tiempo real</span><h2>Boleta parcial</h2></div>
   <div class="bol" style="margin-top:12px"><div class="bol-top"><div><div class="big num">${f1(b.final)}</div><small>Calificación del módulo hasta hoy</small></div>
-   <p>Se actualiza con lo que vas haciendo y entregando. Cada R.A se forma con la actividad de evaluación (60 %), los temas (20 %: ejercicios y primer intento de la mini-evaluación), las prácticas (15 %) y tu participación (5 %). Lo que aún no entregas cuenta 0.</p></div>
-  <div class="bol-wrap"><table><thead><tr><th>R.A</th><th>Temas</th><th>Prácticas</th><th>Actividad de evaluación</th><th>Participación</th><th>Calificación</th><th>Peso</th></tr></thead><tbody>
-  ${b.ras.map(r=>`<tr><td><b>R.A ${r.code}</b><span class="det">${r.nombre.split(",")[0]}</span></td>
-    <td class="n">${r.promTemas==null?"—":f1(r.promTemas)}<span class="det">${r.temas.filter(t=>t.k&&t.k.ej&&t.k.qz).length} de ${r.temas.length} completos · ${Math.round(r.w.temas/r.tw*100)} %</span></td>
-    <td class="n">${r.promPrac==null?"—":f1(r.promPrac)}<span class="det">${r.pracs.length?`${r.pracs.filter(p=>p.entregada).length} de ${r.pracs.length} entregadas · ${Math.round(r.w.practicas/r.tw*100)} %`:"Sin prácticas"}</span></td>
-    <td class="n">${r.act.cal!=null?f1(r.act.cal):"—"}<span class="det">${r.act.cal!=null?"Calificada":r.act.entregada?"Entregada, por calificar":"Sin entregar"} · ${Math.round(r.w.actividad/r.tw*100)} %</span></td>
-    <td class="n">${f1(r.particip)}<span class="det">${r.w.participacion} %</span></td>
-    <td class="n"><span class="cal ${cl(r.cal)}">${f1(r.cal)}</span></td><td class="n">${r.pond} %</td></tr>`).join("")}
+   <p>Se actualiza con lo que vas haciendo y entregando. Cada R.A vale 100 puntos: actividad de evaluación 60, ejercicios en la plataforma 15 (temas y prácticas), tareas 20 y cuaderno completo, forrado y con todos los apuntes 5. Lo que aún no entregas cuenta 0.</p></div>
+  <div class="bol-wrap"><table><thead><tr><th>R.A</th><th>Actividad de evaluación</th><th>Plataforma</th><th>Tareas</th><th>Cuaderno</th><th>Calificación</th><th>Peso</th></tr></thead><tbody>
+  ${b.ras.map(r=>{const p=x=>(Math.round(x*10)/10).toString();return `<tr><td><b>R.A ${r.code}</b><span class="det">${r.nombre.split(",")[0]}</span></td>
+    <td class="n">${p(r.pts.actividad)} / ${r.w.actividad}<span class="det">${r.act.cal!=null?"Calificada":r.act.entregada?"Entregada, por calificar":"Sin entregar"}</span></td>
+    <td class="n">${r.promPlat==null?"—":`${p(r.pts.plataforma)} / ${r.w.plataforma}`}<span class="det">${r.temas.filter(t=>t.k&&t.k.ej&&t.k.qz).length} de ${r.temas.length} temas${r.pracs.length?` · ${r.pracs.filter(x=>x.entregada).length} de ${r.pracs.length} prácticas`:""}</span></td>
+    <td class="n">${r.tareas==null?"—":`${p(r.pts.tareas)} / ${r.w.tareas}`}<span class="det">La captura tu docente</span></td>
+    <td class="n">${r.cuaderno==null?"—":`${p(r.pts.cuaderno)} / ${r.w.cuaderno}`}<span class="det">La captura tu docente</span></td>
+    <td class="n"><span class="cal ${cl(r.cal)}">${f1(r.cal)}</span></td><td class="n">${r.pond} %</td></tr>`}).join("")}
   </tbody></table></div></div>`;
 }
 function vistaAvisos(){

@@ -9,7 +9,7 @@ Sitio estático para GitHub Pages con Supabase (inicio de sesión, avance, mini-
 - `supabase/schema.sql`: tablas, seguridad (RLS) y bucket `evidencias`.
 - `js/config.js`: URL y clave pública de Supabase. Vacío = modo demostración.
 - `js/materias/`: una materia por archivo (`cobd.js` es la plantilla) y la lista en `index.js`. El docente asigna materias a cada grupo en Panel › Grupos; el alumno solo ve las de su grupo.
-- `js/motor.js`: reglas de calificación (R.A = actividad 60 % + temas 20 % + prácticas 15 % + participación 5 %) y reporte de situación.
+- `js/motor.js`: reglas de calificación (R.A de 100 pts = actividad 60 + ejercicios en la plataforma 15 + tareas 20 + cuaderno 5) y reporte de situación.
 
 ## Ciclos escolares
 El ciclo inicial es `2-2627`. Cada ciclo reutiliza las materias; en Panel › Grupos se crea el ciclo nuevo (queda como actual), se dan de alta sus grupos y se marcan sus materias. Los alumnos nuevos se registran en el ciclo actual; los ciclos anteriores quedan para consulta con el selector de ciclo.
@@ -25,6 +25,6 @@ El ciclo inicial es `2-2627`. Cada ciclo reutiliza las materias; en Panel › Gr
 La plataforma se guarda en el equipo (service worker `sw.js`, instalable con `manifest.webmanifest`).
 Si se abrió al menos una vez con conexión:
 - **Alumno:** lee apuntes, contesta ejercicios y mini-evaluaciones, usa el simulador. Los cambios quedan en una cola (`js/cola.js`) y se envían solos al volver el internet.
-- **Docente:** ve el panel con los últimos datos cargados; pasa lista, califica y captura participación (se envía al volver).
+- **Docente:** ve el panel con los últimos datos cargados; pasa lista, califica y captura tareas y cuaderno (se envía al volver).
 - **Requiere internet:** iniciar sesión por primera vez, en vivo, subir o ver archivos, avisos, reportes, notas, grupos, limpiar entregas y restablecer contraseñas.
 Al publicar cambios, sube el número de `VERSION` en `sw.js` para que los equipos descarguen la versión nueva.

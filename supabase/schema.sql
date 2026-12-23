@@ -120,12 +120,13 @@ create table public.asistencia (
   primary key (user_id, materia, fecha)
 );
 
--- Participación: la captura el docente por alumno y R.A (vale 5 % del R.A)
+-- Lo que captura el docente por alumno y R.A: cuaderno (5 % del R.A, columna calificacion) y tareas (20 %)
 create table public.participacion (
   user_id uuid references public.perfiles(id) on delete cascade,
   materia text not null,
   ra text not null,                         -- '1.1'
-  calificacion numeric check (calificacion between 0 and 10),
+  calificacion numeric check (calificacion between 0 and 10),   -- cuaderno completo, forrado y con apuntes
+  tareas numeric check (tareas between 0 and 10),
   primary key (user_id, materia, ra)
 );
 

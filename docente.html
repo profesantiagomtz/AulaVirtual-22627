@@ -349,8 +349,11 @@ function hoy(v, al) {
 
 /* ───────── Pendientes: bandeja para calificar en serie ───────── */
 let pendSel = null;
+const RUB = e => e.tipo === "evidencia";   // actividad de evaluación: se califica con la rúbrica (0 a 60 pts = 0 a 10)
+const inRub = (e, w) => `<input type="number" step="0.5" min="0" max="60" value="${e.calificacion == null ? "" : +(e.calificacion * 6).toFixed(1)}" data-cal="${e.id}" data-escala="6" ${w ? `style="width:${w}px"` : ""} aria-label="Puntos de la rúbrica (0 a 60)">`;
 function campoCal(e) {
   const au = e.respuestas && e.respuestas.auto;
+  if (RUB(e)) return `<label>Puntos de la rúbrica (0 a 60)</label>${inRub(e)}${e.calificacion != null ? ` <span class="det">= ${f1(e.calificacion)} de 10</span>` : ""}`;
   return au && au.de < 10 ? `<label>Lista de cotejo (0 a ${10 - au.de})</label><input type="number" step="0.1" min="0" max="${10 - au.de}" value="${e.calificacion == null ? "" : +(e.calificacion - au.pts).toFixed(1)}" data-cal="${e.id}" data-auto="${au.pts}" data-max="${10 - au.de}" aria-label="Puntos de la lista de cotejo"> <span class="det">+ ${au.pts} automáticos${e.calificacion != null ? ` = <b>${+(+e.calificacion).toFixed(1)}</b>` : ""}</span><div class="det">${esc(au.texto)}</div>`
     : `<label>Calificación (0 a 10)</label><input type="number" step="0.1" min="0" max="10" value="${e.calificacion ?? ""}" data-cal="${e.id}" aria-label="Calificación">${au ? `<div class="det">Automática: ${esc(au.texto)}. Puedes cambiarla.</div>` : ""}`;
 }
@@ -599,24 +602,25 @@ async function marcar(id, e) {
 
 function boleta(v, al) {
   const filas = al.map(a => ({ a, b: boletaDe(datosDe(a.id)) }));
-  v.innerHTML = `<div class="bar no-print"><div><label for="rp">Capturar participación (5 %)</label><select id="rp"><option value="">— Elige un R.A —</option>${TODOS_RA.map(r => `<option value="${r.code}" ${raPart === r.code ? "selected" : ""}>R.A ${r.code}</option>`).join("")}</select></div>
+  v.innerHTML = `<div class="bar no-print"><div><label for="rp">Capturar tareas (20 %) y cuaderno (5 %)</label><select id="rp"><option value="">— Elige un R.A —</option>${TODOS_RA.map(r => `<option value="${r.code}" ${raPart === r.code ? "selected" : ""}>R.A ${r.code}</option>`).join("")}</select></div>
     <button class="btn btn-ghost sm" id="bcsv">Descargar boleta (CSV)</button><button class="btn btn-ghost sm" onclick="print()">Imprimir</button></div>
-  <p class="det" style="margin:0 0 8px">Cada R.A: actividad de evaluación ${PESO.actividad} % · temas ${PESO.temas} % · prácticas ${PESO.practicas} % (si el R.A no tiene, pasa a temas) · participación ${PESO.participacion} %. Lo no entregado cuenta 0.</p>
+  <p class="det" style="margin:0 0 8px">Cada R.A (100 pts): actividad de evaluación ${PESO.actividad} · ejercicios en la plataforma ${PESO.plataforma} (temas y prácticas, mitad y mitad) · tareas ${PESO.tareas} · cuaderno ${PESO.cuaderno}. Tareas y cuaderno se capturan de 0 a 10. Lo no entregado cuenta 0.</p>
   <div class="card wrap"><table><thead><tr><th>#</th><th>Alumno</th>${TODOS_RA.map(r => `<th class="n">R.A ${r.code}<br><span class="det">${r.incisos[r.incisos.length - 1][2].pond} %</span></th>`).join("")}<th class="n">Módulo</th></tr></thead><tbody>${filas.map(({ a, b }, i) => `<tr class="${raPart ? "" : "clic"}" data-al="${raPart ? "" : a.id}"><td class="det">${i + 1}</td><td>${esc(nombreLista(a))}</td>${b.ras.map(r => raPart === r.code
-    ? `<td class="n"><input type="number" step="0.1" min="0" max="10" value="${r.particip ?? ""}" data-part="${a.id}" style="width:72px" aria-label="Participación R.A ${r.code}"><span class="det" style="display:block">R.A ${f1(r.cal)}</span></td>`
-    : `<td class="n ${r.act.cal != null ? cl(r.cal) : ""}" title="Actividad ${f1(r.act.cal)} · Temas ${f1(r.promTemas)} · Prácticas ${f1(r.promPrac)} · Participación ${f1(r.particip)}">${f1(r.cal)}</td>`).join("")}<td class="n ${cl(b.final)}"><b>${f1(b.final)}</b></td></tr>`).join("")}</tbody></table></div>`;
+    ? `<td class="n"><span class="det" style="display:block">Tareas</span><input type="number" step="0.1" min="0" max="10" value="${r.tareas ?? ""}" data-part="${a.id}" data-campo="tareas" style="width:72px" aria-label="Tareas R.A ${r.code}"><span class="det" style="display:block">Cuaderno</span><input type="number" step="0.1" min="0" max="10" value="${r.cuaderno ?? ""}" data-part="${a.id}" data-campo="calificacion" style="width:72px" aria-label="Cuaderno R.A ${r.code}"><span class="det" style="display:block">R.A ${f1(r.cal)}</span></td>`
+    : `<td class="n ${r.act.cal != null ? cl(r.cal) : ""}" title="Actividad ${f1(r.act.cal)} · Plataforma ${f1(r.promPlat)} · Tareas ${f1(r.tareas)} · Cuaderno ${f1(r.cuaderno)}">${f1(r.cal)}</td>`).join("")}<td class="n ${cl(b.final)}"><b>${f1(b.final)}</b></td></tr>`).join("")}</tbody></table></div>`;
   $("#rp").onchange = e => { raPart = e.target.value; pintar(); };
-  v.querySelectorAll("[data-part]").forEach(i => i.onchange = async () => guardarPart(i, i.dataset.part, raPart));
+  v.querySelectorAll("[data-part]").forEach(i => i.onchange = async () => guardarPart(i, i.dataset.part, raPart, i.dataset.campo));
   $("#bcsv").onclick = () => csv("boleta-parcial.csv", [["#", "Apellido paterno", "Apellido materno", "Nombre(s)", "Matrícula", "Grupo", ...TODOS_RA.map(r => "R.A " + r.code), "Módulo"], ...filas.map(({ a, b }, i) => [i + 1, a.ap_paterno, a.ap_materno, a.nombres, a.matricula, claveGrupo(a.grupo_id), ...b.ras.map(r => r.cal), b.final])]);
   enlazarFilas(v);
 }
-async function guardarPart(input, id, ra) {
+async function guardarPart(input, id, ra, campo = "calificacion") {
   const val = input.value === "" ? null : Math.min(10, Math.max(0, +input.value));
-  const { error } = await Cola.ejecutar({ tabla: "participacion", op: "upsert", datos: { user_id: id, materia: MAT, ra, calificacion: val } });
+  const prev = D.participacion.find(p => p.user_id === id && p.ra === ra) || {};
+  const { error } = await Cola.ejecutar({ tabla: "participacion", op: "upsert", datos: { user_id: id, materia: MAT, ra, calificacion: prev.calificacion ?? null, tareas: prev.tareas ?? null, [campo]: val } });
   input.style.outline = error ? "2px solid var(--bad)" : "2px solid var(--ok)";
   if (error) return;
   const x = D.participacion.find(p => p.user_id === id && p.ra === ra);
-  if (x) x.calificacion = val; else D.participacion.push({ user_id: id, ra, calificacion: val });
+  if (x) x[campo] = val; else D.participacion.push({ user_id: id, ra, calificacion: null, tareas: null, [campo]: val });
 }
 
 function entregas(v, al, soloDe) {
@@ -624,9 +628,9 @@ function entregas(v, al, soloDe) {
   let es = D.entregas.filter(e => soloDe ? e.user_id === soloDe : ids.has(e.user_id));
   if (!soloDe && soloPend) es = es.filter(e => e.calificacion == null && (e.tipo !== "ejercicios" || e.archivo));
   es.sort((x, y) => y.creado.localeCompare(x.creado));
-  const tabla = `<table><thead><tr><th>Fecha</th>${soloDe ? "" : "<th>Alumno</th>"}<th>Qué entregó</th><th class="n">Puntos auto.</th><th>Archivos</th><th>Calificación (0–10)</th><th>Comentario</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td class="det">${fecha(e.creado)}</td>${soloDe ? "" : `<td>${esc(nombreLista(nom[e.user_id] || {}))}</td>`}<td>${esc(e.tipo === "ejercicios" ? "Ejercicios · " : e.tipo === "evidencia" ? "Evidencia · " : "")}${esc(nomRef(e))}${e.respuestas && e.respuestas.diagrama ? ' <span class="chip azul">Diagrama en plataforma</span>' : e.respuestas && (e.respuestas.esquema || e.respuestas.evid) ? ' <span class="chip azul">Evidencia en plataforma</span>' : ""}</td><td class="n">${e.puntos != null ? +(+e.puntos).toFixed(1) : "—"}</td>
+  const tabla = `<table><thead><tr><th>Fecha</th>${soloDe ? "" : "<th>Alumno</th>"}<th>Qué entregó</th><th class="n">Puntos auto.</th><th>Archivos</th><th>Calificación <span class="det">(actividad: pts de rúbrica, 0–60)</span></th><th>Comentario</th><th></th></tr></thead><tbody>${es.map(e => `<tr><td class="det">${fecha(e.creado)}</td>${soloDe ? "" : `<td>${esc(nombreLista(nom[e.user_id] || {}))}</td>`}<td>${esc(e.tipo === "ejercicios" ? "Ejercicios · " : e.tipo === "evidencia" ? "Evidencia · " : "")}${esc(nomRef(e))}${e.respuestas && e.respuestas.diagrama ? ' <span class="chip azul">Diagrama en plataforma</span>' : e.respuestas && (e.respuestas.esquema || e.respuestas.evid) ? ' <span class="chip azul">Evidencia en plataforma</span>' : ""}</td><td class="n">${e.puntos != null ? +(+e.puntos).toFixed(1) : "—"}</td>
     <td>${(e.archivo || "").split("\n").filter(Boolean).map((r, i) => `<a href="#" data-arch data-ent="${e.id}" data-i="${i}" class="arch" title="Ver aquí">${icoArch(r)} ${esc(r.split("/").pop().replace(/^\d{10,}-/, ""))}</a>`).join("<br>") || (e.respuestas && (e.respuestas.diagrama || e.respuestas.esquema || e.respuestas.evid) ? `<a href="aula.html?m=${MAT}&ver=${e.user_id}" target="_blank">Abrir vista alumno</a>` : "—")}</td>
-    <td>${(au => au && au.de < 10 ? `<input type="number" step="0.1" min="0" max="${10 - au.de}" value="${e.calificacion == null ? "" : +(e.calificacion - au.pts).toFixed(1)}" data-cal="${e.id}" data-auto="${au.pts}" data-max="${10 - au.de}" style="width:70px" aria-label="Puntos de la lista de cotejo"> <span class="det">de ${10 - au.de} + ${au.pts} auto${e.calificacion != null ? ` = <b>${+(+e.calificacion).toFixed(1)}</b>` : ""}</span><div class="det">${esc(au.texto)}</div>` : `<input type="number" step="0.1" min="0" max="10" value="${e.calificacion ?? ""}" data-cal="${e.id}" style="width:80px" aria-label="Calificación">${au ? `<div class="det">Automática: ${esc(au.texto)}. Puedes cambiarla.</div>` : ""}`)(e.respuestas && e.respuestas.auto)}</td><td><input value="${esc(e.comentario || "")}" data-com="${e.id}" placeholder="Opcional" aria-label="Comentario"></td><td>${e.tipo !== "ejercicios" ? `<button class="btn peligro sm" data-limpiar="${e.id}" title="Borra esta entrega para que el alumno la vuelva a subir">Limpiar</button>` : ""}</td></tr>`).join("")}</tbody></table>`;
+    <td>${RUB(e) ? inRub(e, 70) + '<span class="det"> de 60</span>' : (au => au && au.de < 10 ? `<input type="number" step="0.1" min="0" max="${10 - au.de}" value="${e.calificacion == null ? "" : +(e.calificacion - au.pts).toFixed(1)}" data-cal="${e.id}" data-auto="${au.pts}" data-max="${10 - au.de}" style="width:70px" aria-label="Puntos de la lista de cotejo"> <span class="det">de ${10 - au.de} + ${au.pts} auto${e.calificacion != null ? ` = <b>${+(+e.calificacion).toFixed(1)}</b>` : ""}</span><div class="det">${esc(au.texto)}</div>` : `<input type="number" step="0.1" min="0" max="10" value="${e.calificacion ?? ""}" data-cal="${e.id}" style="width:80px" aria-label="Calificación">${au ? `<div class="det">Automática: ${esc(au.texto)}. Puedes cambiarla.</div>` : ""}`)(e.respuestas && e.respuestas.auto)}</td><td><input value="${esc(e.comentario || "")}" data-com="${e.id}" placeholder="Opcional" aria-label="Comentario"></td><td>${e.tipo !== "ejercicios" ? `<button class="btn peligro sm" data-limpiar="${e.id}" title="Borra esta entrega para que el alumno la vuelva a subir">Limpiar</button>` : ""}</td></tr>`).join("")}</tbody></table>`;
   const html = es.length ? tabla : `<p class="vacio">${soloPend && !soloDe ? "No hay entregas por calificar." : "Todavía no hay entregas."}</p>`;
   if (soloDe) return html;
   v.innerHTML = `<div class="bar"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="pend" ${soloPend ? "checked" : ""} style="width:auto"> Solo por calificar</label></div><div class="card wrap">${html}</div>`;
@@ -654,8 +658,8 @@ function enlazarEntregas(root) {
     Visor.abrir(sb, rutas, +a.dataset.i, `${nombreLista(al)} · ${nomRef(e)}`);
   });
   root.querySelectorAll("[data-cal]").forEach(i => i.onchange = async () => {
-    const auto = i.dataset.auto != null ? +i.dataset.auto : null, max = auto != null ? +i.dataset.max : 10;
-    const val = i.value === "" ? null : Math.round((Math.min(max, Math.max(0, +i.value)) + (auto || 0)) * 10) / 10;
+    const auto = i.dataset.auto != null ? +i.dataset.auto : null, esc6 = i.dataset.escala ? +i.dataset.escala : 1, max = auto != null ? +i.dataset.max : 10 * esc6;
+    const val = i.value === "" ? null : Math.round((Math.min(max, Math.max(0, +i.value)) / esc6 + (auto || 0)) * 100) / 100;
     const { error } = await Cola.ejecutar({ tabla: "entregas", op: "update", datos: { calificacion: val }, filtro: [["id", +i.dataset.cal]] });
     i.style.outline = error ? "2px solid var(--bad)" : "2px solid var(--ok)";
     if (!error) D.entregas.find(e => e.id === +i.dataset.cal).calificacion = val;
@@ -795,8 +799,8 @@ async function abrirAlumno(id) {
       <span>Grupo <select id="cg" style="width:auto;padding:4px 8px">${D.grupos.map(g => `<option value="${g.id}" ${g.id === a.grupo_id ? "selected" : ""}>${esc(g.clave)}</option>`).join("")}</select></span>
       <span>${p ? `<span class="dot"></span>Dentro ahora · ${esc(p.viendo || "")}` : "Fuera de línea"}</span></div>
       <div style="margin-top:8px">${chips(alertas(a))}</div></section>
-    <section class="card"><h3>Avance y boleta parcial · <span class="${cl(b.final)}">${f1(b.final)}</span></h3><div class="wrap"><table><thead><tr><th>R.A</th><th class="n">Actividad 60 %</th><th class="n">Temas</th><th class="n">Prácticas</th><th class="n">Particip. 5 %</th><th class="n">R.A</th></tr></thead><tbody>
-      ${b.ras.map(r => `<tr><td>R.A ${r.code}<span class="det" style="display:block">${r.temas.map(t => `${nomTema(t.id).split(" · ")[1]}: ${t.k ? f1(t.k.cal) : "—"}`).join(" · ")}</span></td><td class="n">${r.act.cal != null ? f1(r.act.cal) : r.act.entregada ? "por calificar" : "—"}</td><td class="n">${f1(r.promTemas)}</td><td class="n">${r.pracs.length ? f1(r.promPrac) : "—"}</td><td class="n"><input type="number" step="0.1" min="0" max="10" value="${r.particip ?? ""}" data-dpart="${r.code}" style="width:70px;padding:4px 6px" aria-label="Participación R.A ${r.code}"></td><td class="n ${cl(r.cal)}"><b>${f1(r.cal)}</b></td></tr>`).join("")}</tbody></table></div>
+    <section class="card"><h3>Avance y boleta parcial · <span class="${cl(b.final)}">${f1(b.final)}</span></h3><div class="wrap"><table><thead><tr><th>R.A</th><th class="n">Actividad 60</th><th class="n">Plataforma 15</th><th class="n">Tareas 20</th><th class="n">Cuaderno 5</th><th class="n">R.A</th></tr></thead><tbody>
+      ${b.ras.map(r => `<tr><td>R.A ${r.code}<span class="det" style="display:block">${r.temas.map(t => `${nomTema(t.id).split(" · ")[1]}: ${t.k ? f1(t.k.cal) : "—"}`).join(" · ")}</span></td><td class="n">${r.act.cal != null ? f1(r.act.cal) : r.act.entregada ? "por calificar" : "—"}</td><td class="n">${f1(r.promPlat)}</td><td class="n"><input type="number" step="0.1" min="0" max="10" value="${r.tareas ?? ""}" data-dpart="${r.code}" data-campo="tareas" style="width:70px;padding:4px 6px" aria-label="Tareas R.A ${r.code}"></td><td class="n"><input type="number" step="0.1" min="0" max="10" value="${r.cuaderno ?? ""}" data-dpart="${r.code}" data-campo="calificacion" style="width:70px;padding:4px 6px" aria-label="Cuaderno R.A ${r.code}"></td><td class="n ${cl(r.cal)}"><b>${f1(r.cal)}</b></td></tr>`).join("")}</tbody></table></div>
       <p class="det" style="margin:8px 0 0">Temas vistos: ${de(D.vistos, id).length}. Mini-evaluaciones: ${primeros(id).map(x => `${x.tema} ${x.aciertos}/${x.total}`).join(" · ") || "ninguna"}.</p></section>
     <section class="card"><h3>Notas</h3>
       <textarea id="nt" rows="2" placeholder="Escribe una nota sobre el alumno…"></textarea>
@@ -807,7 +811,7 @@ async function abrirAlumno(id) {
     <section class="card"><h3>Actividad reciente</h3><ul class="feed">${(act || []).map(f => `<li>${esc(f.accion)} <span class="det">${esc(f.detalle && /^\d\.\d-\d+$/.test(f.detalle) ? nomTema(f.detalle) : f.detalle || "")} · ${fecha(f.creado)}</span></li>`).join("") || '<li class="det">Sin actividad.</li>'}</ul></section>
   </div>`;
   enlazarEntregas($("#dent"));
-  dp.querySelectorAll("[data-dpart]").forEach(i => i.onchange = async () => { await guardarPart(i, id, i.dataset.dpart); });
+  dp.querySelectorAll("[data-dpart]").forEach(i => i.onchange = async () => { await guardarPart(i, id, i.dataset.dpart, i.dataset.campo); });
   $("#cerrar").onclick = cerrarDrawer;
   $("#datras").onclick = () => history.back();
   $("#cg").onchange = async e => {
@@ -891,7 +895,7 @@ async function cargar() {
     todo("id, user_id, materia, texto, visible_alumno, creado", "notas", q => q.order("creado", { ascending: false })),
     todo("id, titulo, texto, materia, grupo_id, user_id, creado", "avisos", q => q.order("creado", { ascending: false })),
     todo("aviso_id, user_id", "avisos_leidos"),
-    todo("user_id, ra, calificacion", "participacion", q => q.eq("materia", MAT)),
+    todo("user_id, ra, calificacion, tareas", "participacion", q => q.eq("materia", MAT)),
     todo("user_id, lote, datos, mensaje, creado", "reportes", q => q.eq("materia", MAT).order("creado", { ascending: false })),
     todo("grupo_id, tipo, ref, estado, limite", "programacion", q => q.eq("materia", MAT)),
   ]);
