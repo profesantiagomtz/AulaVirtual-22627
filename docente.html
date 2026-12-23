@@ -718,11 +718,12 @@ function tareasV(v) {
   const alDe = t => D.alumnos.filter(a => t.grupo_id ? a.grupo_id === t.grupo_id : gm.some(g => g.id === a.grupo_id));
   v.innerHTML = `<form class="card form" id="fta"><h3 style="margin:0 0 4px">Nueva tarea</h3>
     <p class="det" style="margin:0 0 8px">Las tareas de cada R.A valen 20 puntos de ese R.A (se promedian; la que no entreguen cuenta 0). Los alumnos las ven en su pestaña <b>Tareas</b> y suben fotos o archivos.</p>
+    ${typeof TAREAS_SUGERIDAS !== "undefined" && TAREAS_SUGERIDAS.length ? `<label for="ta-s">Usar una tarea sugerida <span class="det">(opcional: llena el formulario y puedes ajustarla)</span></label><select id="ta-s"><option value="">— Escribir una propia —</option>${TODOS_RA.map(r => { const ts = TAREAS_SUGERIDAS.map((t, i) => ({ t, i })).filter(x => x.t.ra === r.code); return ts.length ? `<optgroup label="R.A ${r.code}">${ts.map(x => `<option value="${x.i}"${D.tareas.some(y => y.titulo === x.t.titulo && y.ra === x.t.ra) ? " disabled" : ""}>${esc(x.t.titulo)} · después del ${esc(x.t.tras.split(" · ")[0])}${D.tareas.some(y => y.titulo === x.t.titulo && y.ra === x.t.ra) ? " (ya publicada)" : ""}</option>`).join("")}</optgroup>` : ""; }).join("")}</select>` : ""}
     <div class="row"><div><label for="ta-r">R.A</label><select id="ta-r" required>${TODOS_RA.map(r => `<option value="${r.code}">R.A ${r.code} · ${esc(r.nombre.split(",")[0].slice(0, 60))}</option>`).join("")}</select></div>
     <div><label for="ta-g">Para</label><select id="ta-g"><option value="">Todos los grupos</option>${gm.map(g => `<option value="${g.id}">Grupo ${esc(g.clave)}</option>`).join("")}</select></div>
     <div><label for="ta-l">Fecha límite</label><input id="ta-l" type="date"></div></div>
     <label for="ta-t">Título</label><input id="ta-t" required maxlength="140" placeholder="Ej. Investiga tres SGBD y compáralos">
-    <label for="ta-x">Instrucciones</label><textarea id="ta-x" rows="3" placeholder="Qué deben hacer y qué deben subir (foto del cuaderno, PDF, archivo…)"></textarea>
+    <label for="ta-x">Instrucciones</label><textarea id="ta-x" rows="6" placeholder="Qué deben hacer y qué deben subir (foto del cuaderno, PDF, archivo…)"></textarea>
     <button class="btn" style="margin-top:10px">Publicar tarea</button></form>
   <div class="card wrap">${D.tareas.length ? `<table><thead><tr><th>R.A</th><th>Tarea</th><th>Para</th><th>Límite</th><th class="n">Entregaron</th><th class="n">Por calificar</th><th></th></tr></thead><tbody>${[...D.tareas].sort((a, b) => a.ra.localeCompare(b.ra) || String(a.creado).localeCompare(String(b.creado))).map(t => {
     const al = alDe(t), es = D.entregas.filter(e => e.tipo === "tarea" && e.ref === String(t.id)), quien = new Set(es.map(e => e.user_id));
@@ -730,6 +731,7 @@ function tareasV(v) {
     return `<tr><td>R.A ${esc(t.ra)}</td><td><b>${esc(t.titulo)}</b>${t.instrucciones ? `<span class="det" style="display:block;white-space:pre-wrap">${esc(t.instrucciones)}</span>` : ""}</td><td>${t.grupo_id ? "Grupo " + esc(claveGrupo(t.grupo_id)) : "Todos"}</td><td class="det">${t.limite ? fecha(t.limite + "T12:00") + (t.limite < hoyS ? " · vencida" : "") : "—"}</td><td class="n">${quien.size} de ${al.length}</td><td class="n">${pend ? `<b>${pend}</b>` : "0"}</td><td><button class="btn btn-ghost sm" data-tborrar="${t.id}">Borrar</button></td></tr>`;
   }).join("")}</tbody></table>` : `<p class="vacio">Aún no has publicado tareas.</p>`}</div>
   <p class="det">Para calificarlas entra a <b>Pendientes</b>: ahí aparecen con los archivos que subieron.</p>`;
+  if ($("#ta-s")) $("#ta-s").onchange = e => { const t = TAREAS_SUGERIDAS[+e.target.value]; if (!t || e.target.value === "") return; $("#ta-r").value = t.ra; $("#ta-t").value = t.titulo; $("#ta-x").value = t.instrucciones; };
   $("#fta").onsubmit = async e => {
     e.preventDefault();
     const fila = { materia: MAT, ra: $("#ta-r").value, grupo_id: $("#ta-g").value ? +$("#ta-g").value : null, titulo: $("#ta-t").value.trim(), instrucciones: $("#ta-x").value.trim() || null, limite: $("#ta-l").value || null };
