@@ -972,6 +972,21 @@ body.sim-on .tabs{position:static}
 .ra.deco .item .n{color:var(--uc)}
 @media (max-width:560px){.ra-sticker{width:46px;height:46px;border-radius:12px}.ra-sticker svg{width:34px;height:34px}.ra.deco .ra-head{padding:16px 14px 12px;gap:10px}.ra.deco .ra-head h3{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.ra-sticker{transition:none}}
+
+/* --- Tipografía alineada (Profe 22-dic): párrafos justificados, títulos equilibrados --- */
+:where(.main, .lector) :where(p, li, dd, blockquote){text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+:where(.main, .lector) :where(h1, h2, h3, h4, h5){text-wrap:balance;hyphens:manual}
+:where(.main, .lector) :where(button, .tag, .chip, figcaption, th, td, .crumbs, .placeholder, .ra-prog, .lnav, .tab, .qbtn, .opt, pre, code) :where(p, li){text-align:inherit;hyphens:manual}
+.apunte{max-width:none}
+.apunte :where(p, li, .callout){text-align:justify}
+.apunte ol.flujo li{text-align:left;hyphens:manual}
+.apunte table.mini td,.apunte table.mini td *{text-align:left;hyphens:manual}
+.ra.deco .ra-head h3{text-align:justify;text-wrap:pretty;hyphens:manual}
+.ra.deco .ra-head h3 .ul{background-size:100% 2px}
+.unit-name{text-wrap:balance}
+.lector .sub,.lector .lead{text-align:justify;text-wrap:pretty}
+.placeholder{max-width:none}
+@media (max-width:560px){:where(.main, .lector) :where(p, li){text-align:left;hyphens:auto;-webkit-hyphens:auto}.apunte :where(p, li, .callout){text-align:justify}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

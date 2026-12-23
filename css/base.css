@@ -15,3 +15,7 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .msg{min-height:1.4em;font-size:.9rem;margin-top:10px}
 .msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
 mark{background:var(--hl);padding:0 4px;border-radius:3px}
+/* Tipografía alineada: títulos equilibrados, párrafos sin palabras sueltas */
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+.card p:not(.vacio):not(.det):not(.msg){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
