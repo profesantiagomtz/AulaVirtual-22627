@@ -965,13 +965,13 @@ body.sim-on .tabs{position:static}
 .ra.deco .ra-head h3{font-family:"Patrick Hand",cursive;font-size:21px;font-weight:400;line-height:1.25;color:var(--fg)}
 .ra.deco .ra-head h3 .ul{background-image:linear-gradient(var(--uc),var(--uc));background-size:100% 2px;background-position:0 96%;background-repeat:no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ra.deco .ra-prog{font-family:"Patrick Hand",cursive;font-size:16px;color:var(--uc)}
-.sticker{flex:none;display:grid;place-items:center;width:62px;height:62px;background:#fff;border-radius:16px;box-shadow:0 2px 6px rgb(26 34 51/.18);transform:rotate(var(--rot,-6deg));transition:transform .25s var(--ease);margin-right:6px}
-.ra.deco:hover .sticker{transform:rotate(0deg) scale(1.08)}
+.ra-sticker{flex:none;display:grid;place-items:center;width:62px;height:62px;background:#fff;border-radius:16px;box-shadow:0 2px 6px rgb(26 34 51/.18);transform:rotate(var(--rot,-6deg));transition:transform .25s var(--ease);margin-right:6px}
+.ra.deco:hover .ra-sticker{transform:rotate(0deg) scale(1.08)}
 .ra.deco .item .status{border-color:color-mix(in srgb,var(--uc) 55%,#c4ccd8)}
 .ra.deco .item.done .status{background:var(--uc);border-color:var(--uc)}
 .ra.deco .item .n{color:var(--uc)}
-@media (max-width:560px){.sticker{width:46px;height:46px;border-radius:12px}.sticker svg{width:34px;height:34px}.ra.deco .ra-head{padding:16px 14px 12px;gap:10px}.ra.deco .ra-head h3{font-size:19px}}
-@media (prefers-reduced-motion:reduce){.sticker{transition:none}}
+@media (max-width:560px){.ra-sticker{width:46px;height:46px;border-radius:12px}.ra-sticker svg{width:34px;height:34px}.ra.deco .ra-head{padding:16px 14px 12px;gap:10px}.ra.deco .ra-head h3{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.ra-sticker{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1120,7 +1120,7 @@ const STICKERS={
 const ORDEN_STK=["diagrama","db","llave","lupa","engrane","escudo","foco","cohete","estrella"];
 function stickerRA(ra,ix){const k=(ra.sticker&&STICKERS[ra.sticker])?ra.sticker:ORDEN_STK[ix%ORDEN_STK.length];
   const rot=[-8,6,-4,9,-10,5][ix%6];
-  return `<span class="sticker" aria-hidden="true" style="--rot:${rot}deg"><svg viewBox="0 0 48 48" width="46" height="46">${STICKERS[k]}</svg></span>`}
+  return `<span class="ra-sticker" aria-hidden="true" style="--rot:${rot}deg"><svg viewBox="0 0 48 48" width="46" height="46">${STICKERS[k]}</svg></span>`}
 function vistaApuntes(){
   const u=UNIDADES.find(x=>x.n===unidad);
   const [uc,us]=colU(u.n); let raIx=UNIDADES.flatMap(x=>x.ras).indexOf(u.ras[0]);
