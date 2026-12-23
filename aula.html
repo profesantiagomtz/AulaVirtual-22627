@@ -96,21 +96,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:860px){.body{grid-template-columns:minmax(0,1fr);gap:16px}}
 
 .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 148px);display:flex;flex-direction:column;gap:4px}
-.side h2{font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;padding:0 10px 6px}
-.unit-btn{display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:10px 12px;transition:background .18s var(--ease)}
-.unit-btn:hover{background:var(--panel)}
-.unit-btn[aria-current="true"]{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
-.unit-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
-.unit-btn[aria-current="true"] .unit-top b{color:var(--accent)}
-.unit-top b{font-weight:600;color:var(--fg)}
-.unit-name{font-size:14px;font-weight:500;line-height:1.35}
-.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.side h2{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;padding:0 10px 2px;display:flex;align-items:baseline;gap:8px}
+.side h2 small{font-family:"Patrick Hand",cursive;font-size:15px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+.unit-btn{--uc:#1d4ea3;--us:#e6eefb;position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);background:var(--us);border:1px solid color-mix(in srgb,var(--uc) 22%,transparent);border-left:6px solid var(--uc);border-radius:10px;padding:10px 34px 10px 12px;margin-bottom:4px;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
+.unit-btn::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--uc);transition:transform .18s var(--ease)}
+.unit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--uc) 22%,transparent)}
+.unit-btn:hover::after{transform:translate(3px,-50%)}
+.unit-btn:focus-visible{outline:2px solid var(--uc);outline-offset:2px}
+.unit-btn[aria-current="true"]{background:var(--surface);border-color:var(--uc);box-shadow:0 0 0 2px var(--uc),0 6px 16px color-mix(in srgb,var(--uc) 25%,transparent)}
+.unit-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.unit-top b{font-weight:700;color:var(--uc);display:flex;align-items:center;gap:7px}
+.unit-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--uc);color:#fff;font-size:13px;font-weight:700}
+.unit-name{font-size:14px;font-weight:600;line-height:1.35}
+.unit-btn .bar{background:color-mix(in srgb,var(--uc) 18%,#fff)}
+.unit-btn .bar i{background:var(--uc)}
+.bar{height:5px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s var(--ease)}
 .unit-dot{width:7px;height:7px;border-radius:50%;background:var(--resume);display:inline-block;margin-left:6px;vertical-align:middle}
 @media (max-width:860px){
   .side{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
   .side h2{display:none}
-  .unit-btn{min-width:200px;background:var(--surface);border-color:var(--line)}
+  .unit-btn{min-width:220px;margin-bottom:0}
 }
 
 .main{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -1066,10 +1072,11 @@ function pintarSide(){
   const side=$("#side");
   if(tab==="simulador"||tab==="boleta"||tab==="avisos"){side.hidden=true;$("#body").classList.add("full");return}
   side.hidden=false;$("#body").classList.remove("full");
-  side.innerHTML=`<h2>Unidades</h2>`+UNIDADES.map(u=>{
-    const t=totalIncisos(u), v=vistosEn(u);
-    return `<button class="unit-btn" data-u="${u.n}" aria-current="${u.n===unidad}">
-      <span class="unit-top"><b>Unidad ${u.n}${u.n===st.u?'<span class="unit-dot" title="Aquí te quedaste"></span>':""}</b><span class="num">${v}/${t} · ${u.horas} h</span></span>
+  const COL=[["#1d4ea3","#e6eefb"],["#1f7a45","#e3f4ea"],["#c2410c","#fdebdd"],["#7c3aed","#efe7fd"],["#be185d","#fce4ef"],["#0e7490","#dff3f7"]];
+  side.innerHTML=`<h2>Unidades <small>toca una para abrirla</small></h2>`+UNIDADES.map((u,ix)=>{
+    const t=totalIncisos(u), v=vistosEn(u), [uc,us]=COL[ix%COL.length];
+    return `<button class="unit-btn" style="--uc:${uc};--us:${us}" data-u="${u.n}" aria-current="${u.n===unidad}">
+      <span class="unit-top"><b><span class="unit-n">${u.n}</span>Unidad ${u.n}${u.n===st.u?'<span class="unit-dot" title="Aquí te quedaste"></span>':""}</b><span class="num">${v}/${t} · ${u.horas} h</span></span>
       <span class="unit-name">${u.nombre}</span>
       <span class="bar"><i style="width:${Math.round(v/t*100)}%"></i></span></button>`}).join("");
   side.querySelectorAll(".unit-btn").forEach(b=>b.onclick=()=>{unidad=+b.dataset.u;abierto=null;render()});
