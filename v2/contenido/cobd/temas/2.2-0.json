@@ -1,0 +1,5 @@
+{
+ "id": "2.2-0",
+ "tipo": "intro",
+ "html": "<p>Ya sabes insertar, consultar y proteger los datos con disparadores. Pero el usuario final (el cajero, la secretaria, el director) no va a escribir SQL: necesita <b>pantallas para capturar</b> y <b>reportes para leer</b>.</p>\n<p>En este resultado de aprendizaje crearás <b>vistas</b>, consultas guardadas que simplifican y protegen el acceso a los datos; y diseñarás <b>formularios</b> para capturar información y <b>reportes</b> que presentan los datos con formato, listos para imprimir o exportar.</p>\n<div class=\"callout\"><b>Al terminar el R.A 2.2 podrás:</b>\n<ul><li>Crear, usar, modificar y eliminar vistas.</li>\n<li>Diseñar un formulario que guarde datos en la base.</li>\n<li>Generar un reporte con datos seleccionados, calculados y con formato.</li></ul></div>\n<table class=\"mini\"><tr><th>Duración</th><td>15 horas</td></tr><tr><th>Evidencia</th><td>Vistas, formulario y programa para generar un reporte</td></tr><tr><th>Ponderación</th><td>10 % de la calificación del módulo</td></tr></table>"
+}

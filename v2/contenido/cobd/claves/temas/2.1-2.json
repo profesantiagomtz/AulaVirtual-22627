@@ -1,0 +1,70 @@
+{
+ "id": "2.1-2",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "El asterisco significa todas las columnas."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "El % va al inicio para aceptar cualquier texto antes de “ez”."
+  },
+  {
+   "i": 2,
+   "ok": 2,
+   "retro": "AVG viene de average, promedio en inglés."
+  },
+  {
+   "i": 3,
+   "ok": 0,
+   "retro": "ON indica la condición de unión: clave foránea = clave primaria."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "HAVING trabaja sobre los grupos y puede usar funciones de agregado."
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "1.1-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> ¿En cuántos lugares de tu plantel está guardado tu nombre? Piensa en control escolar, la biblioteca, la cooperativa y el registro de tu grupo. Si cambias de grupo y solo un departamento lo actualiza, ¿qué problema aparece?</p><p>Coméntalo con tu compañero de al lado durante 5 minutos y anoten sus respuestas.</p>",
+  "desarrollo": "<p>Lee los apuntes, revisa la línea del tiempo y el mapa conceptual, analiza los ejemplos prácticos y resuelve los ejercicios del caso de la papelería. El último ejercicio se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿para qué sirve un sistema gestor de bases de datos?</i></p>",
+  "apuntes": "<h4>De los archivos a las bases de datos</h4>\n<p>Antes de las bases de datos, cada departamento guardaba su información en sus propios archivos. Esto provocaba dos problemas:</p>\n<ul><li><b>Redundancia:</b> el mismo dato se guarda varias veces (tu nombre en cada archivo).</li>\n<li><b>Inconsistencia:</b> si el dato cambia en un archivo y no en otro, ya no coinciden.</li>\n<li><b>Datos aislados:</b> cada archivo tiene su propio formato, así que es difícil juntar la información para hacer una consulta.</li></ul>\n<div class=\"callout\"><b>Dato e información no son lo mismo:</b> Un <i>dato</i> es un valor aislado, como “9.5”. La <i>información</i> es el dato con contexto: “María obtuvo 9.5 en Construcción de bases de datos”. Una base de datos guarda datos para que podamos obtener información útil.</div>\n<p>Una <b>base de datos</b> es un conjunto de datos relacionados entre sí, guardados en un solo lugar y administrados por un programa llamado <b>Sistema Gestor de Bases de Datos (SGBD)</b>.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 205\" role=\"img\" aria-label=\"Antes cada departamento tenía su archivo con el nombre repetido; ahora todos usan una base de datos\"><text class=\"h t\" x=\"165\" y=\"24\">Antes: archivos separados</text><text class=\"h t\" x=\"520\" y=\"24\">Ahora: una base de datos</text><path class=\"fd\" d=\"M25 62 v58 a4 4 0 0 0 4 4 h82 a4 4 0 0 0 4 -4 v-50 a4 4 0 0 0 -4 -4 h-44 l-8 -10 h-30 a4 4 0 0 0 -4 4 z\"/><text class=\"h \" x=\"70\" y=\"100\">Ana López</text><text class=\"h s\" x=\"70\" y=\"148\">Control escolar</text><path class=\"fd\" d=\"M125 62 v58 a4 4 0 0 0 4 4 h82 a4 4 0 0 0 4 -4 v-50 a4 4 0 0 0 -4 -4 h-44 l-8 -10 h-30 a4 4 0 0 0 -4 4 z\"/><text class=\"h \" x=\"170\" y=\"100\">Ana López</text><text class=\"h s\" x=\"170\" y=\"148\">Biblioteca</text><path class=\"fd\" d=\"M225 62 v58 a4 4 0 0 0 4 4 h82 a4 4 0 0 0 4 -4 v-50 a4 4 0 0 0 -4 -4 h-44 l-8 -10 h-30 a4 4 0 0 0 -4 4 z\"/><text class=\"h bad\" x=\"270\" y=\"100\">Ana Lopes</text><text class=\"h s\" x=\"270\" y=\"148\">Cooperativa</text><path class=\"red\" d=\"M222 108 q-60 30 -120 0\" /><text class=\"h bad s\" x=\"160\" y=\"182\">¡El mismo dato tres veces y uno distinto!</text><path class=\"arr\" d=\"M335 95 h40 m-10 -8 l10 8 l-10 8\"/><g class=\"cy\"><path d=\"M462 58 v62 a58 14 0 0 0 116 0 v-62\"/><ellipse cx=\"520\" cy=\"58\" rx=\"58\" ry=\"14\"/></g><rect class=\"hl\" x=\"480\" y=\"86\" width=\"80\" height=\"22\" rx=\"3\"/><text class=\"h\" x=\"520\" y=\"102\">Ana López</text><line class=\"ln2\" x1=\"520\" y1=\"134\" x2=\"430\" y2=\"161\"/><text class=\"h s\" x=\"430\" y=\"175\">Escolar</text><line class=\"ln2\" x1=\"520\" y1=\"134\" x2=\"520\" y2=\"178\"/><text class=\"h s\" x=\"520\" y=\"192\">Biblioteca</text><line class=\"ln2\" x1=\"520\" y1=\"134\" x2=\"610\" y2=\"161\"/><text class=\"h s\" x=\"610\" y=\"175\">Cooperativa</text></svg><figcaption>Con una base de datos, el dato se guarda una sola vez y todos los departamentos lo consultan.</figcaption></figure>\n<h4>Evolución de las bases de datos</h4>\n<figure class=\"fig\"><svg viewBox=\"0 0 720 170\" role=\"img\" aria-label=\"Línea del tiempo de las bases de datos\">\n<line class=\"eje\" x1=\"30\" y1=\"70\" x2=\"700\" y2=\"70\"/>\n<g class=\"hito\"><circle cx=\"70\" cy=\"70\" r=\"7\"/><text x=\"70\" y=\"50\" class=\"y\">Años 60</text><text x=\"70\" y=\"98\">Archivos</text><text x=\"70\" y=\"114\">planos</text></g>\n<g class=\"hito\"><circle cx=\"190\" cy=\"70\" r=\"7\"/><text x=\"190\" y=\"50\" class=\"y\">1966-1969</text><text x=\"190\" y=\"98\">Modelos</text><text x=\"190\" y=\"114\">jerárquico y red</text></g>\n<g class=\"hito on\"><circle cx=\"315\" cy=\"70\" r=\"9\"/><text x=\"315\" y=\"50\" class=\"y\">1970</text><text x=\"315\" y=\"98\">Modelo relacional</text><text x=\"315\" y=\"114\">(E. F. Codd)</text></g>\n<g class=\"hito\"><circle cx=\"440\" cy=\"70\" r=\"7\"/><text x=\"440\" y=\"50\" class=\"y\">1986</text><text x=\"440\" y=\"98\">SQL se vuelve</text><text x=\"440\" y=\"114\">estándar</text></g>\n<g class=\"hito\"><circle cx=\"555\" cy=\"70\" r=\"7\"/><text x=\"555\" y=\"50\" class=\"y\">Años 90</text><text x=\"555\" y=\"98\">Orientadas</text><text x=\"555\" y=\"114\">a objetos</text></g>\n<g class=\"hito\"><circle cx=\"660\" cy=\"70\" r=\"7\"/><text x=\"660\" y=\"50\" class=\"y\">Desde 2009</text><text x=\"660\" y=\"98\">NoSQL</text><text x=\"660\" y=\"114\">y la nube</text></g>\n</svg><figcaption>El modelo relacional sigue siendo el más usado y es el que trabajarás en este módulo.</figcaption></figure>\n<table class=\"mini\"><tr><th>Archivos planos</th><td>Cada programa tenía sus propios archivos. Aparecen la redundancia y la inconsistencia.</td></tr>\n<tr><th>Jerárquico y de red</th><td>Los datos se organizan como árbol o como red de registros enlazados. Son rápidos, pero difíciles de modificar.</td></tr>\n<tr><th>Relacional</th><td>Los datos se guardan en tablas con filas y columnas que se relacionan entre sí. Se consultan con SQL.</td></tr>\n<tr><th>NoSQL y la nube</th><td>Guardan documentos, pares clave-valor o grafos. Se usan en redes sociales y apps con millones de usuarios.</td></tr></table>\n<div class=\"callout\"><b>¿Quién fue Codd?</b> Edgar F. Codd fue un investigador de IBM. En 1970 propuso guardar los datos en tablas (a las que llamó “relaciones”) en lugar de archivos enlazados. De ahí viene el nombre de <i>modelo relacional</i>.</div>\n<h4>Mapa conceptual</h4>\n<figure class=\"fig\"><svg viewBox=\"0 0 720 300\" role=\"img\" aria-label=\"Mapa conceptual de base de datos\">\n<g class=\"cm-l\"><line x1=\"360\" y1=\"58\" x2=\"130\" y2=\"140\"/><line x1=\"360\" y1=\"58\" x2=\"360\" y2=\"140\"/><line x1=\"360\" y1=\"58\" x2=\"590\" y2=\"140\"/>\n<line x1=\"130\" y1=\"180\" x2=\"130\" y2=\"220\"/><line x1=\"360\" y1=\"180\" x2=\"360\" y2=\"220\"/><line x1=\"590\" y1=\"180\" x2=\"590\" y2=\"220\"/></g>\n<g class=\"cm-lbl\"><text x=\"225\" y=\"94\">debe tener</text><text x=\"360\" y=\"104\">se forma de</text><text x=\"495\" y=\"94\">se administra con</text></g>\n<rect class=\"cm-main\" x=\"270\" y=\"18\" width=\"180\" height=\"40\" rx=\"8\"/><text class=\"cm-t b\" x=\"360\" y=\"43\">Base de datos</text>\n<rect class=\"cm-n\" x=\"40\" y=\"140\" width=\"180\" height=\"40\" rx=\"8\"/><text class=\"cm-t b\" x=\"130\" y=\"165\">Características</text>\n<rect class=\"cm-n\" x=\"270\" y=\"140\" width=\"180\" height=\"40\" rx=\"8\"/><text class=\"cm-t b\" x=\"360\" y=\"165\">Componentes</text>\n<rect class=\"cm-n\" x=\"500\" y=\"140\" width=\"180\" height=\"40\" rx=\"8\"/><text class=\"cm-t b\" x=\"590\" y=\"165\">SGBD</text>\n<rect class=\"cm-h\" x=\"25\" y=\"220\" width=\"210\" height=\"58\" rx=\"8\"/><text class=\"cm-t\" x=\"130\" y=\"244\">integridad · seguridad</text><text class=\"cm-t\" x=\"130\" y=\"263\">independencia · concurrencia</text>\n<rect class=\"cm-h\" x=\"255\" y=\"220\" width=\"210\" height=\"58\" rx=\"8\"/><text class=\"cm-t\" x=\"360\" y=\"244\">datos · hardware</text><text class=\"cm-t\" x=\"360\" y=\"263\">software · usuarios</text>\n<rect class=\"cm-h\" x=\"485\" y=\"220\" width=\"210\" height=\"58\" rx=\"8\"/><text class=\"cm-t\" x=\"590\" y=\"244\">relacional · NoSQL</text><text class=\"cm-t\" x=\"590\" y=\"263\">MySQL · PostgreSQL · MongoDB</text>\n</svg></figure>\n<h4>Características</h4>\n<table class=\"mini\"><tr><th>Integridad</th><td>Los datos son correctos y cumplen reglas (no hay calificaciones de 15).</td></tr>\n<tr><th>Independencia</th><td>Puedes cambiar cómo se guardan los datos sin rehacer los programas que los usan.</td></tr>\n<tr><th>Seguridad</th><td>Cada usuario solo ve y modifica lo que le corresponde.</td></tr>\n<tr><th>Concurrencia</th><td>Varias personas pueden usarla al mismo tiempo.</td></tr>\n<tr><th>Mínima redundancia</th><td>Cada dato se guarda una sola vez, lo que evita la inconsistencia.</td></tr></table>\n<h4>Componentes</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 160\" role=\"img\" aria-label=\"Componentes: datos, hardware, software y usuarios\"><g class=\"ic\"><rect x=\"47\" y=\"40\" width=\"76\" height=\"56\" rx=\"4\"/><line x1=\"47\" y1=\"56\" x2=\"123\" y2=\"56\"/><line x1=\"47\" y1=\"72\" x2=\"123\" y2=\"72\"/><line x1=\"47\" y1=\"86\" x2=\"123\" y2=\"86\"/><line x1=\"75\" y1=\"40\" x2=\"75\" y2=\"96\"/></g><rect class=\"hl\" x=\"47\" y=\"40\" width=\"76\" height=\"16\" rx=\"3\"/><g class=\"ic\"><rect x=\"221\" y=\"36\" width=\"68\" height=\"20\" rx=\"3\"/><circle cx=\"233\" cy=\"46\" r=\"3\"/><line x1=\"255\" y1=\"46\" x2=\"279\" y2=\"46\"/></g><g class=\"ic\"><rect x=\"221\" y=\"60\" width=\"68\" height=\"20\" rx=\"3\"/><circle cx=\"233\" cy=\"70\" r=\"3\"/><line x1=\"255\" y1=\"70\" x2=\"279\" y2=\"70\"/></g><g class=\"ic\"><rect x=\"221\" y=\"84\" width=\"68\" height=\"20\" rx=\"3\"/><circle cx=\"233\" cy=\"94\" r=\"3\"/><line x1=\"255\" y1=\"94\" x2=\"279\" y2=\"94\"/></g><g class=\"ic\"><rect x=\"385\" y=\"36\" width=\"80\" height=\"62\" rx=\"5\"/><line x1=\"385\" y1=\"50\" x2=\"465\" y2=\"50\"/><circle cx=\"393\" cy=\"43\" r=\"2\"/><circle cx=\"400\" cy=\"43\" r=\"2\"/></g><rect class=\"hl\" x=\"403\" y=\"62\" width=\"44\" height=\"20\" rx=\"3\"/><text class=\"h b\" x=\"425\" y=\"77\">SGBD</text><g class=\"p\"><circle cx=\"567\" cy=\"52\" r=\"7.2\"/><path d=\"M555.3 79.0 q0 -18 11.700000000000001 -18 q11.700000000000001 0 11.700000000000001 18\"/></g><g class=\"p\"><circle cx=\"623\" cy=\"52\" r=\"7.2\"/><path d=\"M611.3 79.0 q0 -18 11.700000000000001 -18 q11.700000000000001 0 11.700000000000001 18\"/></g><g class=\"p on\"><circle cx=\"595\" cy=\"46\" r=\"8.8\"/><path d=\"M580.7 79.0 q0 -18 14.3 -18 q14.3 0 14.3 18\"/></g><text class=\"h b\" x=\"85\" y=\"128\">Datos</text><text class=\"h s\" x=\"85\" y=\"148\">la información</text><text class=\"h b\" x=\"255\" y=\"128\">Hardware</text><text class=\"h s\" x=\"255\" y=\"148\">servidores y discos</text><text class=\"h b\" x=\"425\" y=\"128\">Software</text><text class=\"h s\" x=\"425\" y=\"148\">el SGBD y las apps</text><text class=\"h b\" x=\"595\" y=\"128\">Usuarios</text><text class=\"h s\" x=\"595\" y=\"148\">DBA, programadores, tú</text></svg><figcaption>Los cuatro componentes de una base de datos.</figcaption></figure>\n<table class=\"mini\"><tr><th>Datos</th><td>La información que se guarda.</td></tr><tr><th>Hardware</th><td>Servidores y discos donde vive la base de datos.</td></tr>\n<tr><th>Software</th><td>El SGBD y las aplicaciones que lo usan.</td></tr><tr><th>Usuarios</th><td>Administrador (DBA), programadores y usuarios finales.</td></tr></table>\n<h4>Tipos de SGBD y herramientas</h4>\n<p>Según su modelo, un SGBD puede ser <b>jerárquico</b> (árbol), <b>de red</b>, <b>relacional</b> (tablas), <b>orientado a objetos</b> o <b>NoSQL</b> (documentos, clave-valor, grafos). Todo SGBD ofrece tres lenguajes:</p>\n<table class=\"mini\"><tr><th>DDL</th><td>Definición de datos: crea y modifica tablas.</td></tr><tr><th>DML</th><td>Manipulación de datos: consulta, inserta, actualiza y borra.</td></tr><tr><th>DCL</th><td>Control de datos: da y quita permisos.</td></tr></table>\n<div class=\"callout\"><b>Truco para recordar los lenguajes:</b> Fíjate en la letra de en medio. D de <i>Definir</i> la estructura, M de <i>Manipular</i> los datos y C de <i>Controlar</i> quién entra.</div>\n<p>Algunos SGBD que encontrarás en el trabajo:</p>\n<table class=\"mini\"><tr><th>MySQL</th><td>Relacional y gratuito. Es el que usarás en este módulo.</td></tr>\n<tr><th>PostgreSQL</th><td>Relacional y gratuito, muy usado en empresas.</td></tr>\n<tr><th>SQL Server y Oracle</th><td>Relacionales y comerciales (de pago), comunes en bancos y gobierno.</td></tr>\n<tr><th>MongoDB</th><td>NoSQL: guarda documentos en lugar de tablas.</td></tr></table>\n<h4>Arquitectura cliente/servidor y bases de datos distribuidas</h4>\n<p>En <b>cliente/servidor</b>, el SGBD vive en un servidor y las aplicaciones (clientes) le envían peticiones por la red. En una base de datos <b>distribuida</b>, los datos están repartidos en varios servidores, incluso en ciudades distintas, pero el usuario los ve como una sola.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 222\" role=\"img\" aria-label=\"Arquitectura cliente servidor: laptop, celular y caja envían peticiones por la red a un servidor con la base de datos\"><g class=\"ic\"><rect x=\"52\" y=\"28\" width=\"56\" height=\"36\" rx=\"3\"/><path d=\"M42 70 h76 l-6 -6 h-64 z\"/></g><g class=\"ic\"><rect x=\"66\" y=\"92\" width=\"28\" height=\"48\" rx=\"5\"/><line x1=\"76\" y1=\"134\" x2=\"84\" y2=\"134\"/></g><g class=\"ic\"><rect x=\"48\" y=\"160\" width=\"64\" height=\"30\" rx=\"3\"/><rect x=\"58\" y=\"150\" width=\"30\" height=\"12\" rx=\"2\"/><line x1=\"56\" y1=\"174\" x2=\"104\" y2=\"174\"/></g><text class=\"h s\" x=\"80\" y=\"214\">Clientes</text><path class=\"cl\" d=\"M285 120 a22 22 0 0 1 8 -42 a30 30 0 0 1 56 -8 a24 24 0 0 1 36 22 a20 20 0 0 1 -6 28 z\"/><text class=\"h\" x=\"335\" y=\"106\">Red / Internet</text><line class=\"ln2\" x1=\"128\" y1=\"50\" x2=\"285\" y2=\"110\"/><line class=\"ln2\" x1=\"128\" y1=\"116\" x2=\"285\" y2=\"112\"/><line class=\"ln2\" x1=\"128\" y1=\"175\" x2=\"285\" y2=\"110\"/><path class=\"arr\" d=\"M392 92 h118 m-10 -7 l10 7 l-10 7\"/><text class=\"h s\" x=\"450\" y=\"82\">petición</text><path class=\"arr alt\" d=\"M510 124 h-118 m10 -7 l-10 7 l10 7\"/><text class=\"h s\" x=\"450\" y=\"146\">respuesta</text><g class=\"ic\"><rect x=\"530\" y=\"60\" width=\"64\" height=\"20\" rx=\"3\"/><circle cx=\"542\" cy=\"70\" r=\"3\"/></g><g class=\"ic\"><rect x=\"530\" y=\"84\" width=\"64\" height=\"20\" rx=\"3\"/><circle cx=\"542\" cy=\"94\" r=\"3\"/></g><g class=\"ic\"><rect x=\"530\" y=\"108\" width=\"64\" height=\"20\" rx=\"3\"/><circle cx=\"542\" cy=\"118\" r=\"3\"/></g><g class=\"cy\"><path d=\"M599 92 v32 a26 8 0 0 0 52 0 v-32\"/><ellipse cx=\"625\" cy=\"92\" rx=\"26\" ry=\"8\"/></g><text class=\"h s\" x=\"590\" y=\"160\">Servidor con el SGBD</text></svg><figcaption>El cliente pide los datos por la red y el servidor responde. Así funciona la caja de una tienda o la app del banco.</figcaption></figure>\n<div class=\"callout\"><b>No los confundas:</b> En cliente/servidor hay <i>un</i> servidor que atiende a muchos clientes. En una base de datos distribuida, los datos están en <i>varios</i> servidores que trabajan juntos. Una base de datos distribuida también usa clientes y servidores.</div>\n<h4>Cómo viaja una consulta paso a paso</h4>\n<ol class=\"flujo\"><li><b>Pides</b> algo en la app o el programa (el cliente), por ejemplo, ver tus calificaciones.</li><li><b>Envía</b> el cliente la petición por la red hasta el servidor.</li><li><b>Revisa</b> el SGBD que tengas permiso para ver esos datos (seguridad).</li><li><b>Busca</b> el SGBD los datos cuidando que sean correctos (integridad), aunque otros los usen al mismo tiempo (concurrencia).</li><li><b>Responde</b> el servidor con los datos por la red.</li><li><b>Muestra</b> la app el resultado en tu pantalla.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Caja de una tienda de conveniencia",
+    "texto": "Cuando el cajero escanea un producto, la caja (cliente) pide el precio al servidor de la tienda. Al cobrar, el servidor descuenta la pieza del inventario.",
+    "resultado": "Arquitectura cliente/servidor"
+   },
+   {
+    "titulo": "Retiro en un cajero automático",
+    "texto": "Tú y un familiar retiran dinero de la misma cuenta al mismo tiempo en cajeros distintos. El banco no debe entregar más dinero del que hay.",
+    "resultado": "Concurrencia e integridad"
+   },
+   {
+    "titulo": "App de calificaciones del plantel",
+    "texto": "Tu docente puede capturar calificaciones, pero tú solo puedes consultarlas. Nadie más ve las tuyas.",
+    "resultado": "Seguridad y DCL"
+   },
+   {
+    "titulo": "Plataforma de videos en línea",
+    "texto": "Millones de usuarios ven videos y sus datos están repartidos en servidores de varios países. Usan bases de datos NoSQL distribuidas.",
+    "resultado": "NoSQL y base de datos distribuida"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La papelería El Lápiz anota sus ventas en una libreta, junto con el nombre del cliente. El inventario lo lleva en una hoja de cálculo y los datos de los clientes, en otra. A veces venden un cuaderno y olvidan descontarlo del inventario. El dueño quiere una base de datos en MySQL, con un servidor en el local y dos cajas de cobro”.</i>",
+  "items": [
+   {
+    "tipo": "multi",
+    "q": "¿Qué dos problemas tiene hoy la papelería?",
+    "ops": [
+     "Redundancia",
+     "Concurrencia",
+     "Inconsistencia",
+     "Cifrado",
+     "Normalización"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "selects",
+    "q": "Identifica los componentes de la futura base de datos de la papelería.",
+    "ops": [
+     "Datos",
+     "Hardware",
+     "Software",
+     "Usuarios"
+    ],
+    "pts": 4,
+    "filas": [
+     "El servidor y las dos cajas",
+     "MySQL y el programa de cobro",
+     "Productos, precios y ventas",
+     "El dueño y los cajeros"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué lenguaje del SGBD usaría el programador en cada caso?",
+    "ops": [
+     "DDL",
+     "DML",
+     "DCL"
+    ],
+    "pts": 3,
+    "filas": [
+     "Crear la tabla de productos",
+     "Registrar una venta",
+     "Permitir que el cajero solo consulte precios"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué característica del SGBD se aplica en cada situación?",
+    "ops": [
+     "Integridad",
+     "Seguridad",
+     "Concurrencia",
+     "Independencia"
+    ],
+    "pts": 3,
+    "filas": [
+     "Las dos cajas cobran al mismo tiempo el último cuaderno",
+     "No se acepta un precio negativo",
+     "El cajero no puede ver las ganancias"
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "q": "Dibuja a mano, en tu cuaderno: 1) la línea del tiempo de las bases de datos, de los archivos planos a NoSQL y la nube, con su año y un dibujo sencillo en cada etapa; 2) la arquitectura cliente/servidor de la papelería, con el servidor, la red y las dos cajas. Después tómale una foto clara y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué problema ocurre cuando el mismo dato se guarda en varios archivos?",
+   "ops": [
+    "Concurrencia",
+    "Redundancia",
+    "Seguridad"
+   ]
+  },
+  {
+   "q": "¿Qué es un SGBD?",
+   "ops": [
+    "Un programa que administra la base de datos",
+    "Un tipo de hoja de cálculo",
+    "Un lenguaje para hacer páginas web"
+   ]
+  },
+  {
+   "q": "¿Cuál de estos manejadores es NoSQL?",
+   "ops": [
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB"
+   ]
+  },
+  {
+   "q": "Para crear una tabla usas el lenguaje…",
+   "ops": [
+    "DML",
+    "DDL",
+    "DCL"
+   ]
+  },
+  {
+   "q": "¿Qué característica permite que muchas personas usen la base de datos al mismo tiempo?",
+   "ops": [
+    "Integridad",
+    "Concurrencia",
+    "Independencia"
+   ]
+  }
+ ]
+}

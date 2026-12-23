@@ -1,0 +1,50 @@
+{
+ "n": 2,
+ "u": 1,
+ "ra": "1.2",
+ "h": 2,
+ "nombre": "Transformación del modelo E/R al modelo relacional",
+ "mat": "Esquema relacional de la plataforma",
+ "req": [
+  "1.2-1"
+ ],
+ "guia": {
+  "esquema": true,
+  "objetivo": "Transformar el diagrama entidad/relación de la Práctica 1 en tablas del modelo relacional, aplicando las reglas de transformación: una tabla por entidad con su clave primaria, claves foráneas en las relaciones 1:N y 1:1, y una tabla intermedia para la relación N:M.",
+  "org": "Liga de fútbol del plantel (continuación de la Práctica 1)",
+  "reglas": "1. De cada equipo se guarda su clave, su nombre y el color de su uniforme.\n2. De cada jugador se guarda su matrícula, su nombre y su número de playera.\n3. Cada jugador pertenece a un solo equipo, y un equipo tiene muchos jugadores.\n4. De cada entrenador se guarda su clave, su nombre y su teléfono. Cada equipo tiene un solo entrenador, y cada entrenador dirige un solo equipo.\n5. De cada torneo se guarda su clave, su nombre y su fecha de inicio. Un equipo participa en muchos torneos, y en un torneo participan muchos equipos.\n6. Regla nueva: al terminar cada torneo se guarda el lugar en que quedó cada equipo que participó.",
+  "pasos": [
+   "Aplica la <b>regla 1</b>: cada entidad se convierte en una tabla y sus atributos son las columnas. Elige abajo la <b>clave primaria</b> de cada tabla y presiona <b>Revisar</b>.",
+   "Aplica las <b>reglas 2 y 4</b>: en cada relación 1:N y 1:1, indica en qué tabla va la <b>clave foránea</b>, escribe su nombre (la clave primaria de la otra tabla con terminación 1, como Clave_carr1) e indica si lleva la restricción <b>UNIQUE</b>.",
+   "Aplica la <b>regla 3</b>: la relación N:M entre Equipo y Torneo se convierte en una <b>tabla intermedia</b>. Escribe su nombre y sus columnas, y elige su clave primaria. No olvides el dato de la regla 6 del negocio.",
+   "Revisa tu <b>esquema relacional</b>: la plataforma lo arma con tus respuestas, con la clave primaria subrayada y las foráneas marcadas con FK. Comprueba que cada clave foránea apunte a una clave primaria que exista.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu esquema y pégalo en tu cuaderno como evidencia."
+  ],
+  "entrega": "Tu esquema relacional completo, armado en la plataforma: cinco tablas con sus claves primarias y foráneas. Descárgalo como imagen y pégalo en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "usaModeloAnterior": true,
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "pks",
+    "titulo": "Tablas y claves primarias",
+    "puntos": 3,
+    "descuento": 1
+   },
+   {
+    "paso": 1,
+    "tipo": "fks",
+    "titulo": "Claves foráneas de las relaciones 1:N y 1:1",
+    "puntos": 4,
+    "descuento": 1
+   },
+   {
+    "paso": 2,
+    "tipo": "intermedia",
+    "titulo": "Tabla intermedia de la relación N:M",
+    "puntos": 3,
+    "descuento": 1
+   }
+  ]
+ }
+}

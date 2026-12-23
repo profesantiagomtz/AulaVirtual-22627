@@ -1,0 +1,5 @@
+{
+ "id": "3.2-0",
+ "tipo": "intro",
+ "html": "<p>Ya cuidas la integridad de los datos con transacciones. Ahora falta la <b>confidencialidad</b>: que cada persona vea y cambie solo lo que le corresponde, que la información sensible no se pueda leer aunque alguien la robe, y que los datos se puedan recuperar si algo sale mal.</p>\n<p>En este último resultado de aprendizaje configurarás <b>usuarios, roles y privilegios</b>, <b>cifrarás</b> la información sensible y programarás <b>respaldos</b> completos e incrementales, manuales y automáticos.</p>\n<div class=\"callout\"><b>Al terminar el R.A 3.2 podrás:</b>\n<ul><li>Crear usuarios y roles, y asignarles solo los privilegios que necesitan.</li>\n<li>Cifrar columnas con datos sensibles y guardar contraseñas con hash.</li>\n<li>Respaldar y restaurar una base de datos de forma manual y automática.</li></ul></div>\n<table class=\"mini\"><tr><th>Duración</th><td>10 horas</td></tr><tr><th>Evidencia</th><td>Demostración de restricciones de acceso y del cifrado de datos</td></tr><tr><th>Ponderación</th><td>10 % de la calificación del módulo</td></tr></table>"
+}

@@ -1,0 +1,142 @@
+{
+ "id": "1.3-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Cuando instalas un videojuego en línea, ¿dónde se guardan tus partidas: en tu celular o en otro lugar? ¿Qué pasa si se cae el internet o si los servidores del juego están en mantenimiento?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos y relaciónalo con la arquitectura cliente/servidor.</p>",
+  "desarrollo": "<p>Lee los apuntes y sigue la instalación paso a paso. Anota en tu cuaderno los datos de configuración (puerto, usuario y servicio). Analiza los ejemplos prácticos y resuelve los ejercicios del caso del laboratorio. El último se hace en la computadora: conectarte y probar tu instalación.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿qué diferencia hay entre MySQL Server y MySQL Workbench?</i></p>",
+  "apuntes": "<div class=\"callout sim-nota\"><div><b>Antes de empezar: ¿y si no puedo instalar?</b> En el laboratorio no está permitido instalar programas y en el celular no corre MySQL. Por eso las prácticas las harás en el <b>Simulador</b> de la plataforma: imita MySQL Server 8.0 + Workbench (instalación, conexión, editor SQL y mensajes de error). Aprende aquí cómo se instala el programa real, porque es lo que usarás en una empresa, y practica en el simulador.</div><button class=\"btn btn-primary\" data-ir-sim>Abrir el Simulador</button></div>\n\n<h4>¿Qué vas a instalar?</h4>\n<p>MySQL funciona con la arquitectura <b>cliente/servidor</b> que viste en el R.A 1.1. Se instalan dos programas:</p>\n<table class=\"mini\"><tr><th>MySQL Server</th><td>El servidor: guarda las bases de datos y atiende las peticiones. Funciona como un <b>servicio</b> que arranca solo con la computadora.</td></tr>\n<tr><th>MySQL Workbench</th><td>El cliente gráfico: desde ahí escribes SQL, ves tus tablas y dibujas diagramas.</td></tr>\n<tr><th>Consola mysql</th><td>Cliente de línea de comandos. Hace lo mismo que Workbench, pero escribiendo todo a mano.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 740 210\" role=\"img\" aria-label=\"Arquitectura: Workbench envía consultas al servidor MySQL por el puerto 3306\"><g class=\"ic\"><rect x=\"40\" y=\"50\" width=\"150\" height=\"96\" rx=\"6\"/><path d=\"M20 158 h190 l-14 -12 h-162 z\"/></g><text class=\"h b\" x=\"115\" y=\"92\">MySQL</text><text class=\"h b\" x=\"115\" y=\"114\">Workbench</text><text class=\"h s\" x=\"115\" y=\"184\">cliente (tu computadora)</text><path class=\"arr\" d=\"M222 88 h170 m-10 -8 l10 8 l-10 8\"/><path class=\"arr alt\" d=\"M392 120 h-170 m10 -8 l-10 8 l10 8\"/><text class=\"h\" x=\"307\" y=\"76\">consulta SQL</text><text class=\"h ok2\" x=\"307\" y=\"142\">resultado</text><text class=\"h s\" x=\"307\" y=\"184\">localhost : 3306</text><g class=\"cy\"><path d=\"M420 50 v100 a70 16 0 0 0 140 0 v-100\"/><ellipse cx=\"490\" cy=\"50\" rx=\"70\" ry=\"16\"/></g><text class=\"h b\" x=\"490\" y=\"96\">MySQL</text><text class=\"h b\" x=\"490\" y=\"118\">Server</text><text class=\"h s\" x=\"490\" y=\"196\">servidor (servicio)</text><g class=\"bk\"><rect x=\"600\" y=\"40\" width=\"120\" height=\"34\" rx=\"6\"/><rect x=\"600\" y=\"84\" width=\"120\" height=\"34\" rx=\"6\"/><rect x=\"600\" y=\"128\" width=\"120\" height=\"34\" rx=\"6\"/></g><text class=\"h c\" x=\"660\" y=\"62\">escuela</text><text class=\"h c\" x=\"660\" y=\"106\">biblioteca</text><text class=\"h c\" x=\"660\" y=\"150\">tienda</text><path class=\"ln2\" d=\"M562 100 h34\"/><text class=\"h s\" x=\"660\" y=\"196\">bases de datos</text></svg><figcaption>Workbench es el cliente: envía las instrucciones SQL al servidor MySQL, que guarda varias bases de datos.</figcaption></figure>\n<div class=\"callout\"><b>¿Y XAMPP?</b> Muchos laboratorios usan XAMPP, que instala un servidor web y <i>MariaDB</i>, un SGBD creado a partir de MySQL. Las instrucciones que verás en este módulo funcionan casi igual en los dos.</div>\n<h4>Instalación paso a paso</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 734 110\" role=\"img\" aria-label=\"Pasos para instalar MySQL: descargar, instalar, configurar y conectar\"><g class=\"cd\"><rect x=\"10\" y=\"20\" width=\"150\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"28\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"28\" y=\"43\">1</text><text class=\"h b\" x=\"93.0\" y=\"50\">Descargar</text><text class=\"h s\" x=\"85.0\" y=\"74\">MySQL Installer</text><path class=\"arr\" d=\"M166 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"196\" y=\"20\" width=\"150\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"214\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"214\" y=\"43\">2</text><text class=\"h b\" x=\"279.0\" y=\"50\">Instalar</text><text class=\"h s\" x=\"271.0\" y=\"74\">Server y Workbench</text><path class=\"arr\" d=\"M352 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"382\" y=\"20\" width=\"150\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"400\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"400\" y=\"43\">3</text><text class=\"h b\" x=\"465.0\" y=\"50\">Configurar</text><text class=\"h s\" x=\"457.0\" y=\"74\">puerto, root, servicio</text><path class=\"arr\" d=\"M538 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"568\" y=\"20\" width=\"150\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"586\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"586\" y=\"43\">4</text><text class=\"h b\" x=\"651.0\" y=\"50\">Conectar</text><text class=\"h s\" x=\"643.0\" y=\"74\">desde Workbench</text></svg><figcaption>La instalación en cuatro pasos. El paso 3 es el más importante: ahí defines el puerto y la contraseña de root.</figcaption></figure>\n<p>En Windows se usa el <b>MySQL Installer</b>, que se descarga del sitio oficial de MySQL. Elige la instalación con <b>MySQL Server</b> y <b>MySQL Workbench</b>.</p>\n<h4>Configuración del servidor</h4>\n<p>Durante la instalación, el asistente te pide algunos datos. Anótalos en tu cuaderno: los vas a necesitar cada vez que te conectes.</p>\n<table class=\"mini\"><tr><th>Puerto</th><td>3306 es el puerto por defecto de MySQL. Por ahí llegan las peticiones de los clientes.</td></tr>\n<tr><th>Usuario root</th><td>El administrador con todos los permisos. Ponle una contraseña segura y no la compartas.</td></tr>\n<tr><th>Servicio</th><td>Nombre con el que Windows arranca el servidor, por ejemplo, MySQL80. Puedes iniciarlo o detenerlo desde “Servicios”.</td></tr>\n<tr><th>Juego de caracteres</th><td>utf8mb4: guarda acentos, ñ y emojis sin problemas. Es el predeterminado en MySQL 8.</td></tr>\n<tr><th>Motor InnoDB</th><td>El motor de almacenamiento predeterminado. Respeta las claves foráneas y permite transacciones.</td></tr></table>\n<div class=\"callout\"><b>Si no conecta:</b> Revisa tres cosas en este orden: que el servicio de MySQL esté iniciado, que el usuario y la contraseña sean correctos y, si te conectas desde otra computadora, que el firewall no bloquee el puerto 3306.</div>\n<h4>Tu entorno de trabajo: MySQL Workbench</h4>\n<p>Al abrir Workbench aparece la conexión <i>Local instance</i>. Al entrar con la contraseña de root verás tres zonas:</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 720 270\" role=\"img\" aria-label=\"Partes de la ventana de MySQL Workbench: navegador, editor SQL y resultados\"><g class=\"ic\"><rect x=\"10\" y=\"10\" width=\"700\" height=\"250\" rx=\"8\"/><line x1=\"10\" y1=\"40\" x2=\"710\" y2=\"40\"/><line x1=\"190\" y1=\"40\" x2=\"190\" y2=\"260\"/><line x1=\"190\" y1=\"170\" x2=\"710\" y2=\"170\"/></g><circle class=\"kdot\" cx=\"30\" cy=\"25\" r=\"5\"/><circle class=\"kdot\" cx=\"48\" cy=\"25\" r=\"5\"/><circle class=\"kdot\" cx=\"66\" cy=\"25\" r=\"5\"/><text class=\"h s\" x=\"360\" y=\"30\">MySQL Workbench · conexión: Local instance 3306</text><text class=\"h c k l2\" x=\"24\" y=\"64\">SCHEMAS</text><text class=\"h c l2\" x=\"30\" y=\"90\">▾ escuela</text><text class=\"h c l2\" x=\"48\" y=\"112\">▾ Tables</text><text class=\"h c l2\" x=\"66\" y=\"134\">alumno</text><text class=\"h c l2\" x=\"66\" y=\"154\">carrera</text><text class=\"h c l2\" x=\"30\" y=\"178\">▸ biblioteca</text><rect class=\"tbm\" x=\"200\" y=\"50\" width=\"22\" height=\"20\" rx=\"3\"/><path class=\"arr\" d=\"M215 52 l-6 9 h6 l-4 8\" style=\"stroke-width:1.6\"/><text class=\"h c l2\" x=\"234\" y=\"66\">← ejecutar (rayo)</text><text class=\"h c l2\" x=\"210\" y=\"100\">1  SELECT VERSION();</text><text class=\"h c l2\" x=\"210\" y=\"124\">2  SHOW DATABASES;</text><text class=\"h c k l2\" x=\"210\" y=\"192\">Result Grid</text><rect class=\"tbh\" x=\"210\" y=\"200\" width=\"160\" height=\"24\"/><rect class=\"tb\" x=\"210\" y=\"224\" width=\"160\" height=\"24\"/><text class=\"h c k\" x=\"290\" y=\"217\">VERSION()</text><text class=\"h c\" x=\"290\" y=\"241\">8.0.40</text><text class=\"h s\" x=\"100\" y=\"250\">1 · Navigator</text><text class=\"h s\" x=\"600\" y=\"140\">2 · Editor SQL</text><text class=\"h s\" x=\"600\" y=\"236\">3 · Resultados</text></svg><figcaption>Las tres zonas de Workbench: el navegador de esquemas, el editor donde escribes SQL y la cuadrícula de resultados.</figcaption></figure>\n<p>Para comprobar que todo funciona, escribe estas instrucciones en el editor y presiona el rayo para ejecutarlas:</p>\n<pre class=\"sql\"><span class=\"kw\">SELECT</span> <span class=\"kw\">VERSION</span>();\n<span class=\"kw\">SHOW</span> <span class=\"kw\">DATABASES</span>;</pre>\n<h4>Cómo dejar listo tu entorno paso a paso</h4>\n<ol class=\"flujo\"><li><b>Descarga</b> el MySQL Installer del sitio oficial.</li><li><b>Instala</b> MySQL Server y MySQL Workbench.</li><li><b>Configura</b> el puerto 3306 y la contraseña de root, y anótalos.</li><li><b>Verifica</b> en “Servicios” que MySQL esté iniciado.</li><li><b>Conéctate</b> desde Workbench con la conexión Local instance.</li><li><b>Prueba</b> con SELECT VERSION(); y SHOW DATABASES;.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Cajero de una tienda departamental",
+    "texto": "Las cajas tienen instalado solo el programa cliente. Todas se conectan por la red al mismo servidor de base de datos, que está en la oficina.",
+    "resultado": "Cliente y servidor"
+   },
+   {
+    "titulo": "Sitio web de una escuela",
+    "texto": "El servidor web y MySQL viven en la misma máquina, así que el sitio se conecta a localhost por el puerto 3306.",
+    "resultado": "localhost y puerto"
+   },
+   {
+    "titulo": "Mantenimiento del sistema de un hospital",
+    "texto": "Antes de actualizar el servidor, el técnico detiene el servicio de MySQL; al terminar, lo vuelve a iniciar.",
+    "resultado": "Servicio del SGBD"
+   },
+   {
+    "titulo": "Nombres con acentos en una lista",
+    "texto": "Si la base no usa utf8mb4, “Muñoz” puede verse como “MuÃ±oz”. Por eso se configura el juego de caracteres desde el principio.",
+    "resultado": "Juego de caracteres"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“El laboratorio de cómputo del plantel tiene 20 computadoras con Windows. El docente instalará MySQL Server en la computadora del profesor y MySQL Workbench en las de los alumnos, para que todos trabajen con la misma base de datos a través de la red del laboratorio”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué papel cumple cada programa en el laboratorio?",
+    "ops": [
+     "Servidor",
+     "Cliente"
+    ],
+    "pts": 3,
+    "filas": [
+     "MySQL Server",
+     "MySQL Workbench",
+     "Consola mysql"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "Relaciona cada dato de configuración.",
+    "ops": [
+     "3306",
+     "root",
+     "utf8mb4",
+     "InnoDB"
+    ],
+    "pts": 4,
+    "filas": [
+     "Puerto por defecto de MySQL",
+     "Usuario administrador que se crea al instalar",
+     "Juego de caracteres que acepta acentos, ñ y emojis",
+     "Motor que respeta claves foráneas y permite transacciones"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué datos necesita Workbench para conectarse al servidor del profesor?",
+    "ops": [
+     "La dirección IP o el nombre del servidor",
+     "El puerto",
+     "El usuario y su contraseña",
+     "El número de serie de la computadora",
+     "La marca del monitor"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué revisarías primero en cada caso?",
+    "ops": [
+     "Que el servicio de MySQL esté iniciado",
+     "Que la contraseña sea correcta",
+     "Que el firewall no bloquee el puerto 3306"
+    ],
+    "pts": 3,
+    "filas": [
+     "Aparece “Access denied for user root”",
+     "En la computadora del profesor aparece “Can’t connect to MySQL server on localhost”",
+     "En el servidor sí conecta, pero desde las computadoras de los alumnos no"
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "q": "Conéctate a MySQL con Workbench (en tu casa o en el laboratorio) y ejecuta SELECT VERSION(); y SHOW DATABASES;. Toma una captura de pantalla donde se vean las instrucciones y el resultado, y súbela aquí. Si no tienes computadora, dibuja a mano en tu cuaderno la ventana de Workbench con sus tres zonas señaladas y sube una foto.",
+    "pts": 2
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Cuál es el puerto por defecto de MySQL?",
+   "ops": [
+    "80",
+    "3306",
+    "8080"
+   ]
+  },
+  {
+   "q": "MySQL Workbench es…",
+   "ops": [
+    "El servidor que guarda los datos",
+    "Un cliente gráfico para trabajar con el servidor",
+    "Un lenguaje de programación"
+   ]
+  },
+  {
+   "q": "¿Qué usuario tiene todos los permisos al instalar MySQL?",
+   "ops": [
+    "admin",
+    "root",
+    "alumno"
+   ]
+  },
+  {
+   "q": "¿Qué juego de caracteres conviene para guardar acentos y la ñ?",
+   "ops": [
+    "latin1",
+    "ascii",
+    "utf8mb4"
+   ]
+  },
+  {
+   "q": "Si aparece “Can’t connect to MySQL server on localhost”, lo primero que revisas es…",
+   "ops": [
+    "Que el servicio de MySQL esté iniciado",
+    "Que el monitor esté encendido",
+    "Que la tabla tenga clave primaria"
+   ]
+  }
+ ]
+}

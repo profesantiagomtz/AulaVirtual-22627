@@ -1,0 +1,10 @@
+{
+  "name": "Aula virtual",
+  "short_name": "Aula virtual",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fdfdfb",
+  "theme_color": "#1d4ea3",
+  "lang": "es-MX",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

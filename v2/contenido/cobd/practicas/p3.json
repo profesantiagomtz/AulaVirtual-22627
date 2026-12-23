@@ -1,0 +1,246 @@
+{
+ "n": 3,
+ "u": 1,
+ "ra": "1.2",
+ "h": 2,
+ "nombre": "Normalización de la base de datos (1FN, 2FN, 3FN)",
+ "mat": "Normalización en la plataforma",
+ "req": [
+  "1.2-2"
+ ],
+ "guia": {
+  "evid": "fijo",
+  "evidTitulo": "Tu esquema en tercera forma normal",
+  "evidBoton": "esquema",
+  "objetivo": "Normalizar hasta la tercera forma normal una tabla de la liga de fútbol, identificando valores múltiples, dependencias parciales y dependencias transitivas.",
+  "org": "Liga de fútbol del plantel (continuación de las prácticas 1 y 2)",
+  "reglas": "1. La coordinación de deportes lleva el registro de la liga en una sola hoja de cálculo, como la de abajo.\n2. En cada renglón anota la matrícula y el nombre del jugador, la clave y el nombre de su equipo, y en una sola celda todos los torneos que ha jugado, con los goles que metió en cada uno.\n3. Cada jugador pertenece a un solo equipo; cada torneo tiene una clave y un nombre.",
+  "tablaInicial": {
+   "n": "Registro de la liga (hoja de cálculo)",
+   "cols": [
+    "Mat_jug",
+    "Nom_jug",
+    "Clave_eq",
+    "Nom_eq",
+    "Torneos"
+   ],
+   "filas": [
+    [
+     "2401",
+     "Luis Pérez",
+     "EQ1",
+     "Halcones",
+     "T01 Copa Otoño, 3 goles; T02 Relámpago, 1 gol"
+    ],
+    [
+     "2402",
+     "Ana Ruiz",
+     "EQ1",
+     "Halcones",
+     "T01 Copa Otoño, 2 goles"
+    ],
+    [
+     "2403",
+     "Iván Soto",
+     "EQ2",
+     "Pumas",
+     "T01 Copa Otoño, 0 goles; T02 Relámpago, 4 goles"
+    ]
+   ]
+  },
+  "pasos": [
+   "<b>Primera forma normal (1FN).</b> Busca la columna que guarda varios valores en una celda. Al separarla, cada torneo queda en su propia fila con Clave_tor, Nom_tor y Goles. Elige abajo la columna y la nueva clave primaria, y presiona <b>Revisar</b>.",
+   "<b>Segunda forma normal (2FN).</b> La tabla en 1FN queda así: Registro(<u>Mat_jug, Clave_tor</u>, Nom_jug, Clave_eq, Nom_eq, Nom_tor, Goles). Indica de qué parte de la clave depende cada atributo. Truco: tapa con la mano parte de la clave; si todavía sabes el valor, la dependencia es parcial.",
+   "<b>Tercera forma normal (3FN).</b> Al separar las dependencias parciales quedan Jugador(<u>Mat_jug</u>, Nom_jug, Clave_eq, Nom_eq), Torneo(<u>Clave_tor</u>, Nom_tor) y Juega(<u>Mat_jug, Clave_tor</u>, Goles). Encuentra la dependencia transitiva que todavía queda.",
+   "Revisa tu <b>esquema en 3FN</b>: cada dato se guarda una sola vez y las tablas se unen con claves foráneas. Compáralo con el esquema de la Práctica 2.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu esquema y pégalo en tu cuaderno como evidencia."
+  ],
+  "final": [
+   {
+    "n": "Equipo",
+    "cols": [
+     {
+      "c": "Clave_eq",
+      "pk": 1
+     },
+     {
+      "c": "Nom_eq"
+     }
+    ]
+   },
+   {
+    "n": "Jugador",
+    "cols": [
+     {
+      "c": "Mat_jug",
+      "pk": 1
+     },
+     {
+      "c": "Nom_jug"
+     },
+     {
+      "c": "Clave_eq1",
+      "fk": "Equipo"
+     }
+    ]
+   },
+   {
+    "n": "Torneo",
+    "cols": [
+     {
+      "c": "Clave_tor",
+      "pk": 1
+     },
+     {
+      "c": "Nom_tor"
+     }
+    ]
+   },
+   {
+    "n": "Juega",
+    "inter": 1,
+    "cols": [
+     {
+      "c": "Mat_jug1",
+      "pk": 1,
+      "fk": "Jugador"
+     },
+     {
+      "c": "Clave_tor1",
+      "pk": 1,
+      "fk": "Torneo"
+     },
+     {
+      "c": "Goles"
+     }
+    ]
+   }
+  ],
+  "entrega": "Tu esquema normalizado hasta la tercera forma normal, armado en la plataforma. Descárgalo como imagen y pégalo en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "selects",
+    "titulo": "Primera forma normal",
+    "puntos": 3,
+    "descuento": 1,
+    "ayuda": "Una celda en 1FN guarda un solo valor, y toda tabla necesita una clave primaria que no se repita.",
+    "filas": [
+     {
+      "t": "¿Qué columna tiene varios valores en una celda?",
+      "ops": [
+       "Mat_jug",
+       "Nom_jug",
+       "Clave_eq",
+       "Nom_eq",
+       "Torneos"
+      ],
+      "pista": "Esa columna tiene un solo valor en cada celda. Busca la celda que guarda varios torneos."
+     },
+     {
+      "t": "Con una fila por torneo, ¿cuál es la clave primaria?",
+      "ops": [
+       "Mat_jug",
+       "Clave_tor",
+       "Mat_jug + Clave_tor",
+       "Mat_jug + Clave_eq"
+      ]
+     }
+    ]
+   },
+   {
+    "paso": 1,
+    "tipo": "selects",
+    "titulo": "Segunda forma normal",
+    "puntos": 4,
+    "descuento": 1,
+    "ayuda": "La clave es Mat_jug + Clave_tor. Elige de qué depende cada atributo.",
+    "filas": [
+     {
+      "t": "Nom_jug",
+      "ops": [
+       "Solo de Mat_jug",
+       "Solo de Clave_tor",
+       "De toda la clave"
+      ],
+      "pista": "Nom_jug: tapa Clave_tor. Con la matrícula, ¿ya sabes el nombre del jugador?"
+     },
+     {
+      "t": "Clave_eq",
+      "ops": [
+       "Solo de Mat_jug",
+       "Solo de Clave_tor",
+       "De toda la clave"
+      ],
+      "pista": "Clave_eq: cada jugador pertenece a un solo equipo, sin importar el torneo."
+     },
+     {
+      "t": "Nom_eq",
+      "ops": [
+       "Solo de Mat_jug",
+       "Solo de Clave_tor",
+       "De toda la clave"
+      ],
+      "pista": "Nom_eq: si sabes quién es el jugador, sabes su equipo y su nombre; el torneo no importa."
+     },
+     {
+      "t": "Nom_tor",
+      "ops": [
+       "Solo de Mat_jug",
+       "Solo de Clave_tor",
+       "De toda la clave"
+      ],
+      "pista": "Nom_tor: el nombre del torneo no cambia según el jugador."
+     },
+     {
+      "t": "Goles",
+      "ops": [
+       "Solo de Mat_jug",
+       "Solo de Clave_tor",
+       "De toda la clave"
+      ],
+      "pista": "Goles: son los de ese jugador en ese torneo. ¿Te basta con uno solo de los dos datos?"
+     }
+    ]
+   },
+   {
+    "paso": 2,
+    "tipo": "selects",
+    "titulo": "Tercera forma normal",
+    "puntos": 3,
+    "descuento": 1,
+    "ayuda": "Una dependencia transitiva es A → B → C: un atributo depende de otro que no es clave.",
+    "filas": [
+     {
+      "t": "¿Qué tabla tiene una dependencia transitiva?",
+      "ops": [
+       "Jugador",
+       "Torneo",
+       "Juega"
+      ],
+      "pista": "En esa tabla todos los atributos dependen directo de su clave. Busca la tabla con un dato de otra entidad."
+     },
+     {
+      "t": "¿Qué atributo depende de otro que no es clave?",
+      "ops": [
+       "Nom_jug",
+       "Clave_eq",
+       "Nom_eq"
+      ],
+      "pista": "Ese atributo sí depende directamente del jugador. Busca el dato que en realidad describe al equipo."
+     },
+     {
+      "t": "¿De cuál atributo depende?",
+      "ops": [
+       "Mat_jug",
+       "Nom_jug",
+       "Clave_eq"
+      ],
+      "pista": "Piensa en la cadena Mat_jug → ? → Nom_eq."
+     }
+    ]
+   }
+  ]
+ }
+}

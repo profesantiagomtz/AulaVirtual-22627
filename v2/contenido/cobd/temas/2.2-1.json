@@ -1,0 +1,138 @@
+{
+ "id": "2.2-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> En tu escuela, ¿todos pueden ver todo? Piensa en lo que ve un alumno en su portal, lo que ve un prefecto y lo que ve control escolar. ¿Los datos son los mismos o cada quien ve una parte?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y crea las vistas de ejemplo en MySQL Workbench con la base escuela. Copia en tu cuaderno para qué sirven las vistas y cuándo son actualizables. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la papelería. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿qué diferencia hay entre una tabla y una vista?</i></p>",
+  "apuntes": "<h4>¿Qué es una vista?</h4>\n<p>Una <b>vista</b> es una consulta SELECT que se guarda en la base de datos con un nombre. Se usa como si fuera una tabla, pero es una <b>tabla virtual</b>: no guarda datos propios, sino que los lee de las tablas reales cada vez que la consultas. Por eso siempre muestra la información actualizada.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 670 260\" role=\"img\" aria-label=\"Una vista junta columnas de Alumno y Carrera\"><text class=\"h b\" x=\"166\" y=\"32\">Alumno</text>\n<rect class=\"tb\" x=\"20\" y=\"40\" width=\"291\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"40\" width=\"291\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"99\" y=\"68\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"99\" y=\"94\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"40\" x2=\"97\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"40\" x2=\"189\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"66\" x2=\"311\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"92\" x2=\"311\" y2=\"92\"/>\n<text class=\"h c k u\" x=\"58\" y=\"58\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"58\">Nom_alum</text>\n<text class=\"h c k\" x=\"250\" y=\"58\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"58\" y=\"84\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"84\">Ana Torres</text>\n<text class=\"h c\" x=\"250\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"58\" y=\"110\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"110\">Luis Pérez</text>\n<text class=\"h c\" x=\"250\" y=\"110\">CON</text><text class=\"h b\" x=\"120\" y=\"160\">Carrera</text>\n<rect class=\"tb\" x=\"20\" y=\"168\" width=\"199\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"168\" width=\"199\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"114\" y=\"196\" width=\"103\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"114\" y=\"222\" width=\"103\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"112\" y1=\"168\" x2=\"112\" y2=\"246\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"194\" x2=\"219\" y2=\"194\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"220\" x2=\"219\" y2=\"220\"/>\n<text class=\"h c k u\" x=\"66\" y=\"186\">Clave_carr</text>\n<text class=\"h c k\" x=\"166\" y=\"186\">Nom_carr</text>\n<text class=\"h c\" x=\"66\" y=\"212\">INF</text>\n<text class=\"h c\" x=\"166\" y=\"212\">Informática</text>\n<text class=\"h c\" x=\"66\" y=\"238\">CON</text>\n<text class=\"h c\" x=\"166\" y=\"238\">Contabilidad</text><rect class=\"ln2\" x=\"429\" y=\"69\" width=\"223\" height=\"128\" rx=\"8\"/><path class=\"arr\" d=\"M321 79 C381 79 371 142 423 142 m-10 -8 l10 8 l-10 8\"/><path class=\"arr\" d=\"M229 207 C289 207 371 142 423 142\"/><text class=\"h b\" x=\"540\" y=\"95\">vw_alumno_carrera</text>\n<rect class=\"tb\" x=\"441\" y=\"103\" width=\"199\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"441\" y=\"103\" width=\"199\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"533\" y1=\"103\" x2=\"533\" y2=\"181\"/>\n<line class=\"tbl\" x1=\"441\" y1=\"129\" x2=\"640\" y2=\"129\"/>\n<line class=\"tbl\" x1=\"441\" y1=\"155\" x2=\"640\" y2=\"155\"/>\n<text class=\"h c k\" x=\"487\" y=\"121\">Nom_alum</text>\n<text class=\"h c k\" x=\"586\" y=\"121\">Nom_carr</text>\n<text class=\"h c\" x=\"487\" y=\"147\">Ana Torres</text>\n<text class=\"h c\" x=\"586\" y=\"147\">Informática</text>\n<text class=\"h c\" x=\"487\" y=\"173\">Luis Pérez</text>\n<text class=\"h c\" x=\"586\" y=\"173\">Contabilidad</text><text class=\"h s\" x=\"540\" y=\"215\">tabla virtual: no guarda datos,</text><text class=\"h s\" x=\"540\" y=\"233\">los lee de las tablas cada vez</text></svg><figcaption>La vista vw_alumno_carrera es una consulta guardada con nombre. Se usa como si fuera una tabla, pero sus datos vienen de Alumno y Carrera.</figcaption></figure>\n<h4>Crear y usar una vista</h4>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">VIEW</span> vw_alumno_carrera <span class=\"kw\">AS</span>\n<span class=\"kw\">SELECT</span> A.Nom_alum, C.Nom_carr\n<span class=\"kw\">FROM</span> Alumno <span class=\"kw\">AS</span> A\n<span class=\"kw\">INNER</span> <span class=\"kw\">JOIN</span> Carrera <span class=\"kw\">AS</span> C <span class=\"kw\">ON</span> A.Clave_carr1 = C.Clave_carr;\n<span class=\"cm\">-- Se consulta igual que una tabla</span>\n<span class=\"kw\">SELECT</span> * <span class=\"kw\">FROM</span> vw_alumno_carrera <span class=\"kw\">WHERE</span> Nom_carr = <span class=\"st\">'Informática'</span>;</pre>\n<div class=\"callout\"><b>Nombres:</b> Empieza el nombre de tus vistas con vw_ para distinguirlas de las tablas a simple vista.</div>\n<h4>¿Para qué sirven?</h4>\n<table class=\"mini\"><tr><th>Simplificar</th><td>Una consulta larga, con varios JOIN, se escribe una vez y después basta con SELECT * FROM la vista.</td></tr>\n<tr><th>Proteger</th><td>Se le da permiso al usuario sobre la vista y no sobre la tabla, así solo ve las columnas y filas que necesita.</td></tr>\n<tr><th>Unificar</th><td>Todos los reportes usan el mismo cálculo, porque está guardado en la vista.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 690 158\" role=\"img\" aria-label=\"Una vista que oculta la columna Salario\"><text class=\"h b\" x=\"194\" y=\"32\">Empleado</text>\n<rect class=\"tb\" x=\"20\" y=\"40\" width=\"348\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"40\" width=\"348\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"92\" y=\"68\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"92\" y=\"94\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"90\" y1=\"40\" x2=\"90\" y2=\"118\"/>\n<rect class=\"tbm\" x=\"184\" y=\"68\" width=\"66\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"184\" y=\"94\" width=\"66\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"182\" y1=\"40\" x2=\"182\" y2=\"118\"/>\n<rect class=\"tbm\" x=\"254\" y=\"68\" width=\"42\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"254\" y=\"94\" width=\"42\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"252\" y1=\"40\" x2=\"252\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"298\" y1=\"40\" x2=\"298\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"66\" x2=\"368\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"92\" x2=\"368\" y2=\"92\"/>\n<text class=\"h c k u\" x=\"55\" y=\"58\">Num_emp</text>\n<text class=\"h c k\" x=\"136\" y=\"58\">Nom_emp</text>\n<text class=\"h c k\" x=\"217\" y=\"58\">Puesto</text>\n<text class=\"h c k\" x=\"275\" y=\"58\">Ext</text>\n<text class=\"h c k\" x=\"333\" y=\"58\">Salario</text>\n<text class=\"h c\" x=\"55\" y=\"84\">E01</text>\n<text class=\"h c\" x=\"136\" y=\"84\">Rosa Díaz</text>\n<text class=\"h c\" x=\"217\" y=\"84\">Cajera</text>\n<text class=\"h c\" x=\"275\" y=\"84\">101</text>\n<text class=\"h c bad\" x=\"333\" y=\"84\">9800.00</text>\n<text class=\"h c\" x=\"55\" y=\"110\">E02</text>\n<text class=\"h c\" x=\"136\" y=\"110\">Jorge Luna</text>\n<text class=\"h c\" x=\"217\" y=\"110\">Almacén</text>\n<text class=\"h c\" x=\"275\" y=\"110\">102</text>\n<text class=\"h c bad\" x=\"333\" y=\"110\">9200.00</text>\n<path class=\"red\" d=\"M302 71 L364 87\"/>\n<path class=\"red\" d=\"M302 97 L364 113\"/><rect class=\"ln2\" x=\"448\" y=\"12\" width=\"228\" height=\"118\" rx=\"8\"/><path class=\"arr\" d=\"M378 79 h60 m-10 -8 l10 8 l-10 8\"/><text class=\"h b\" x=\"562\" y=\"32\">vw_directorio</text>\n<rect class=\"tb\" x=\"458\" y=\"40\" width=\"208\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"458\" y=\"40\" width=\"208\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"550\" y1=\"40\" x2=\"550\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"620\" y1=\"40\" x2=\"620\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"458\" y1=\"66\" x2=\"666\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"458\" y1=\"92\" x2=\"666\" y2=\"92\"/>\n<text class=\"h c k\" x=\"504\" y=\"58\">Nom_emp</text>\n<text class=\"h c k\" x=\"585\" y=\"58\">Puesto</text>\n<text class=\"h c k\" x=\"643\" y=\"58\">Ext</text>\n<text class=\"h c\" x=\"504\" y=\"84\">Rosa Díaz</text>\n<text class=\"h c\" x=\"585\" y=\"84\">Cajera</text>\n<text class=\"h c\" x=\"643\" y=\"84\">101</text>\n<text class=\"h c\" x=\"504\" y=\"110\">Jorge Luna</text>\n<text class=\"h c\" x=\"585\" y=\"110\">Almacén</text>\n<text class=\"h c\" x=\"643\" y=\"110\">102</text><text class=\"h bad\" x=\"333\" y=\"144\">el salario no se ve</text><text class=\"h s\" x=\"562\" y=\"156\">lo que ve el personal de recepción</text></svg><figcaption>Con una vista, cada usuario ve solo las columnas que necesita. Recepción consulta el directorio sin ver los salarios.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">VIEW</span> vw_directorio <span class=\"kw\">AS</span>\n<span class=\"kw\">SELECT</span> Nom_emp, Puesto, Ext <span class=\"kw\">FROM</span> Empleado;</pre>\n<h4>Modificar y eliminar vistas</h4>\n<pre class=\"sql\"><span class=\"cm\">-- Cambiar la consulta de una vista que ya existe</span>\n<span class=\"kw\">CREATE</span> <span class=\"kw\">OR</span> <span class=\"kw\">REPLACE</span> <span class=\"kw\">VIEW</span> vw_directorio <span class=\"kw\">AS</span>\n<span class=\"kw\">SELECT</span> Nom_emp, Puesto, Ext, Correo <span class=\"kw\">FROM</span> Empleado;\n<span class=\"cm\">-- Ver qué vistas hay en la base</span>\n<span class=\"kw\">SHOW</span> FULL <span class=\"kw\">TABLES</span> <span class=\"kw\">WHERE</span> Table_type = <span class=\"st\">'VIEW'</span>;\n<span class=\"cm\">-- Eliminar una vista (las tablas y sus datos no se tocan)</span>\n<span class=\"kw\">DROP</span> <span class=\"kw\">VIEW</span> <span class=\"kw\">IF</span> <span class=\"kw\">EXISTS</span> vw_directorio;</pre>\n<h4>Vistas actualizables</h4>\n<p>Algunas vistas permiten hacer INSERT, UPDATE o DELETE, y el cambio se guarda en la tabla real. Para eso, la vista debe ser sencilla: <b>de una sola tabla</b> y sin funciones de agregado (SUM, COUNT…), GROUP BY ni DISTINCT.</p>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">VIEW</span> vw_prod_baratos <span class=\"kw\">AS</span>\n<span class=\"kw\">SELECT</span> Clave_prod, Nom_prod, Precio <span class=\"kw\">FROM</span> Producto\n<span class=\"kw\">WHERE</span> Precio &lt; 50\n<span class=\"kw\">WITH</span> <span class=\"kw\">CHECK</span> <span class=\"kw\">OPTION</span>;</pre>\n<div class=\"callout\"><b>WITH CHECK OPTION:</b> Impide guardar desde la vista una fila que después no se vería en ella. En este ejemplo, no deja poner por la vista un precio de 50 o más.</div>\n<h4>Cómo crear una vista paso a paso</h4>\n<ol class=\"flujo\"><li><b>Escribe</b> y prueba primero la consulta SELECT.</li><li><b>Revisa</b> que muestre solo las columnas y filas necesarias.</li><li><b>Agrega</b> CREATE VIEW vw_nombre AS antes del SELECT.</li><li><b>Consulta</b> la vista con SELECT * FROM.</li><li><b>Modifícala</b> con CREATE OR REPLACE VIEW si hace falta.</li><li><b>Elimínala</b> con DROP VIEW cuando ya no se use.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Portal del alumno",
+    "texto": "El alumno consulta sus calificaciones desde una vista que solo muestra sus materias, no las de los demás.",
+    "resultado": "Vista para proteger"
+   },
+   {
+    "titulo": "Recursos humanos",
+    "texto": "Recepción tiene un directorio con nombre, puesto y extensión, pero no puede ver los salarios.",
+    "resultado": "Ocultar columnas"
+   },
+   {
+    "titulo": "Tablero de ventas",
+    "texto": "El gerente abre cada mañana vw_ventas_hoy, que ya trae los JOIN y los totales del día.",
+    "resultado": "Simplificar consultas"
+   },
+   {
+    "titulo": "Tienda en línea",
+    "texto": "La página muestra solo los productos activos con existencia, a partir de una vista con WHERE Activo = 1.",
+    "resultado": "Vista con filtro"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La papelería La Pluma tiene las tablas Producto(<u>Clave_prod</u>, Nom_prod, Precio, Existencia) y Venta(<u>Folio</u>, Fecha, Clave_prod1 FK, Cantidad). La dueña quiere consultas rápidas sin tener que escribir los JOIN cada vez”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué instrucción usas en cada caso?",
+    "ops": [
+     "CREATE VIEW",
+     "CREATE OR REPLACE VIEW",
+     "SELECT * FROM",
+     "DROP VIEW"
+    ],
+    "pts": 3,
+    "filas": [
+     "Crear la vista de productos con existencia menor a 10",
+     "Agregar el precio a esa vista, que ya existe",
+     "Ver los datos de la vista",
+     "Eliminar una vista que ya no se usa"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué ventajas tiene usar vistas?",
+    "ops": [
+     "Simplifican consultas largas",
+     "Ocultan columnas confidenciales",
+     "Duplican los datos como respaldo",
+     "Muestran siempre los datos actualizados"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Se puede hacer un UPDATE a través de cada vista?",
+    "ops": [
+     "Sí",
+     "No"
+    ],
+    "pts": 4,
+    "filas": [
+     "SELECT Clave_prod, Nom_prod, Precio FROM Producto",
+     "SELECT Clave_prod1, SUM(Cantidad) FROM Venta GROUP BY Clave_prod1",
+     "SELECT DISTINCT Fecha FROM Venta",
+     "SELECT * FROM Producto WHERE Existencia < 10"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Cuáles instrucciones crean bien una vista?",
+    "ops": [
+     "CREATE VIEW vw_agotados AS SELECT Nom_prod FROM Producto WHERE Existencia = 0;",
+     "CREATE VIEW vw_agotados SELECT Nom_prod FROM Producto;",
+     "CREATE OR REPLACE VIEW vw_caros AS SELECT Nom_prod, Precio FROM Producto WHERE Precio > 100;",
+     "CREATE TABLE VIEW vw_caros AS Producto;"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, dos vistas para la papelería: 1) vw_por_surtir, con los productos que tienen menos de 10 piezas; 2) vw_ventas_detalle, con el folio, la fecha, el nombre del producto, la cantidad y el importe (Cantidad * Precio). Escribe también cómo las consultas. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Una vista es…",
+   "ops": [
+    "Una copia de la tabla",
+    "Una consulta guardada con nombre que se usa como tabla",
+    "Un respaldo de la base"
+   ]
+  },
+  {
+   "q": "¿Qué instrucción elimina una vista?",
+   "ops": [
+    "DELETE VIEW",
+    "DROP VIEW",
+    "DROP TABLE"
+   ]
+  },
+  {
+   "q": "Si cambias un precio en la tabla Producto, la vista…",
+   "ops": [
+    "Muestra el precio nuevo",
+    "Sigue con el precio anterior",
+    "Se borra"
+   ]
+  },
+  {
+   "q": "¿Cuál vista NO es actualizable?",
+   "ops": [
+    "Una de una sola tabla sin funciones",
+    "Una con SUM y GROUP BY",
+    "Una que solo oculta columnas"
+   ]
+  },
+  {
+   "q": "¿Para qué sirve WITH CHECK OPTION?",
+   "ops": [
+    "Para impedir guardar filas que la vista no mostraría",
+    "Para revisar la ortografía",
+    "Para hacer más rápida la vista"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "n": 2,
+ "verificas": [
+  {
+   "paso": 0
+  },
+  {
+   "paso": 1,
+   "fks": [
+    {
+     "a": "Equipo",
+     "b": "Jugador",
+     "card": "1:N",
+     "en": [
+      "Jugador"
+     ],
+     "uniq": false,
+     "regla": 3
+    },
+    {
+     "a": "Equipo",
+     "b": "Entrenador",
+     "card": "1:1",
+     "en": [
+      "Entrenador",
+      "Equipo"
+     ],
+     "uniq": true,
+     "regla": 4
+    }
+   ]
+  },
+  {
+   "paso": 2,
+   "a": "Equipo",
+   "b": "Torneo",
+   "atr": [
+    [
+     "Lugar",
+     [
+      "lugar",
+      "posicion",
+      "pos"
+     ]
+    ]
+   ],
+   "regla": 5
+  }
+ ],
+ "modeloInicial": {
+  "liberarAlEntregar": "p1",
+  "modelo": {
+   "tablas": [
+    {
+     "n": "Equipo",
+     "cols": [
+      "Clave_eq",
+      "Nom_eq",
+      "Color_eq"
+     ]
+    },
+    {
+     "n": "Jugador",
+     "cols": [
+      "Mat_jug",
+      "Nom_jug",
+      "Num_play"
+     ]
+    },
+    {
+     "n": "Entrenador",
+     "cols": [
+      "Clave_ent",
+      "Nom_ent",
+      "Tel_ent"
+     ]
+    },
+    {
+     "n": "Torneo",
+     "cols": [
+      "Clave_tor",
+      "Nom_tor",
+      "Fecha_ini"
+     ]
+    }
+   ],
+   "rels": [
+    [
+     "Equipo",
+     "Jugador",
+     "1:N"
+    ],
+    [
+     "Equipo",
+     "Entrenador",
+     "1:1"
+    ],
+    [
+     "Equipo",
+     "Torneo",
+     "N:M"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "1.3-2",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 0,
+   "retro": "CREATE TABLE define una tabla nueva con sus columnas."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "DECIMAL guarda cantidades exactas con decimales."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "ALTER TABLE modifica la estructura sin perder los datos."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "La tabla a la que apunta la clave foránea debe existir antes."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "La ingeniería directa convierte el diagrama en el script SQL y lo ejecuta."
+  }
+ ]
+}

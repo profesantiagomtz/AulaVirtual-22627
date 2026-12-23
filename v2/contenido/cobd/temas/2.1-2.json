@@ -1,0 +1,146 @@
+{
+ "id": "2.1-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> En una tienda en línea escribes “tenis” y eliges: talla 26, color negro, del más barato al más caro. ¿Qué le está pidiendo la página a la base de datos con cada filtro?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba cada consulta en MySQL Workbench con los datos que capturaste en el tema anterior. Copia en tu cuaderno las tablas de operadores y de funciones de agregado. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la biblioteca. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿para qué sirve un JOIN?</i></p>",
+  "apuntes": "<h4>La consulta SELECT</h4>\n<p>Una <b>consulta</b> le pide datos a la base sin cambiarlos. Su forma básica tiene cuatro partes, que siempre se escriben en este orden:</p>\n<table class=\"mini\"><tr><th>SELECT</th><td>Qué columnas quieres ver. El asterisco (*) significa “todas”.</td></tr>\n<tr><th>FROM</th><td>De qué tabla salen los datos.</td></tr>\n<tr><th>WHERE</th><td>Qué filas cumplen la condición. Es opcional.</td></tr>\n<tr><th>ORDER BY</th><td>Cómo se ordena el resultado: ASC (de menor a mayor) o DESC (de mayor a menor).</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 767 240\" role=\"img\" aria-label=\"Una consulta SELECT elige columnas y filtra filas\"><text class=\"h l\" x=\"10\" y=\"22\">SELECT Nom_alum, Sem_alum FROM Alumno WHERE Clave_carr1 = 'INF';</text><text class=\"h b\" x=\"334\" y=\"82\">Alumno</text>\n<rect class=\"tb\" x=\"150\" y=\"90\" width=\"368\" height=\"130\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"150\" y=\"90\" width=\"368\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"229\" y=\"118\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"229\" y=\"170\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"229\" y=\"196\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"227\" y1=\"90\" x2=\"227\" y2=\"220\"/>\n<rect class=\"tbm\" x=\"321\" y=\"118\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"321\" y=\"170\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"321\" y=\"196\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"319\" y1=\"90\" x2=\"319\" y2=\"220\"/>\n<line class=\"tbl\" x1=\"396\" y1=\"90\" x2=\"396\" y2=\"220\"/>\n<line class=\"tbl\" x1=\"150\" y1=\"116\" x2=\"518\" y2=\"116\"/>\n<line class=\"tbl\" x1=\"150\" y1=\"142\" x2=\"518\" y2=\"142\"/>\n<line class=\"tbl\" x1=\"150\" y1=\"168\" x2=\"518\" y2=\"168\"/>\n<line class=\"tbl\" x1=\"150\" y1=\"194\" x2=\"518\" y2=\"194\"/>\n<text class=\"h c k u\" x=\"188\" y=\"108\">Mat_alum</text>\n<text class=\"h c k\" x=\"273\" y=\"108\">Nom_alum</text>\n<text class=\"h c k\" x=\"358\" y=\"108\">Sem_alum</text>\n<text class=\"h c k\" x=\"457\" y=\"108\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"188\" y=\"134\">240101</text>\n<text class=\"h c\" x=\"273\" y=\"134\">Ana Torres</text>\n<text class=\"h c\" x=\"358\" y=\"134\">4</text>\n<text class=\"h c\" x=\"457\" y=\"134\">INF</text>\n<text class=\"h c\" x=\"188\" y=\"160\">240102</text>\n<text class=\"h c\" x=\"273\" y=\"160\">Luis Pérez</text>\n<text class=\"h c\" x=\"358\" y=\"160\">5</text>\n<text class=\"h c\" x=\"457\" y=\"160\">CON</text>\n<text class=\"h c\" x=\"188\" y=\"186\">240103</text>\n<text class=\"h c\" x=\"273\" y=\"186\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"358\" y=\"186\">4</text>\n<text class=\"h c\" x=\"457\" y=\"186\">INF</text>\n<text class=\"h c\" x=\"188\" y=\"212\">240104</text>\n<text class=\"h c\" x=\"273\" y=\"212\">Pedro Gil</text>\n<text class=\"h c\" x=\"358\" y=\"212\">2</text>\n<text class=\"h c\" x=\"457\" y=\"212\">INF</text><path class=\"arr\" d=\"M273 40 v30 m-8 -10 l8 10 l8 -10\"/><path class=\"arr\" d=\"M358 40 v30 m-8 -10 l8 10 l8 -10\"/><text class=\"h l\" x=\"376\" y=\"60\">SELECT: columnas</text><path class=\"arr alt\" d=\"M118 129 h24 m-10 -8 l10 8 l-10 8\"/><path class=\"arr alt\" d=\"M118 181 h24 m-10 -8 l10 8 l-10 8\"/><path class=\"arr alt\" d=\"M118 207 h24 m-10 -8 l10 8 l-10 8\"/><text class=\"h ok2\" x=\"62\" y=\"160\">WHERE:</text><text class=\"h ok2\" x=\"62\" y=\"180\">filas</text><path class=\"arr\" d=\"M528 155 h40 m-10 -8 l10 8 l-10 8\"/><text class=\"h b\" x=\"662\" y=\"82\">Resultado</text>\n<rect class=\"tb\" x=\"578\" y=\"90\" width=\"169\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"578\" y=\"90\" width=\"169\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"670\" y1=\"90\" x2=\"670\" y2=\"194\"/>\n<line class=\"tbl\" x1=\"578\" y1=\"116\" x2=\"747\" y2=\"116\"/>\n<line class=\"tbl\" x1=\"578\" y1=\"142\" x2=\"747\" y2=\"142\"/>\n<line class=\"tbl\" x1=\"578\" y1=\"168\" x2=\"747\" y2=\"168\"/>\n<text class=\"h c k\" x=\"624\" y=\"108\">Nom_alum</text>\n<text class=\"h c k\" x=\"708\" y=\"108\">Sem_alum</text>\n<text class=\"h c\" x=\"624\" y=\"134\">Ana Torres</text>\n<text class=\"h c\" x=\"708\" y=\"134\">4</text>\n<text class=\"h c\" x=\"624\" y=\"160\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"708\" y=\"160\">4</text>\n<text class=\"h c\" x=\"624\" y=\"186\">Pedro Gil</text>\n<text class=\"h c\" x=\"708\" y=\"186\">2</text></svg><figcaption>SELECT elige las columnas; WHERE elige las filas. El resultado es una tabla nueva que solo vive en pantalla.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">SELECT</span> * <span class=\"kw\">FROM</span> Alumno;\n<span class=\"kw\">SELECT</span> Nom_alum, Sem_alum <span class=\"kw\">FROM</span> Alumno\n<span class=\"kw\">WHERE</span> Clave_carr1 = <span class=\"st\">'INF'</span>\n<span class=\"kw\">ORDER</span> <span class=\"kw\">BY</span> Nom_alum <span class=\"kw\">ASC</span>;</pre>\n<h4>Operadores</h4>\n<p>Los operadores sirven para calcular y para escribir condiciones en el WHERE.</p>\n<table class=\"mini\"><tr><th>Aritméticos</th><td>+ (suma), - (resta), * (multiplicación), / (división), % (residuo).</td></tr>\n<tr><th>De comparación</th><td>= (igual), &lt;&gt; (diferente), &lt;, &gt;, &lt;=, &gt;=, BETWEEN (entre dos valores), IN (en una lista), LIKE (parecido a un patrón), IS NULL (vacío).</td></tr>\n<tr><th>Lógicos</th><td>AND (se cumplen las dos), OR (se cumple al menos una), NOT (lo contrario).</td></tr></table>\n<pre class=\"sql\"><span class=\"cm\">-- Precio con IVA, con un nombre nuevo para la columna (alias)</span>\n<span class=\"kw\">SELECT</span> Nom_prod, Precio * 1.16 <span class=\"kw\">AS</span> Precio_IVA <span class=\"kw\">FROM</span> Producto;\n<span class=\"cm\">-- Alumnos de 3.º a 5.º semestre que estudian Informática</span>\n<span class=\"kw\">SELECT</span> Nom_alum <span class=\"kw\">FROM</span> Alumno\n<span class=\"kw\">WHERE</span> Sem_alum <span class=\"kw\">BETWEEN</span> 3 <span class=\"kw\">AND</span> 5 <span class=\"kw\">AND</span> Clave_carr1 = <span class=\"st\">'INF'</span>;\n<span class=\"cm\">-- Nombres que empiezan con A</span>\n<span class=\"kw\">SELECT</span> Nom_alum <span class=\"kw\">FROM</span> Alumno <span class=\"kw\">WHERE</span> Nom_alum <span class=\"kw\">LIKE</span> <span class=\"st\">'A%'</span>;\n<span class=\"cm\">-- Materias de una lista</span>\n<span class=\"kw\">SELECT</span> * <span class=\"kw\">FROM</span> Materia <span class=\"kw\">WHERE</span> Clave_m <span class=\"kw\">IN</span> (<span class=\"st\">'COBD'</span>, <span class=\"st\">'MATE'</span>);</pre>\n<div class=\"callout\"><b>Comodines de LIKE:</b> El signo % sustituye cualquier cantidad de caracteres y el guion bajo (_) sustituye exactamente uno. 'A%' son los que empiezan con A; '%ez' los que terminan en ez.</div>\n<h4>Funciones de agregado y agrupación</h4>\n<p>Las <b>funciones de agregado</b> resumen muchas filas en un solo valor:</p>\n<table class=\"mini\"><tr><th>COUNT</th><td>Cuenta filas.</td></tr><tr><th>SUM</th><td>Suma los valores.</td></tr><tr><th>AVG</th><td>Calcula el promedio.</td></tr><tr><th>MAX / MIN</th><td>Encuentra el valor mayor o el menor.</td></tr></table>\n<pre class=\"sql\"><span class=\"kw\">SELECT</span> <span class=\"kw\">COUNT</span>(*) <span class=\"kw\">AS</span> Total <span class=\"kw\">FROM</span> Alumno;\n<span class=\"cm\">-- Cuántos alumnos hay en cada carrera</span>\n<span class=\"kw\">SELECT</span> Clave_carr1, <span class=\"kw\">COUNT</span>(*) <span class=\"kw\">AS</span> Alumnos <span class=\"kw\">FROM</span> Alumno\n<span class=\"kw\">GROUP</span> <span class=\"kw\">BY</span> Clave_carr1\n<span class=\"kw\">HAVING</span> <span class=\"kw\">COUNT</span>(*) &gt; 10;</pre>\n<div class=\"callout\"><b>WHERE o HAVING:</b> WHERE filtra filas <u>antes</u> de agrupar; HAVING filtra los grupos <u>después</u> de agrupar, por eso puede usar COUNT, SUM o AVG.</div>\n<h4>Combinación de tablas: JOIN</h4>\n<p>Los datos están repartidos en varias tablas, gracias a la normalización. Para verlos juntos se combinan con <b>JOIN</b>, usando la clave foránea y la clave primaria a la que apunta.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 344\" role=\"img\" aria-label=\"INNER JOIN combina Alumno y Carrera por la clave foránea\"><text class=\"h b\" x=\"166\" y=\"32\">Alumno</text>\n<rect class=\"tb\" x=\"20\" y=\"40\" width=\"291\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"40\" width=\"291\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"40\" x2=\"97\" y2=\"144\"/>\n<rect class=\"tbm\" x=\"191\" y=\"68\" width=\"118\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"191\" y=\"94\" width=\"118\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"191\" y=\"120\" width=\"118\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"40\" x2=\"189\" y2=\"144\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"66\" x2=\"311\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"92\" x2=\"311\" y2=\"92\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"118\" x2=\"311\" y2=\"118\"/>\n<text class=\"h c k u\" x=\"58\" y=\"58\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"58\">Nom_alum</text>\n<text class=\"h c k\" x=\"250\" y=\"58\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"58\" y=\"84\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"84\">Ana Torres</text>\n<text class=\"h c\" x=\"250\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"58\" y=\"110\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"110\">Luis Pérez</text>\n<text class=\"h c\" x=\"250\" y=\"110\">CON</text>\n<text class=\"h c\" x=\"58\" y=\"136\">240103</text>\n<text class=\"h c\" x=\"143\" y=\"136\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"250\" y=\"136\">INF</text><text class=\"h b\" x=\"560\" y=\"32\">Carrera</text>\n<rect class=\"tb\" x=\"461\" y=\"40\" width=\"199\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"461\" y=\"40\" width=\"199\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"463\" y=\"68\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"463\" y=\"94\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"553\" y1=\"40\" x2=\"553\" y2=\"144\"/>\n<line class=\"tbl\" x1=\"461\" y1=\"66\" x2=\"660\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"461\" y1=\"92\" x2=\"660\" y2=\"92\"/>\n<line class=\"tbl\" x1=\"461\" y1=\"118\" x2=\"660\" y2=\"118\"/>\n<text class=\"h c k u\" x=\"507\" y=\"58\">Clave_carr</text>\n<text class=\"h c k\" x=\"606\" y=\"58\">Nom_carr</text>\n<text class=\"h c\" x=\"507\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"606\" y=\"84\">Informática</text>\n<text class=\"h c\" x=\"507\" y=\"110\">CON</text>\n<text class=\"h c\" x=\"606\" y=\"110\">Contabilidad</text>\n<text class=\"h c\" x=\"507\" y=\"136\">MEC</text>\n<text class=\"h c\" x=\"606\" y=\"136\">Mecatrónica</text><text class=\"h ok2\" x=\"386\" y=\"97\">ON</text><text class=\"h s\" x=\"386\" y=\"117\">Clave_carr1 =</text><text class=\"h s\" x=\"386\" y=\"135\">Clave_carr</text><text class=\"h b\" x=\"340\" y=\"216\">Resultado del INNER JOIN</text>\n<rect class=\"tb\" x=\"240\" y=\"224\" width=\"199\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"240\" y=\"224\" width=\"199\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"332\" y1=\"224\" x2=\"332\" y2=\"328\"/>\n<line class=\"tbl\" x1=\"240\" y1=\"250\" x2=\"439\" y2=\"250\"/>\n<line class=\"tbl\" x1=\"240\" y1=\"276\" x2=\"439\" y2=\"276\"/>\n<line class=\"tbl\" x1=\"240\" y1=\"302\" x2=\"439\" y2=\"302\"/>\n<text class=\"h c k\" x=\"286\" y=\"242\">Nom_alum</text>\n<text class=\"h c k\" x=\"386\" y=\"242\">Nom_carr</text>\n<text class=\"h c\" x=\"286\" y=\"268\">Ana Torres</text>\n<text class=\"h c\" x=\"386\" y=\"268\">Informática</text>\n<text class=\"h c\" x=\"286\" y=\"294\">Luis Pérez</text>\n<text class=\"h c\" x=\"386\" y=\"294\">Contabilidad</text>\n<text class=\"h c\" x=\"286\" y=\"320\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"386\" y=\"320\">Informática</text><path class=\"arr\" d=\"M166 152 V194 H230 m-10 -8 l10 8 l-10 8\"/><path class=\"arr\" d=\"M560 152 V194 H450 m10 -8 l-10 8 l10 8\"/><text class=\"h s\" x=\"560\" y=\"168\">MEC no tiene alumnos</text></svg><figcaption>INNER JOIN une cada alumno con su carrera. Mecatrónica no aparece porque ningún alumno la tiene.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">SELECT</span> A.Nom_alum, C.Nom_carr\n<span class=\"kw\">FROM</span> Alumno <span class=\"kw\">AS</span> A\n<span class=\"kw\">INNER</span> <span class=\"kw\">JOIN</span> Carrera <span class=\"kw\">AS</span> C <span class=\"kw\">ON</span> A.Clave_carr1 = C.Clave_carr;\n<span class=\"cm\">-- Todas las carreras, aunque no tengan alumnos</span>\n<span class=\"kw\">SELECT</span> C.Nom_carr, A.Nom_alum\n<span class=\"kw\">FROM</span> Carrera <span class=\"kw\">AS</span> C\n<span class=\"kw\">LEFT</span> <span class=\"kw\">JOIN</span> Alumno <span class=\"kw\">AS</span> A <span class=\"kw\">ON</span> A.Clave_carr1 = C.Clave_carr;</pre>\n<table class=\"mini\"><tr><th>INNER JOIN</th><td>Solo las filas que tienen pareja en las dos tablas.</td></tr>\n<tr><th>LEFT JOIN</th><td>Todas las filas de la tabla de la izquierda; si no tienen pareja, las columnas de la otra tabla salen en NULL.</td></tr></table>\n<h4>Cómo escribir una consulta paso a paso</h4>\n<ol class=\"flujo\"><li><b>Lee</b> la pregunta y subraya qué datos te piden.</li><li><b>Ubica</b> en qué tablas están esos datos.</li><li><b>Une</b> las tablas con JOIN por su clave foránea.</li><li><b>Filtra</b> las filas con WHERE.</li><li><b>Agrupa</b> con GROUP BY si te piden totales por grupo.</li><li><b>Ordena</b> con ORDER BY y revisa que el resultado tenga sentido.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Filtros de una tienda en línea",
+    "texto": "Al elegir talla, color y orden por precio, la página arma un SELECT con WHERE … AND … y ORDER BY Precio ASC.",
+    "resultado": "WHERE y ORDER BY"
+   },
+   {
+    "titulo": "Corte de caja de una papelería",
+    "texto": "Al final del día se ejecuta SELECT SUM(Total) FROM Venta WHERE Fecha = CURDATE(); para saber cuánto se vendió.",
+    "resultado": "Funciones de agregado"
+   },
+   {
+    "titulo": "Boleta de calificaciones",
+    "texto": "La boleta muestra tu nombre, el de cada materia y tu calificación: los datos salen de tres tablas unidas con JOIN.",
+    "resultado": "Combinación de tablas"
+   },
+   {
+    "titulo": "Buscador de contactos",
+    "texto": "Al escribir “Mar” en el celular aparecen Mario y Marta: la búsqueda funciona como LIKE 'Mar%'.",
+    "resultado": "Operador LIKE"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La biblioteca ya tiene datos. La tabla Libro guarda ISBN, Titulo, Anio y Clave_edit1; la tabla Editorial guarda Clave_edit y Nom_edit. La directora quiere varios reportes para el informe del mes”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué parte de la consulta resuelve cada necesidad?",
+    "ops": [
+     "SELECT",
+     "FROM",
+     "WHERE",
+     "ORDER BY"
+    ],
+    "pts": 3,
+    "filas": [
+     "Mostrar solo el título y el año",
+     "Indicar que los datos salen de Libro",
+     "Solo los libros publicados después de 2015",
+     "Del más reciente al más antiguo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué operador usas en cada condición?",
+    "ops": [
+     "BETWEEN",
+     "LIKE",
+     "IN",
+     "IS NULL"
+    ],
+    "pts": 4,
+    "filas": [
+     "Libros publicados de 2010 a 2020",
+     "Títulos que empiezan con “El”",
+     "Libros de las editoriales E01 o E03",
+     "Libros que no tienen año registrado"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué función de agregado necesitas?",
+    "ops": [
+     "COUNT",
+     "SUM",
+     "AVG",
+     "MAX"
+    ],
+    "pts": 3,
+    "filas": [
+     "Cuántos libros hay en total",
+     "El año del libro más reciente",
+     "El promedio de días que duran los préstamos",
+     "El total cobrado en multas"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué consultas muestran el título de cada libro junto con el nombre de su editorial?",
+    "ops": [
+     "SELECT L.Titulo, E.Nom_edit FROM Libro AS L INNER JOIN Editorial AS E ON L.Clave_edit1 = E.Clave_edit;",
+     "SELECT Titulo, Nom_edit FROM Libro, Editorial;",
+     "SELECT Libro.Titulo, Editorial.Nom_edit FROM Libro INNER JOIN Editorial ON Libro.Clave_edit1 = Editorial.Clave_edit;",
+     "SELECT Titulo FROM Libro WHERE Nom_edit = Clave_edit;"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, cinco consultas para la biblioteca: 1) todos los libros ordenados por título; 2) los libros publicados de 2015 a 2025; 3) los títulos que contienen la palabra “historia”; 4) cuántos libros tiene cada editorial; 5) el nombre del alumno, el título del libro y la fecha de cada préstamo (JOIN de tres tablas). Si tienes MySQL, ejecútalas. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué significa SELECT * FROM Libro;?",
+   "ops": [
+    "Borra todos los libros",
+    "Muestra todas las columnas y filas de Libro",
+    "Cuenta los libros"
+   ]
+  },
+  {
+   "q": "¿Qué condición encuentra los nombres que terminan en “ez”?",
+   "ops": [
+    "LIKE 'ez%'",
+    "LIKE '%ez'",
+    "= 'ez'"
+   ]
+  },
+  {
+   "q": "¿Qué función calcula el promedio?",
+   "ops": [
+    "SUM",
+    "COUNT",
+    "AVG"
+   ]
+  },
+  {
+   "q": "¿Para qué sirve ON en un JOIN?",
+   "ops": [
+    "Para indicar qué columnas unen las dos tablas",
+    "Para ordenar el resultado",
+    "Para borrar filas repetidas"
+   ]
+  },
+  {
+   "q": "¿Qué filtra HAVING?",
+   "ops": [
+    "Las filas antes de agrupar",
+    "Los grupos después de GROUP BY",
+    "Las columnas del SELECT"
+   ]
+  }
+ ]
+}

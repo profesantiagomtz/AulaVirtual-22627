@@ -1,0 +1,141 @@
+{
+ "id": "1.2-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Saca tu credencial escolar y piensa en la lista de asistencia de tu grupo. Las dos guardan datos en renglones y columnas. ¿Qué dato de la lista te permite saber, sin confusión, de qué alumno se trata? ¿Por qué no sirve el nombre?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes: primero conocerás las partes de una tabla, después las claves y las reglas de integridad, y al final transformarás en tablas el diagrama de la escuela del R.A 1.1. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la biblioteca. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿por qué la clave primaria de Carrera viaja a la tabla Alumno y no al revés?</i></p>",
+  "apuntes": "<h4>Del diagrama a las tablas</h4>\n<p>El <b>modelo relacional</b>, propuesto por Edgar F. Codd en 1970, organiza los datos en <b>tablas</b>. En la teoría, a una tabla se le llama <b>relación</b>; de ahí el nombre del modelo. Cada tabla guarda los datos de una sola entidad.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 663 240\" role=\"img\" aria-label=\"Partes de una tabla: tuplas, atributos, clave primaria y clave foránea\"><text class=\"h b\" x=\"256\" y=\"62\">Tabla (relación) Alumno</text>\n<rect class=\"tb\" x=\"30\" y=\"70\" width=\"453\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"30\" y=\"70\" width=\"453\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"32\" y=\"124\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"109\" y=\"124\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"107\" y1=\"70\" x2=\"107\" y2=\"174\"/>\n<rect class=\"tbm\" x=\"201\" y=\"124\" width=\"81\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"199\" y1=\"70\" x2=\"199\" y2=\"174\"/>\n<rect class=\"tbm\" x=\"286\" y=\"124\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"284\" y1=\"70\" x2=\"284\" y2=\"174\"/>\n<rect class=\"tbm\" x=\"363\" y=\"124\" width=\"118\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"361\" y1=\"70\" x2=\"361\" y2=\"174\"/>\n<line class=\"tbl\" x1=\"30\" y1=\"96\" x2=\"483\" y2=\"96\"/>\n<line class=\"tbl\" x1=\"30\" y1=\"122\" x2=\"483\" y2=\"122\"/>\n<line class=\"tbl\" x1=\"30\" y1=\"148\" x2=\"483\" y2=\"148\"/>\n<text class=\"h c k u\" x=\"68\" y=\"88\">Mat_alum</text>\n<text class=\"h c k\" x=\"153\" y=\"88\">Nom_alum</text>\n<text class=\"h c k\" x=\"242\" y=\"88\">Edad_alum</text>\n<text class=\"h c k\" x=\"322\" y=\"88\">Sem_alum</text>\n<text class=\"h c k\" x=\"422\" y=\"88\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"68\" y=\"114\">240101</text>\n<text class=\"h c\" x=\"153\" y=\"114\">Ana Torres</text>\n<text class=\"h c\" x=\"242\" y=\"114\">16</text>\n<text class=\"h c\" x=\"322\" y=\"114\">4</text>\n<text class=\"h c\" x=\"422\" y=\"114\">INF</text>\n<text class=\"h c\" x=\"68\" y=\"140\">240102</text>\n<text class=\"h c\" x=\"153\" y=\"140\">Luis Pérez</text>\n<text class=\"h c\" x=\"242\" y=\"140\">17</text>\n<text class=\"h c\" x=\"322\" y=\"140\">4</text>\n<text class=\"h c\" x=\"422\" y=\"140\">CON</text>\n<text class=\"h c\" x=\"68\" y=\"166\">240103</text>\n<text class=\"h c\" x=\"153\" y=\"166\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"242\" y=\"166\">16</text>\n<text class=\"h c\" x=\"322\" y=\"166\">4</text>\n<text class=\"h c\" x=\"422\" y=\"166\">INF</text><path class=\"arr\" d=\"M553 135 h-58 m10 -8 l-10 8 l10 8\"/><text class=\"h\" x=\"605\" y=\"140\">tupla (fila)</text><path class=\"arr\" d=\"M153 20 v24 m-8 -10 l8 10 l8 -10\"/><text class=\"h\" x=\"223\" y=\"24\">atributo (columna)</text><path class=\"arr\" d=\"M68 212 v-28 m-8 10 l8 -10 l8 10\"/><text class=\"h\" x=\"68\" y=\"230\">clave primaria</text><path class=\"arr alt\" d=\"M422 212 v-28 m-8 10 l8 -10 l8 10\"/><text class=\"h ok2\" x=\"422\" y=\"230\">clave foránea</text></svg><figcaption>La tabla Alumno tiene grado 5 (columnas) y cardinalidad 3 (filas). La fila resaltada es una tupla: los datos de Luis.</figcaption></figure>\n<table class=\"mini\"><tr><th>Relación</th><td>La tabla completa, por ejemplo, Alumno.</td></tr>\n<tr><th>Tupla</th><td>Cada fila: los datos de una ocurrencia (un alumno).</td></tr>\n<tr><th>Atributo</th><td>Cada columna: un dato de la entidad (el nombre).</td></tr>\n<tr><th>Dominio</th><td>Los valores permitidos para un atributo: el semestre va de 1 a 6.</td></tr>\n<tr><th>Grado</th><td>El número de columnas de la tabla.</td></tr></table>\n<div class=\"callout\"><b>No confundas las cardinalidades:</b> En el diagrama entidad/relación, la cardinalidad (1:1, 1:N, N:M) indica con cuántas ocurrencias de otra entidad se relaciona cada ocurrencia. En una tabla, la cardinalidad es simplemente su número de filas. La tabla de arriba tiene grado 5 y cardinalidad 3.</div>\n<h4>Claves</h4>\n<p>Una <b>clave</b> es uno o varios atributos que identifican cada fila sin confusión.</p>\n<table class=\"mini\"><tr><th>Clave candidata</th><td>Cualquier atributo (o grupo) que identifica cada fila sin repetirse. En Alumno, Mat_alum; si guardáramos la CURP, también lo sería.</td></tr>\n<tr><th>Clave primaria (PK)</th><td>La candidata que eliges para identificar las filas. No se repite y nunca puede quedar vacía.</td></tr>\n<tr><th>Clave alternativa</th><td>Las candidatas que no elegiste, como la CURP.</td></tr>\n<tr><th>Clave foránea (FK)</th><td>Atributo que guarda la clave primaria de otra tabla para relacionarlas, como Clave_carr1 en Alumno.</td></tr>\n<tr><th>Clave compuesta</th><td>Clave formada por dos o más atributos juntos.</td></tr></table>\n<h4>Reglas de integridad</h4>\n<p>Son reglas que el SGBD hace cumplir para que los datos sean correctos.</p>\n<table class=\"mini\"><tr><th>Integridad de entidad</th><td>La clave primaria no se repite y nunca está vacía (no admite valores nulos).</td></tr>\n<tr><th>Integridad referencial</th><td>Una clave foránea solo puede guardar valores que existan en la tabla a la que apunta.</td></tr>\n<tr><th>Integridad de dominio</th><td>Cada valor respeta su tipo y su rango: no hay semestre 9 ni edad negativa.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 651 182\" role=\"img\" aria-label=\"Integridad referencial: la clave foránea solo acepta carreras que existen\"><defs><marker id=\"fl12a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><text class=\"h b\" x=\"130\" y=\"52\">Carrera</text>\n<rect class=\"tb\" x=\"30\" y=\"60\" width=\"199\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"30\" y=\"60\" width=\"199\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"122\" y1=\"60\" x2=\"122\" y2=\"138\"/>\n<line class=\"tbl\" x1=\"30\" y1=\"86\" x2=\"229\" y2=\"86\"/>\n<line class=\"tbl\" x1=\"30\" y1=\"112\" x2=\"229\" y2=\"112\"/>\n<text class=\"h c k u\" x=\"76\" y=\"78\">Clave_carr</text>\n<text class=\"h c k\" x=\"176\" y=\"78\">Nom_carr</text>\n<text class=\"h c\" x=\"76\" y=\"104\">INF</text>\n<text class=\"h c\" x=\"176\" y=\"104\">Informática</text>\n<text class=\"h c\" x=\"76\" y=\"130\">CON</text>\n<text class=\"h c\" x=\"176\" y=\"130\">Contabilidad</text><text class=\"h b\" x=\"476\" y=\"52\">Alumno</text>\n<rect class=\"tb\" x=\"330\" y=\"60\" width=\"291\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"330\" y=\"60\" width=\"291\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"407\" y1=\"60\" x2=\"407\" y2=\"138\"/>\n<rect class=\"tbm\" x=\"501\" y=\"88\" width=\"118\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"499\" y1=\"60\" x2=\"499\" y2=\"138\"/>\n<line class=\"tbl\" x1=\"330\" y1=\"86\" x2=\"621\" y2=\"86\"/>\n<line class=\"tbl\" x1=\"330\" y1=\"112\" x2=\"621\" y2=\"112\"/>\n<text class=\"h c k u\" x=\"368\" y=\"78\">Mat_alum</text>\n<text class=\"h c k\" x=\"453\" y=\"78\">Nom_alum</text>\n<text class=\"h c k\" x=\"560\" y=\"78\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"368\" y=\"104\">240101</text>\n<text class=\"h c\" x=\"453\" y=\"104\">Ana Torres</text>\n<text class=\"h c\" x=\"560\" y=\"104\">INF</text>\n<text class=\"h c\" x=\"368\" y=\"130\">240104</text>\n<text class=\"h c\" x=\"453\" y=\"130\">Pedro Gil</text>\n<text class=\"h c bad\" x=\"560\" y=\"130\">MEC</text>\n<path class=\"red\" d=\"M503 117 L617 133\"/><path class=\"fkarr\" marker-end=\"url(#fl12a)\" d=\"M330 99 H280 V99 H229\"/><text class=\"h bad\" x=\"476\" y=\"168\">MEC no existe en Carrera: el SGBD lo rechaza</text></svg><figcaption>La clave foránea Clave_carr1 solo puede guardar claves que existan en la tabla Carrera.</figcaption></figure>\n<h4>Transformar el diagrama entidad/relación en tablas</h4>\n<p>Para pasar del diagrama a las tablas se aplican cuatro reglas, siempre en este orden:</p>\n<table class=\"mini\"><tr><th>Regla 1. Entidades</th><td>Cada entidad se convierte en una tabla. Sus atributos son las columnas y su clave primaria es la PK de la tabla.</td></tr>\n<tr><th>Regla 2. Relación 1:N</th><td>La clave primaria del lado “uno” viaja como clave foránea a la tabla del lado “muchos”.</td></tr>\n<tr><th>Regla 3. Relación N:M</th><td>Se crea una tabla intermedia con las claves primarias de las dos entidades como claves foráneas. Juntas forman su clave primaria. Si la relación tiene atributos (como una fecha), también van ahí.</td></tr>\n<tr><th>Regla 4. Relación 1:1</th><td>La clave primaria de una tabla viaja como clave foránea a la otra, normalmente a la que depende de la primera (Credencial depende de Alumno).</td></tr></table>\n<div class=\"callout\"><b>Truco para la regla 2:</b> La clave foránea siempre va del lado de la N. Cada alumno tiene una sola carrera, así que en su fila cabe un solo dato: Clave_carr1. Si lo hiciéramos al revés, la fila de cada carrera tendría que guardar cientos de matrículas.</div>\n<figure class=\"dib\"><svg viewBox=\"0 0 789 242\" role=\"img\" aria-label=\"El diagrama de la escuela convertido en tablas: Carrera, Alumno, Cursa y Materia\"><defs><marker id=\"fl12b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><rect class=\"tb\" x=\"20\" y=\"30\" width=\"110\" height=\"100\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"20\" y=\"30\" width=\"110\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"75\" y=\"49\">Carrera</text>\n<text class=\"h c l2 u\" x=\"32\" y=\"72\">Clave_carr</text>\n<circle class=\"kdot\" cx=\"118\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"32\" y=\"96\">Nom_carr</text>\n<text class=\"h c l2\" x=\"32\" y=\"120\">Durac_carr</text><rect class=\"tb\" x=\"250\" y=\"30\" width=\"134\" height=\"172\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"250\" y=\"30\" width=\"134\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"317\" y=\"49\">Alumno</text>\n<text class=\"h c l2 u\" x=\"262\" y=\"72\">Mat_alum</text>\n<circle class=\"kdot\" cx=\"372\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"262\" y=\"96\">Nom_alum</text>\n<text class=\"h c l2\" x=\"262\" y=\"120\">Edad_alum</text>\n<text class=\"h c l2\" x=\"262\" y=\"144\">Sem_alum</text>\n<text class=\"h c l2\" x=\"262\" y=\"168\">Gru_alum</text>\n<text class=\"h c l2\" x=\"262\" y=\"192\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text><rect class=\"tb\" x=\"454\" y=\"60\" width=\"134\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"454\" y=\"60\" width=\"134\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"521\" y=\"79\">Cursa</text>\n<text class=\"h c l2 u\" x=\"466\" y=\"102\">Clave_alum1<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"576\" cy=\"98.0\" r=\"4\"/>\n<text class=\"h c l2 u\" x=\"466\" y=\"126\">Clave_m1<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"576\" cy=\"122.0\" r=\"4\"/><rect class=\"tb\" x=\"658\" y=\"30\" width=\"111\" height=\"100\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"658\" y=\"30\" width=\"111\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"714\" y=\"49\">Materia</text>\n<text class=\"h c l2 u\" x=\"670\" y=\"72\">Clave_m</text>\n<circle class=\"kdot\" cx=\"757\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"670\" y=\"96\">Nom_m</text>\n<text class=\"h c l2\" x=\"670\" y=\"120\">Ponderación</text><path class=\"fkarr\" marker-end=\"url(#fl12b)\" d=\"M250 188 H184 V68 H130\"/><path class=\"fkarr\" marker-end=\"url(#fl12b)\" d=\"M454 98 H419 V68 H384\"/><path class=\"fkarr\" marker-end=\"url(#fl12b)\" d=\"M588 122 H623 V68 H658\"/><text class=\"h s\" x=\"184\" y=\"206\">regla 2: 1:N</text><text class=\"h s\" x=\"521\" y=\"160\">regla 3: tabla intermedia (N:M)</text></svg><figcaption>El diagrama de la escuela convertido en tablas. Las flechas verdes van de cada clave foránea (FK) a la clave primaria que guarda.</figcaption></figure>\n<p>Las tablas también se escriben en forma de <b>esquema relacional</b>: el nombre de la tabla y, entre paréntesis, sus columnas, con la clave primaria subrayada y las foráneas marcadas con FK.</p>\n<div class=\"callout\"><b>Esquema relacional de la escuela:</b> Carrera(<u>Clave_carr</u>, Nom_carr, Durac_carr)<br>Alumno(<u>Mat_alum</u>, Nom_alum, Edad_alum, Sem_alum, Gru_alum, Clave_carr1 FK)<br>Materia(<u>Clave_m</u>, Nom_m, Ponderación)<br>Cursa(<u>Clave_alum1 FK, Clave_m1 FK</u>)</div>\n<figure class=\"dib\"><svg viewBox=\"0 0 771 194\" role=\"img\" aria-label=\"Tabla intermedia Cursa con las ocurrencias de la relación N:M\"><text class=\"h b\" x=\"104\" y=\"42\">Alumno</text>\n<rect class=\"tb\" x=\"20\" y=\"50\" width=\"169\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"169\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"50\" x2=\"97\" y2=\"128\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"76\" x2=\"189\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"102\" x2=\"189\" y2=\"102\"/>\n<text class=\"h c k u\" x=\"58\" y=\"68\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"68\">Nom_alum</text>\n<text class=\"h c\" x=\"58\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"94\">Ana Torres</text>\n<text class=\"h c\" x=\"58\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"120\">Luis Pérez</text><text class=\"h b\" x=\"360\" y=\"42\">Cursa</text>\n<rect class=\"tb\" x=\"249\" y=\"50\" width=\"221\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"249\" y=\"50\" width=\"221\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"251\" y=\"78\" width=\"118\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"251\" y=\"104\" width=\"118\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"371\" y1=\"50\" x2=\"371\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"249\" y1=\"76\" x2=\"470\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"249\" y1=\"102\" x2=\"470\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"249\" y1=\"128\" x2=\"470\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"310\" y=\"68\">Clave_alum1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c k u\" x=\"420\" y=\"68\">Clave_m1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"310\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"420\" y=\"94\">COBD</text>\n<text class=\"h c\" x=\"310\" y=\"120\">240101</text>\n<text class=\"h c\" x=\"420\" y=\"120\">MATE</text>\n<text class=\"h c\" x=\"310\" y=\"146\">240102</text>\n<text class=\"h c\" x=\"420\" y=\"146\">MATE</text><text class=\"h b\" x=\"640\" y=\"42\">Materia</text>\n<rect class=\"tb\" x=\"530\" y=\"50\" width=\"221\" height=\"78\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"530\" y=\"50\" width=\"221\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"600\" y1=\"50\" x2=\"600\" y2=\"128\"/>\n<line class=\"tbl\" x1=\"530\" y1=\"76\" x2=\"751\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"530\" y1=\"102\" x2=\"751\" y2=\"102\"/>\n<text class=\"h c k u\" x=\"565\" y=\"68\">Clave_m</text>\n<text class=\"h c k\" x=\"676\" y=\"68\">Nom_m</text>\n<text class=\"h c\" x=\"565\" y=\"94\">COBD</text>\n<text class=\"h c\" x=\"676\" y=\"94\">Construcción de BD</text>\n<text class=\"h c\" x=\"565\" y=\"120\">MATE</text>\n<text class=\"h c\" x=\"676\" y=\"120\">Matemáticas</text><text class=\"h s\" x=\"360\" y=\"180\">Ana cursa dos materias; Matemáticas la cursan dos alumnos</text></svg><figcaption>Cada fila de Cursa es una ocurrencia de la relación: une a un alumno con una materia.</figcaption></figure>\n<p><b>Ejemplo de la regla 4:</b> En la escuela, cada alumno recibe una sola credencial y cada credencial pertenece a un solo alumno: es una relación 1:1. Como la credencial no puede existir sin el alumno, Credencial es la tabla que depende y ahí se guarda la clave foránea Mat_alum1.</p>\n<div class=\"callout\"><b>Truco para la regla 4:</b> En una relación 1:1, la clave foránea lleva además la restricción UNIQUE. Sin UNIQUE, un alumno podría aparecer en dos credenciales y la relación se volvería 1:N.</div>\n<figure class=\"dib\"><svg viewBox=\"0 0 650 194\" role=\"img\" aria-label=\"Relación 1:1 entre Alumno y Credencial: la clave de Alumno viaja a Credencial como clave foránea única\"><defs><marker id=\"fl12r4\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><text class=\"h b\" x=\"104\" y=\"42\">Alumno</text>\n<rect class=\"tb\" x=\"20\" y=\"50\" width=\"169\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"169\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"22\" y=\"78\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"22\" y=\"104\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"22\" y=\"130\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"50\" x2=\"97\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"76\" x2=\"189\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"102\" x2=\"189\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"128\" x2=\"189\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"58\" y=\"68\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"68\">Nom_alum</text>\n<text class=\"h c\" x=\"58\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"94\">Ana Torres</text>\n<text class=\"h c\" x=\"58\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"120\">Luis Pérez</text>\n<text class=\"h c\" x=\"58\" y=\"146\">240103</text>\n<text class=\"h c\" x=\"143\" y=\"146\">Sofía Ruiz</text><text class=\"h b\" x=\"484\" y=\"42\">Credencial</text>\n<rect class=\"tb\" x=\"339\" y=\"50\" width=\"291\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"339\" y=\"50\" width=\"291\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"431\" y1=\"50\" x2=\"431\" y2=\"154\"/>\n<rect class=\"tbm\" x=\"525\" y=\"78\" width=\"103\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"525\" y=\"104\" width=\"103\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"525\" y=\"130\" width=\"103\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"523\" y1=\"50\" x2=\"523\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"339\" y1=\"76\" x2=\"630\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"339\" y1=\"102\" x2=\"630\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"339\" y1=\"128\" x2=\"630\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"385\" y=\"68\">Folio_cred</text>\n<text class=\"h c k\" x=\"477\" y=\"68\">Vigencia</text>\n<text class=\"h c k\" x=\"576\" y=\"68\">Mat_alum1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"385\" y=\"94\">C-0451</text>\n<text class=\"h c\" x=\"477\" y=\"94\">2027-07-31</text>\n<text class=\"h c\" x=\"576\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"385\" y=\"120\">C-0452</text>\n<text class=\"h c\" x=\"477\" y=\"120\">2027-07-31</text>\n<text class=\"h c\" x=\"576\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"385\" y=\"146\">C-0453</text>\n<text class=\"h c\" x=\"477\" y=\"146\">2027-07-31</text>\n<text class=\"h c\" x=\"576\" y=\"146\">240103</text><path class=\"fkarr\" marker-end=\"url(#fl12r4)\" d=\"M339 89 H264 V89 H189\"/><text class=\"h s\" x=\"264\" y=\"129\">regla 4: 1:1</text><text class=\"h ok2\" x=\"484\" y=\"180\">Mat_alum1 es UNIQUE: no se repite</text></svg><figcaption>Cada alumno tiene una sola credencial y cada credencial es de un solo alumno. La clave foránea va en Credencial, la tabla que depende de Alumno.</figcaption></figure>\n<p>El esquema relacional queda así: Alumno(<u>Mat_alum</u>, Nom_alum) y Credencial(<u>Folio_cred</u>, Vigencia, Mat_alum1 FK).</p>\n<h4>Cómo transformar un diagrama paso a paso</h4>\n<ol class=\"flujo\"><li><b>Haz</b> una tabla por cada entidad, con sus atributos como columnas.</li><li><b>Subraya</b> la clave primaria de cada tabla.</li><li><b>Pasa</b> la clave primaria del lado “uno” al lado “muchos” en cada relación 1:N.</li><li><b>Crea</b> una tabla intermedia por cada relación N:M.</li><li><b>Resuelve</b> las relaciones 1:1 pasando la clave a la tabla que depende.</li><li><b>Revisa</b> que cada clave foránea apunte a una clave primaria que exista.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Ticket del supermercado",
+    "texto": "El ticket se guarda en dos tablas: Venta (folio, fecha y total) y Detalle_venta, que repite el folio como clave foránea en cada producto vendido.",
+    "resultado": "Relación 1:N y clave foránea"
+   },
+   {
+    "titulo": "Control escolar",
+    "texto": "Alumno y Materia se relacionan N:M. Por eso existe una tabla de inscripciones con la matrícula y la clave de la materia.",
+    "resultado": "Tabla intermedia N:M"
+   },
+   {
+    "titulo": "Registro de vehículos",
+    "texto": "Cada placa es única y nunca está vacía: el sistema no deja dar de alta dos autos con la misma placa.",
+    "resultado": "Integridad de entidad"
+   },
+   {
+    "titulo": "Pedido en línea",
+    "texto": "La tienda no te deja comprar un producto que ya no está en su catálogo: el pedido apunta a un código que debe existir.",
+    "resultado": "Integridad referencial"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“En la biblioteca escolar, cada alumno puede pedir prestados muchos libros y cada libro puede prestarse a muchos alumnos en distintas fechas. Cada libro pertenece a una sola editorial y una editorial publica muchos libros. De cada libro se guarda su ISBN, título y año; de cada editorial, su clave y nombre; de cada alumno, su matrícula y nombre. En cada préstamo se registra la fecha”.</i>",
+  "items": [
+   {
+    "tipo": "multi",
+    "q": "¿Qué tablas debe tener la base de datos de la biblioteca?",
+    "ops": [
+     "Alumno",
+     "Libro",
+     "Editorial",
+     "Préstamo",
+     "Fecha",
+     "Título"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué tipo de clave es cada atributo de la tabla Libro?",
+    "ops": [
+     "Clave primaria",
+     "Clave foránea",
+     "No es clave"
+    ],
+    "pts": 3,
+    "filas": [
+     "ISBN",
+     "Clave_edit1",
+     "Título"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué regla de transformación aplicas en cada relación?",
+    "ops": [
+     "La PK de Editorial pasa a Libro",
+     "La PK de Libro pasa a Editorial",
+     "Se crea una tabla intermedia"
+    ],
+    "pts": 2,
+    "filas": [
+     "Editorial – Libro (1:N)",
+     "Alumno – Libro (N:M)"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué regla de integridad se viola en cada situación?",
+    "ops": [
+     "Integridad de entidad",
+     "Integridad referencial",
+     "Integridad de dominio"
+    ],
+    "pts": 3,
+    "filas": [
+     "Se registra un préstamo del ISBN 999, que no existe",
+     "Dos libros quedan con el mismo ISBN",
+     "Un préstamo tiene la fecha 45/13/2026"
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, el esquema relacional completo de la biblioteca: cada tabla con sus columnas, la clave primaria subrayada y las claves foráneas marcadas con FK. Dibuja también una flecha de cada FK a la clave primaria que guarda. Después tómale una foto clara y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "En el modelo relacional, ¿cómo se llama cada fila de una tabla?",
+   "ops": [
+    "Atributo",
+    "Tupla",
+    "Dominio"
+   ]
+  },
+  {
+   "q": "En una relación 1:N entre Carrera y Alumno, ¿a qué tabla viaja la clave foránea?",
+   "ops": [
+    "A Carrera",
+    "A Alumno",
+    "A una tabla nueva"
+   ]
+  },
+  {
+   "q": "¿Qué se hace con una relación N:M al pasarla a tablas?",
+   "ops": [
+    "Se elimina",
+    "Se crea una tabla intermedia",
+    "Se juntan las dos entidades en una sola tabla"
+   ]
+  },
+  {
+   "q": "La regla que impide que una clave primaria quede vacía es la integridad…",
+   "ops": [
+    "De entidad",
+    "Referencial",
+    "De dominio"
+   ]
+  },
+  {
+   "q": "Una tabla tiene 6 columnas y 40 filas. ¿Cuál es su grado?",
+   "ops": [
+    "6",
+    "40",
+    "46"
+   ]
+  }
+ ]
+}

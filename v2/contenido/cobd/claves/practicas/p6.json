@@ -1,0 +1,26 @@
+{
+ "n": 6,
+ "verificas": [
+  {
+   "paso": 0
+  },
+  {
+   "paso": 1
+  },
+  {
+   "paso": 2,
+   "preguntas": [
+    {
+     "sql": "SELECT nom_jug, num_play FROM jugador WHERE clave_eq1 = 'EQ1' ORDER BY num_play",
+     "orden": 1
+    },
+    {
+     "sql": "SELECT j.nom_jug, e.nom_eq FROM jugador j JOIN equipo e ON j.clave_eq1 = e.clave_eq"
+    },
+    {
+     "sql": "SELECT e.nom_eq, t.nom_tor FROM {inter} p JOIN equipo e ON p.clave_eq1 = e.clave_eq JOIN torneo t ON p.clave_tor1 = t.clave_tor WHERE p.lugar = 1"
+    }
+   ]
+  }
+ ]
+}

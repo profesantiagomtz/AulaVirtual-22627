@@ -1,0 +1,67 @@
+{
+ "id": "1.1-2",
+ "ejercicios": [
+  {
+   "i": 0,
+   "ok": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    3,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0
+   ]
+  },
+  {
+   "i": 3,
+   "filas": [
+    1,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "La cardinalidad cuenta ocurrencias: una carrera (1) con muchos alumnos (N)."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "La clave primaria es la elipse rellena; la medio rellena es el atributo foráneo."
+  },
+  {
+   "i": 2,
+   "ok": 0,
+   "retro": "Lleva la clave de otra entidad para relacionarlas, como Clave_carr1 en Alumno."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "Una carrera, muchos alumnos: uno a muchos."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "Las reglas del negocio explican qué necesita guardar el usuario y por qué."
+  }
+ ]
+}

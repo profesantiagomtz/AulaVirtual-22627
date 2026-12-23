@@ -1,0 +1,145 @@
+{
+ "id": "2.2-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Cuando te inscribes en la escuela llenas una solicitud; al final del semestre recibes una boleta. ¿Cuál de las dos mete datos a la base y cuál los saca? ¿Qué pasaría si la solicitud no tuviera campos ni instrucciones?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba la consulta del reporte en MySQL Workbench; si tienes XAMPP, prueba también el formulario. Copia en tu cuaderno la tabla de funciones de formato. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la papelería. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿qué diferencia hay entre un formulario y un reporte?</i></p>",
+  "apuntes": "<h4>Formularios y reportes</h4>\n<p>Un <b>formulario</b> es una pantalla para <b>capturar o modificar</b> datos sin escribir SQL. Un <b>reporte</b> es la presentación ordenada de los datos para <b>leerlos, imprimirlos o tomar decisiones</b>. En los dos, el usuario no ve las tablas: ve una interfaz pensada para él.</p>\n<table class=\"mini\"><tr><th>Formulario</th><td>Entrada de datos: altas, cambios y bajas. Por dentro ejecuta INSERT, UPDATE o DELETE.</td></tr>\n<tr><th>Reporte</th><td>Salida de datos: listas, totales, resúmenes. Por dentro ejecuta un SELECT, casi siempre sobre una vista.</td></tr></table>\n<h4>El formulario</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 953 262\" role=\"img\" aria-label=\"Un formulario de alta que guarda un producto con INSERT\"><g class=\"ic\"><rect x=\"10\" y=\"20\" width=\"250\" height=\"230\" rx=\"8\"/><line x1=\"10\" y1=\"50\" x2=\"260\" y2=\"50\"/></g><text class=\"h b\" x=\"135\" y=\"41\">Alta de producto</text><text class=\"h c l2\" x=\"24\" y=\"85\">Clave</text><rect class=\"tb\" x=\"110\" y=\"66\" width=\"134\" height=\"28\" rx=\"4\"/><text class=\"h c l2\" x=\"120\" y=\"85\">P04</text><text class=\"h c l2\" x=\"24\" y=\"123\">Nombre</text><rect class=\"tb\" x=\"110\" y=\"104\" width=\"134\" height=\"28\" rx=\"4\"/><text class=\"h c l2\" x=\"120\" y=\"123\">Lápiz HB</text><text class=\"h c l2\" x=\"24\" y=\"161\">Precio</text><rect class=\"tb\" x=\"110\" y=\"142\" width=\"134\" height=\"28\" rx=\"4\"/><text class=\"h c l2\" x=\"120\" y=\"161\">8.50</text><text class=\"h c l2\" x=\"24\" y=\"199\">Existencia</text><rect class=\"tb\" x=\"110\" y=\"180\" width=\"134\" height=\"28\" rx=\"4\"/><text class=\"h c l2\" x=\"120\" y=\"199\">100</text><rect class=\"tbm\" x=\"150\" y=\"218\" width=\"94\" height=\"24\" rx=\"12\"/><text class=\"h c\" x=\"197\" y=\"235\">Guardar</text><path class=\"arr\" d=\"M268 120 h44 m-10 -8 l10 8 l-10 8\"/><g class=\"ic\"><rect x=\"320\" y=\"70\" width=\"230\" height=\"70\" rx=\"8\"/></g><text class=\"h c l2\" x=\"334\" y=\"98\">INSERT INTO Producto</text><text class=\"h c l2\" x=\"334\" y=\"122\">VALUES (?, ?, ?, ?);</text><path class=\"arr\" d=\"M558 120 h44 m-10 -8 l10 8 l-10 8\"/><text class=\"h s\" x=\"435\" y=\"160\">consulta preparada</text><text class=\"h b\" x=\"772\" y=\"42\">Producto</text>\n<rect class=\"tb\" x=\"610\" y=\"50\" width=\"323\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"610\" y=\"50\" width=\"323\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"612\" y=\"130\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"704\" y=\"130\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"702\" y1=\"50\" x2=\"702\" y2=\"154\"/>\n<rect class=\"tbm\" x=\"781\" y=\"130\" width=\"58\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"779\" y1=\"50\" x2=\"779\" y2=\"154\"/>\n<rect class=\"tbm\" x=\"843\" y=\"130\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"841\" y1=\"50\" x2=\"841\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"610\" y1=\"76\" x2=\"933\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"610\" y1=\"102\" x2=\"933\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"610\" y1=\"128\" x2=\"933\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"656\" y=\"68\">Clave_prod</text>\n<text class=\"h c k\" x=\"740\" y=\"68\">Nom_prod</text>\n<text class=\"h c k\" x=\"810\" y=\"68\">Precio</text>\n<text class=\"h c k\" x=\"887\" y=\"68\">Existencia</text>\n<text class=\"h c\" x=\"656\" y=\"94\">P01</text>\n<text class=\"h c\" x=\"740\" y=\"94\">Cuaderno</text>\n<text class=\"h c\" x=\"810\" y=\"94\">25.00</text>\n<text class=\"h c\" x=\"887\" y=\"94\">40</text>\n<text class=\"h c\" x=\"656\" y=\"120\">P02</text>\n<text class=\"h c\" x=\"740\" y=\"120\">Goma</text>\n<text class=\"h c\" x=\"810\" y=\"120\">6.00</text>\n<text class=\"h c\" x=\"887\" y=\"120\">80</text>\n<text class=\"h c\" x=\"656\" y=\"146\">P04</text>\n<text class=\"h c\" x=\"740\" y=\"146\">Lápiz HB</text>\n<text class=\"h c\" x=\"810\" y=\"146\">8.50</text>\n<text class=\"h c\" x=\"887\" y=\"146\">100</text></svg><figcaption>El usuario llena el formulario y presiona Guardar; el programa ejecuta un INSERT y la fila aparece en la tabla.</figcaption></figure>\n<p>MySQL no dibuja formularios: estos se hacen en un programa que se conecta a la base. Con XAMPP puedes hacerlo en HTML y PHP. MySQL Workbench también trae un <i>Form Editor</i> en la cuadrícula de resultados, útil para revisar o editar una fila a la vez.</p>\n<pre class=\"sql\">&lt;form method=\"post\" action=\"guardar.php\"&gt;\n  &lt;label&gt;Clave &lt;input name=\"clave\" maxlength=\"3\" required&gt;&lt;/label&gt;\n  &lt;label&gt;Nombre &lt;input name=\"nombre\" maxlength=\"60\" required&gt;&lt;/label&gt;\n  &lt;label&gt;Precio &lt;input name=\"precio\" type=\"number\" step=\"0.01\" min=\"0\"&gt;&lt;/label&gt;\n  &lt;label&gt;Existencia &lt;input name=\"existencia\" type=\"number\" min=\"0\"&gt;&lt;/label&gt;\n  &lt;button&gt;Guardar&lt;/button&gt;\n&lt;/form&gt;</pre>\n<pre class=\"sql\">&lt;?php // guardar.php\n$pdo = new PDO(<span class=\"st\">'mysql:host=localhost;dbname=papeleria;charset=utf8mb4'</span>, <span class=\"st\">'captura'</span>, <span class=\"st\">'Clave_segura1'</span>);\n$st = $pdo-&gt;prepare(<span class=\"st\">'INSERT INTO Producto (Clave_prod, Nom_prod, Precio, Existencia) VALUES (?, ?, ?, ?)'</span>);\n$st-&gt;execute([$_POST[<span class=\"st\">'clave'</span>], $_POST[<span class=\"st\">'nombre'</span>], $_POST[<span class=\"st\">'precio'</span>], $_POST[<span class=\"st\">'existencia'</span>]]);\necho <span class=\"st\">'Producto guardado'</span>;</pre>\n<div class=\"callout\"><b>Consultas preparadas:</b> Los signos ? se reemplazan por los datos del formulario de forma segura. Así se evita la <i>inyección SQL</i>, un ataque en el que alguien escribe código SQL dentro de un campo.</div>\n<table class=\"mini\"><tr><th>Texto corto</th><td>input con maxlength igual al VARCHAR de la columna.</td></tr>\n<tr><th>Números y fechas</th><td>input type=\"number\" o type=\"date\": el navegador no deja escribir letras.</td></tr>\n<tr><th>Lista fija</th><td>select con opciones; ideal para una clave foránea, como la editorial o la carrera.</td></tr>\n<tr><th>Texto largo</th><td>textarea, para descripciones u observaciones.</td></tr></table>\n<h4>El reporte</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 774 110\" role=\"img\" aria-label=\"Pasos para generar un reporte\"><g class=\"cd\"><rect x=\"10\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"28\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"28\" y=\"43\">1</text><text class=\"h b\" x=\"98.0\" y=\"50\">Seleccionar</text><text class=\"h s\" x=\"90.0\" y=\"74\">SELECT, JOIN, WHERE</text><path class=\"arr\" d=\"M176 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"206\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"224\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"224\" y=\"43\">2</text><text class=\"h b\" x=\"294.0\" y=\"50\">Calcular</text><text class=\"h s\" x=\"286.0\" y=\"74\">SUM, COUNT, ROUND</text><path class=\"arr\" d=\"M372 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"402\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"420\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"420\" y=\"43\">3</text><text class=\"h b\" x=\"490.0\" y=\"50\">Dar formato</text><text class=\"h s\" x=\"482.0\" y=\"74\">CONCAT, DATE_FORMAT</text><path class=\"arr\" d=\"M568 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"598\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"616\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"616\" y=\"43\">4</text><text class=\"h b\" x=\"686.0\" y=\"50\">Entregar</text><text class=\"h s\" x=\"678.0\" y=\"74\">pantalla, PDF, Excel</text></svg><figcaption>Todo reporte sigue cuatro pasos: seleccionar los datos, calcular, darles formato y entregarlos.</figcaption></figure>\n<p>Para que un reporte se lea bien, SQL ofrece <b>funciones de formato</b>:</p>\n<table class=\"mini\"><tr><th>CONCAT</th><td>Une textos: CONCAT(Nom, ' ', Apellido).</td></tr>\n<tr><th>UPPER</th><td>Pasa a mayúsculas.</td></tr>\n<tr><th>ROUND</th><td>Redondea: ROUND(Precio * 1.16, 2).</td></tr>\n<tr><th>FORMAT</th><td>Separa miles y fija decimales: FORMAT(12500, 2) da 12,500.00.</td></tr>\n<tr><th>DATE_FORMAT</th><td>Da formato a una fecha: DATE_FORMAT(Fecha, '%d/%m/%Y') da 09/11/2026.</td></tr>\n<tr><th>IFNULL</th><td>Cambia un valor vacío por otro: IFNULL(Cantidad, 0).</td></tr></table>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">OR</span> <span class=\"kw\">REPLACE</span> <span class=\"kw\">VIEW</span> vw_reporte_ventas <span class=\"kw\">AS</span>\n<span class=\"kw\">SELECT</span> P.Nom_prod <span class=\"kw\">AS</span> Producto,\n       <span class=\"kw\">SUM</span>(V.Cantidad) <span class=\"kw\">AS</span> Piezas,\n       <span class=\"kw\">CONCAT</span>(<span class=\"st\">'$'</span>, FORMAT(<span class=\"kw\">SUM</span>(V.Cantidad * P.Precio), 2)) <span class=\"kw\">AS</span> Importe\n<span class=\"kw\">FROM</span> Venta <span class=\"kw\">AS</span> V\n<span class=\"kw\">INNER</span> <span class=\"kw\">JOIN</span> Producto <span class=\"kw\">AS</span> P <span class=\"kw\">ON</span> V.Clave_prod1 = P.Clave_prod\n<span class=\"kw\">WHERE</span> V.Fecha = <span class=\"kw\">CURDATE</span>()\n<span class=\"kw\">GROUP</span> <span class=\"kw\">BY</span> P.Nom_prod\n<span class=\"kw\">ORDER</span> <span class=\"kw\">BY</span> P.Nom_prod;</pre>\n<figure class=\"dib\"><svg viewBox=\"0 0 669 266\" role=\"img\" aria-label=\"De un resultado de consulta a un reporte con título, fecha, formato y total\"><text class=\"h b\" x=\"124\" y=\"42\">Resultado de la consulta</text>\n<rect class=\"tb\" x=\"20\" y=\"50\" width=\"209\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"209\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"50\" x2=\"97\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"159\" y1=\"50\" x2=\"159\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"76\" x2=\"229\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"102\" x2=\"229\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"128\" x2=\"229\" y2=\"128\"/>\n<text class=\"h c k\" x=\"58\" y=\"68\">Nom_prod</text>\n<text class=\"h c k\" x=\"128\" y=\"68\">Piezas</text>\n<text class=\"h c k\" x=\"194\" y=\"68\">Importe</text>\n<text class=\"h c\" x=\"58\" y=\"94\">Cuaderno</text>\n<text class=\"h c\" x=\"128\" y=\"94\">12</text>\n<text class=\"h c\" x=\"194\" y=\"94\">300</text>\n<text class=\"h c\" x=\"58\" y=\"120\">Lápiz HB</text>\n<text class=\"h c\" x=\"128\" y=\"120\">30</text>\n<text class=\"h c\" x=\"194\" y=\"120\">255</text>\n<text class=\"h c\" x=\"58\" y=\"146\">Goma</text>\n<text class=\"h c\" x=\"128\" y=\"146\">15</text>\n<text class=\"h c\" x=\"194\" y=\"146\">90</text><path class=\"arr\" d=\"M241 130 h66 m-10 -8 l10 8 l-10 8\"/><text class=\"h\" x=\"274\" y=\"118\">formato</text><g class=\"ic\"><rect x=\"319\" y=\"16\" width=\"330\" height=\"236\" rx=\"4\"/></g><text class=\"h b\" x=\"484\" y=\"44\">Papelería La Pluma</text><text class=\"h s\" x=\"484\" y=\"64\">Reporte de ventas · 09/11/2026</text><line class=\"tbl\" x1=\"339\" y1=\"76\" x2=\"629\" y2=\"76\"/><text class=\"h c k l2\" x=\"343\" y=\"98\">Producto</text><text class=\"h c k\" x=\"509\" y=\"98\">Piezas</text><text class=\"h c k\" x=\"591\" y=\"98\">Importe</text><text class=\"h c l2\" x=\"343\" y=\"124\">Cuaderno</text><text class=\"h c\" x=\"509\" y=\"124\">12</text><text class=\"h c\" x=\"591\" y=\"124\">$300.00</text><text class=\"h c l2\" x=\"343\" y=\"150\">Goma</text><text class=\"h c\" x=\"509\" y=\"150\">15</text><text class=\"h c\" x=\"591\" y=\"150\">$90.00</text><text class=\"h c l2\" x=\"343\" y=\"176\">Lápiz HB</text><text class=\"h c\" x=\"509\" y=\"176\">30</text><text class=\"h c\" x=\"591\" y=\"176\">$255.00</text><line class=\"tbl\" x1=\"339\" y1=\"188\" x2=\"629\" y2=\"188\"/><rect class=\"tbm\" x=\"469\" y=\"196\" width=\"160\" height=\"26\" rx=\"3\"/><text class=\"h c k l2\" x=\"343\" y=\"214\">Total</text><text class=\"h c k\" x=\"509\" y=\"214\">57</text><text class=\"h c k\" x=\"591\" y=\"214\">$645.00</text><text class=\"h s\" x=\"484\" y=\"240\">Página 1 de 1</text></svg><figcaption>El reporte usa los mismos datos de la consulta, pero agrega título, fecha, orden, signo de pesos y un total.</figcaption></figure>\n<h4>Generar, entregar y eliminar reportes</h4>\n<table class=\"mini\"><tr><th>Desde Workbench</th><td>En la cuadrícula de resultados, el botón <i>Export</i> guarda el resultado como CSV, Excel, HTML o JSON.</td></tr>\n<tr><th>Con un programa</th><td>Un archivo PHP ejecuta la consulta y arma una tabla HTML lista para imprimir o guardar en PDF.</td></tr>\n<tr><th>Eliminar</th><td>Se borra el archivo del formulario o del reporte y, si ya no se usa, la vista que lo alimenta con DROP VIEW.</td></tr></table>\n<pre class=\"sql\">&lt;?php // reporte.php\n$pdo = new PDO(<span class=\"st\">'mysql:host=localhost;dbname=papeleria;charset=utf8mb4'</span>, <span class=\"st\">'reportes'</span>, <span class=\"st\">'Clave_segura2'</span>);\necho <span class=\"st\">'&lt;h1&gt;Reporte de ventas&lt;/h1&gt;&lt;table&gt;'</span>;\nforeach ($pdo-&gt;query(<span class=\"st\">'SELECT * FROM vw_reporte_ventas'</span>) as $f) {\n  echo <span class=\"st\">'&lt;tr&gt;&lt;td&gt;'</span> . htmlspecialchars($f[<span class=\"st\">'Producto'</span>]) . <span class=\"st\">'&lt;/td&gt;&lt;td&gt;'</span> . $f[<span class=\"st\">'Piezas'</span>] . <span class=\"st\">'&lt;/td&gt;&lt;td&gt;'</span> . $f[<span class=\"st\">'Importe'</span>] . <span class=\"st\">'&lt;/td&gt;&lt;/tr&gt;'</span>;\n}\necho <span class=\"st\">'&lt;/table&gt;'</span>;</pre>\n<div class=\"callout\"><b>Un buen reporte tiene:</b> Título, fecha, encabezados claros, datos ordenados, totales y número de página. Muestra nombres, no claves internas: “Lápiz HB”, no “P04”.</div>\n<h4>Cómo crear un reporte paso a paso</h4>\n<ol class=\"flujo\"><li><b>Pregunta</b> al usuario qué decisión quiere tomar con el reporte.</li><li><b>Selecciona</b> los datos con SELECT y JOIN.</li><li><b>Calcula</b> totales con funciones de agregado.</li><li><b>Da formato</b> a fechas, importes y nombres.</li><li><b>Guarda</b> la consulta como vista.</li><li><b>Entrégalo</b> exportado o con un programa que lo muestre.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Solicitud de inscripción en línea",
+    "texto": "Cada campo del formulario corresponde a una columna de la tabla Alumno; al enviarlo, se ejecuta un INSERT.",
+    "resultado": "Formulario de captura"
+   },
+   {
+    "titulo": "Boleta de calificaciones",
+    "texto": "La boleta es un reporte: junta datos de varias tablas, calcula el promedio y les da formato para imprimir.",
+    "resultado": "Reporte"
+   },
+   {
+    "titulo": "Ticket de compra",
+    "texto": "El ticket muestra los productos, el precio con dos decimales, la fecha y el total: es un reporte pequeño.",
+    "resultado": "Funciones de formato"
+   },
+   {
+    "titulo": "Corte mensual en Excel",
+    "texto": "El contador exporta desde la base las ventas del mes a una hoja de cálculo para hacer sus gráficas.",
+    "resultado": "Exportar un reporte"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La papelería La Pluma quiere dejar de anotar en libreta. Necesita una pantalla para registrar productos y un reporte diario de ventas que la dueña pueda imprimir”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Se resuelve con un formulario o con un reporte?",
+    "ops": [
+     "Formulario",
+     "Reporte"
+    ],
+    "pts": 3,
+    "filas": [
+     "Registrar una venta en caja",
+     "Lista de ventas del mes para la dueña",
+     "Dar de alta un proveedor",
+     "Inventario impreso con existencias"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué función de formato usas?",
+    "ops": [
+     "DATE_FORMAT",
+     "CONCAT",
+     "IFNULL",
+     "ROUND"
+    ],
+    "pts": 4,
+    "filas": [
+     "Mostrar la fecha como 09/11/2026",
+     "Unir el nombre y el apellido del cliente",
+     "Mostrar 0 cuando no hay cantidad",
+     "Dejar el precio con IVA en dos decimales"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué control del formulario conviene para cada campo?",
+    "ops": [
+     "input type=\"number\"",
+     "input type=\"date\"",
+     "select (lista)",
+     "textarea"
+    ],
+    "pts": 3,
+    "filas": [
+     "Precio",
+     "Fecha de caducidad",
+     "Categoría del producto, de una lista fija",
+     "Descripción larga"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué debe tener un buen reporte?",
+    "ops": [
+     "Título y fecha",
+     "Encabezados de columna claros",
+     "Totales",
+     "Claves internas en lugar de nombres",
+     "Todas las columnas de todas las tablas"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Diseña a mano, en tu cuaderno: 1) el boceto del formulario “Alta de producto”, indicando qué control usa cada campo; 2) el boceto del reporte “Ventas del día” con título, fecha, columnas y total; 3) la consulta SQL que alimenta el reporte. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Para qué sirve un formulario?",
+   "ops": [
+    "Para capturar o modificar datos sin escribir SQL",
+    "Para borrar tablas",
+    "Para respaldar la base"
+   ]
+  },
+  {
+   "q": "¿Qué función muestra una fecha como 09/11/2026?",
+   "ops": [
+    "CONCAT",
+    "DATE_FORMAT",
+    "ROUND"
+   ]
+  },
+  {
+   "q": "¿Por qué se usan consultas preparadas (?) en un formulario?",
+   "ops": [
+    "Para que se vea más bonito",
+    "Para evitar la inyección SQL",
+    "Para que sea más corto"
+   ]
+  },
+  {
+   "q": "¿Qué instrucción SQL está detrás de un reporte?",
+   "ops": [
+    "INSERT",
+    "SELECT",
+    "DROP"
+   ]
+  },
+  {
+   "q": "Desde MySQL Workbench, un resultado se puede guardar como…",
+   "ops": [
+    "CSV, Excel, HTML o JSON",
+    "Solo como imagen",
+    "No se puede guardar"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "id": "1.3-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Un arquitecto ya dibujó los planos de una casa. ¿Qué tiene que decidir el constructor antes de levantar las paredes? Piensa en los materiales, las medidas y el orden de la obra.</p><p>Coméntalo con tu compañero y relaciónalo con pasar tus tablas normalizadas a MySQL.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba cada instrucción en MySQL Workbench. Copia en tu cuaderno los tipos de datos y las restricciones. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la biblioteca, la misma del R.A 1.2. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿por qué la tabla Carrera se crea antes que la tabla Alumno?</i></p>",
+  "apuntes": "<h4>¿Qué es el DDL?</h4>\n<p>El <b>Lenguaje de Definición de Datos (DDL)</b> es la parte de SQL que crea y modifica la <b>estructura</b> de la base de datos: la base, las tablas y sus columnas. Tiene tres instrucciones principales: <b>CREATE</b> (crear), <b>ALTER</b> (modificar) y <b>DROP</b> (eliminar).</p>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">DATABASE</span> escuela <span class=\"kw\">CHARACTER</span> <span class=\"kw\">SET</span> utf8mb4;\n<span class=\"kw\">USE</span> escuela;\n<span class=\"kw\">SHOW</span> <span class=\"kw\">TABLES</span>;</pre>\n<p>CREATE DATABASE crea la base, USE la selecciona para trabajar en ella y SHOW TABLES muestra sus tablas.</p>\n<h4>Tipos de datos</h4>\n<p>Cada columna debe tener un <b>tipo de dato</b>, que define qué valores acepta y cuánto espacio ocupa.</p>\n<table class=\"mini\"><tr><th>INT / TINYINT</th><td>Números enteros. TINYINT basta para valores pequeños, como el semestre o la edad.</td></tr>\n<tr><th>DECIMAL(p,s)</th><td>Números exactos con decimales. DECIMAL(8,2) guarda hasta 999 999.99; ideal para precios.</td></tr>\n<tr><th>VARCHAR(n)</th><td>Texto de largo variable, hasta n caracteres: nombres, direcciones, correos.</td></tr>\n<tr><th>CHAR(n)</th><td>Texto de largo fijo: claves que siempre miden lo mismo, como INF o una CURP.</td></tr>\n<tr><th>DATE / DATETIME</th><td>Fechas (2026-11-09) y fechas con hora (2026-11-09 08:30:00).</td></tr></table>\n<h4>Restricciones</h4>\n<p>Las <b>restricciones</b> son reglas que el SGBD revisa cada vez que se guarda un dato. Así se cumplen las reglas de integridad del R.A 1.2.</p>\n<table class=\"mini\"><tr><th>PRIMARY KEY</th><td>Clave primaria: no se repite y no puede quedar vacía.</td></tr>\n<tr><th>NOT NULL</th><td>La columna es obligatoria.</td></tr>\n<tr><th>UNIQUE</th><td>No admite valores repetidos, como el correo de un alumno.</td></tr>\n<tr><th>DEFAULT</th><td>Valor que se guarda si no se indica otro.</td></tr>\n<tr><th>CHECK</th><td>Condición que debe cumplir el valor, como un semestre entre 1 y 6. MySQL la respeta desde la versión 8.0.16.</td></tr>\n<tr><th>AUTO_INCREMENT</th><td>El SGBD numera solo cada fila nueva: 1, 2, 3…</td></tr></table>\n<h4>Crear las tablas: CREATE TABLE</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 670 250\" role=\"img\" aria-label=\"Una instrucción CREATE TABLE y la tabla que produce\"><g class=\"ic\"><rect x=\"10\" y=\"20\" width=\"330\" height=\"214\" rx=\"8\"/></g><text class=\"h c l2\" x=\"24\" y=\"46\">CREATE TABLE Alumno (</text><text class=\"h c l2\" x=\"24\" y=\"70\">  Mat_alum VARCHAR(12) PRIMARY KEY,</text><text class=\"h c l2\" x=\"24\" y=\"94\">  Nom_alum VARCHAR(80) NOT NULL,</text><text class=\"h c l2\" x=\"24\" y=\"118\">  Sem_alum TINYINT NOT NULL,</text><text class=\"h c l2\" x=\"24\" y=\"142\">  Clave_carr1 CHAR(3) NOT NULL,</text><text class=\"h c l2\" x=\"24\" y=\"166\">  FOREIGN KEY (Clave_carr1)</text><text class=\"h c l2\" x=\"24\" y=\"190\">    REFERENCES Carrera(Clave_carr)</text><text class=\"h c l2\" x=\"24\" y=\"214\">);</text><path class=\"arr\" d=\"M352 120 h80 m-10 -8 l10 8 l-10 8\"/><text class=\"h\" x=\"392\" y=\"108\">ejecutar</text><rect class=\"tb\" x=\"450\" y=\"40\" width=\"200\" height=\"124\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"450\" y=\"40\" width=\"200\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"550\" y=\"59\">Alumno</text>\n<text class=\"h c l2 u\" x=\"462\" y=\"82\">Mat_alum  VARCHAR(12)</text>\n<circle class=\"kdot\" cx=\"638\" cy=\"78.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"462\" y=\"106\">Nom_alum  VARCHAR(80)</text>\n<text class=\"h c l2\" x=\"462\" y=\"130\">Sem_alum  TINYINT</text>\n<text class=\"h c l2\" x=\"462\" y=\"154\">Clave_carr1  CHAR(3)<tspan class=\"fk\"> FK</tspan></text></svg><figcaption>Cada línea del CREATE TABLE se vuelve una columna con su tipo de dato y sus restricciones.</figcaption></figure>\n<p>Este es el script de la escuela que normalizaste en el R.A 1.2:</p>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">TABLE</span> Carrera (\n  Clave_carr <span class=\"kw\">CHAR</span>(3) <span class=\"kw\">PRIMARY</span> <span class=\"kw\">KEY</span>,\n  Nom_carr <span class=\"kw\">VARCHAR</span>(60) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>,\n  Durac_carr <span class=\"kw\">TINYINT</span> <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span> <span class=\"kw\">DEFAULT</span> 6\n);\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TABLE</span> Materia (\n  Clave_m <span class=\"kw\">VARCHAR</span>(6) <span class=\"kw\">PRIMARY</span> <span class=\"kw\">KEY</span>,\n  Nom_m <span class=\"kw\">VARCHAR</span>(60) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>,\n  Ponderacion <span class=\"kw\">DECIMAL</span>(5,2)\n);\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TABLE</span> Alumno (\n  Mat_alum <span class=\"kw\">VARCHAR</span>(12) <span class=\"kw\">PRIMARY</span> <span class=\"kw\">KEY</span>,\n  Nom_alum <span class=\"kw\">VARCHAR</span>(80) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>,\n  Edad_alum <span class=\"kw\">TINYINT</span> <span class=\"kw\">CHECK</span> (Edad_alum <span class=\"kw\">BETWEEN</span> 14 <span class=\"kw\">AND</span> 99),\n  Sem_alum <span class=\"kw\">TINYINT</span> <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span> <span class=\"kw\">CHECK</span> (Sem_alum <span class=\"kw\">BETWEEN</span> 1 <span class=\"kw\">AND</span> 6),\n  Gru_alum <span class=\"kw\">CHAR</span>(3),\n  Clave_carr1 <span class=\"kw\">CHAR</span>(3) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>,\n  <span class=\"kw\">FOREIGN</span> <span class=\"kw\">KEY</span> (Clave_carr1) <span class=\"kw\">REFERENCES</span> Carrera(Clave_carr)\n);\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TABLE</span> Cursa (\n  Clave_alum1 <span class=\"kw\">VARCHAR</span>(12),\n  Clave_m1 <span class=\"kw\">VARCHAR</span>(6),\n  <span class=\"kw\">PRIMARY</span> <span class=\"kw\">KEY</span> (Clave_alum1, Clave_m1),\n  <span class=\"kw\">FOREIGN</span> <span class=\"kw\">KEY</span> (Clave_alum1) <span class=\"kw\">REFERENCES</span> Alumno(Mat_alum),\n  <span class=\"kw\">FOREIGN</span> <span class=\"kw\">KEY</span> (Clave_m1) <span class=\"kw\">REFERENCES</span> Materia(Clave_m)\n);</pre>\n<div class=\"callout\"><b>Evita acentos y espacios:</b> En los nombres de tablas y columnas usa letras sin acento, números y guion bajo. Por eso la columna se llama Ponderacion y no Ponderación. Te ahorrarás errores al programar.</div>\n<h4>Relacionar tablas: el orden importa</h4>\n<p>Una clave foránea solo puede apuntar a una tabla que ya existe. Por eso las tablas se crean en orden: primero las que no tienen claves foráneas y después las que apuntan a ellas.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 714 240\" role=\"img\" aria-label=\"Orden de creación de las tablas de la escuela\"><defs><marker id=\"fl13a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><text class=\"h s l\" x=\"20\" y=\"30\">Primero las tablas sin claves foráneas; después las que apuntan a ellas.</text><rect class=\"tb\" x=\"20\" y=\"50\" width=\"111\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"111\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"76\" y=\"69\">1 · Carrera</text>\n<text class=\"h c l2 u\" x=\"32\" y=\"92\">Clave_carr</text>\n<circle class=\"kdot\" cx=\"119\" cy=\"88.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"32\" y=\"116\">Nom_carr</text><rect class=\"tb\" x=\"20\" y=\"150\" width=\"111\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"20\" y=\"150\" width=\"111\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"76\" y=\"169\">2 · Materia</text>\n<text class=\"h c l2 u\" x=\"32\" y=\"192\">Clave_m</text>\n<circle class=\"kdot\" cx=\"119\" cy=\"188.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"32\" y=\"216\">Nom_m</text><rect class=\"tb\" x=\"290\" y=\"40\" width=\"134\" height=\"100\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"290\" y=\"40\" width=\"134\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"357\" y=\"59\">3 · Alumno</text>\n<text class=\"h c l2 u\" x=\"302\" y=\"82\">Mat_alum</text>\n<circle class=\"kdot\" cx=\"412\" cy=\"78.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"302\" y=\"106\">Nom_alum</text>\n<text class=\"h c l2\" x=\"302\" y=\"130\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text><rect class=\"tb\" x=\"560\" y=\"100\" width=\"134\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"560\" y=\"100\" width=\"134\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"627\" y=\"119\">4 · Cursa</text>\n<text class=\"h c l2 u\" x=\"572\" y=\"142\">Clave_alum1<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"682\" cy=\"138.0\" r=\"4\"/>\n<text class=\"h c l2 u\" x=\"572\" y=\"166\">Clave_m1<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"682\" cy=\"162.0\" r=\"4\"/><path class=\"fkarr\" marker-end=\"url(#fl13a)\" d=\"M290 126 H210 V88 H131\"/><path class=\"fkarr\" marker-end=\"url(#fl13a)\" d=\"M560 138 H492 V78 H424\"/><path class=\"fkarr\" marker-end=\"url(#fl13a)\" d=\"M560 162 H520 V188 H131\"/></svg><figcaption>Las tablas se crean en el orden de los números. Para borrarlas, el orden es al revés.</figcaption></figure>\n<p>También puedes decidir qué pasa con las filas relacionadas cuando se borra o cambia la clave primaria:</p>\n<pre class=\"sql\"><span class=\"kw\">FOREIGN</span> <span class=\"kw\">KEY</span> (Clave_carr1) <span class=\"kw\">REFERENCES</span> Carrera(Clave_carr)\n  <span class=\"kw\">ON</span> <span class=\"kw\">DELETE</span> <span class=\"kw\">RESTRICT</span>\n  <span class=\"kw\">ON</span> <span class=\"kw\">UPDATE</span> <span class=\"kw\">CASCADE</span></pre>\n<div class=\"callout\"><b>RESTRICT y CASCADE:</b> Con ON DELETE RESTRICT, MySQL no deja borrar una carrera que todavía tiene alumnos. Con ON UPDATE CASCADE, si cambias la clave de la carrera, se actualiza sola en todos sus alumnos.</div>\n<h4>Modificar y eliminar: ALTER y DROP</h4>\n<p>ALTER TABLE cambia una tabla que ya existe sin perder sus datos. DROP TABLE la elimina por completo, con todo lo que tenga.</p>\n<pre class=\"sql\"><span class=\"cm\">-- Agregar una columna</span>\n<span class=\"kw\">ALTER</span> <span class=\"kw\">TABLE</span> Alumno <span class=\"kw\">ADD</span> Correo <span class=\"kw\">VARCHAR</span>(80) <span class=\"kw\">UNIQUE</span>;\n<span class=\"cm\">-- Cambiar el tipo o las restricciones de una columna</span>\n<span class=\"kw\">ALTER</span> <span class=\"kw\">TABLE</span> Alumno <span class=\"kw\">MODIFY</span> Nom_alum <span class=\"kw\">VARCHAR</span>(100) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>;\n<span class=\"cm\">-- Quitar una columna</span>\n<span class=\"kw\">ALTER</span> <span class=\"kw\">TABLE</span> Alumno <span class=\"kw\">DROP</span> <span class=\"kw\">COLUMN</span> Correo;\n<span class=\"cm\">-- Revisar cómo quedó la tabla</span>\n<span class=\"kw\">DESCRIBE</span> Alumno;\n<span class=\"cm\">-- Eliminar una tabla (cuidado: no se puede deshacer)</span>\n<span class=\"kw\">DROP</span> <span class=\"kw\">TABLE</span> <span class=\"kw\">IF</span> <span class=\"kw\">EXISTS</span> Cursa;</pre>\n<h4>Herramientas CASE</h4>\n<p>Las herramientas <b>CASE</b> (ingeniería de software asistida por computadora) ayudan a diseñar y generan código por ti. MySQL Workbench incluye una: dibujas el modelo y el programa escribe el script.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 228\" role=\"img\" aria-label=\"Herramienta CASE: del diagrama al script y a la base de datos, y de regreso\"><g class=\"ic\"><rect x=\"10\" y=\"30\" width=\"190\" height=\"120\" rx=\"8\"/></g><g class=\"en2\"><rect x=\"30\" y=\"56\" width=\"70\" height=\"26\"/><rect x=\"120\" y=\"106\" width=\"64\" height=\"26\"/></g><path class=\"un\" d=\"M65 82 L152 106\"/><text class=\"h s\" x=\"105\" y=\"168\">modelo en Workbench</text><g class=\"ic\"><rect x=\"280\" y=\"30\" width=\"170\" height=\"120\" rx=\"8\"/></g><text class=\"h c l2\" x=\"294\" y=\"64\">CREATE TABLE …</text><text class=\"h c l2\" x=\"294\" y=\"88\">CREATE TABLE …</text><text class=\"h c l2\" x=\"294\" y=\"112\">ALTER TABLE …</text><text class=\"h s\" x=\"365\" y=\"168\">script .sql</text><g class=\"cy\"><path d=\"M530 44 v86 a60 14 0 0 0 120 0 v-86\"/><ellipse cx=\"590\" cy=\"44\" rx=\"60\" ry=\"14\"/></g><text class=\"h b\" x=\"590\" y=\"96\">escuela</text><text class=\"h s\" x=\"590\" y=\"168\">base de datos</text><path class=\"arr\" d=\"M206 72 h64 m-9 -7 l9 7 l-9 7\"/><path class=\"arr\" d=\"M456 72 h64 m-9 -7 l9 7 l-9 7\"/><text class=\"h\" x=\"363\" y=\"16\">Forward Engineer (ingeniería directa) →</text><path class=\"arr alt\" d=\"M520 120 C430 215 290 215 205 168 m3 10 l-3 -10 l11 -2\"/><text class=\"h ok2\" x=\"340\" y=\"214\">← Reverse Engineer (ingeniería inversa)</text></svg><figcaption>Con la ingeniería directa, Workbench genera el script a partir del diagrama; con la inversa, dibuja el diagrama de una base que ya existe.</figcaption></figure>\n<table class=\"mini\"><tr><th>Forward Engineer</th><td>Menú Database → Forward Engineer: crea la base de datos a partir del diagrama.</td></tr>\n<tr><th>Reverse Engineer</th><td>Menú Database → Reverse Engineer: dibuja el diagrama de una base que ya existe.</td></tr></table>\n<h4>Cómo crear una base de datos paso a paso</h4>\n<ol class=\"flujo\"><li><b>Crea</b> la base con CREATE DATABASE y selecciónala con USE.</li><li><b>Elige</b> el tipo de dato de cada columna.</li><li><b>Crea</b> primero las tablas que no tienen claves foráneas.</li><li><b>Crea</b> después las tablas con FOREIGN KEY.</li><li><b>Revisa</b> con SHOW TABLES y DESCRIBE.</li><li><b>Guarda</b> todo tu script en un archivo .sql.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "App de inventario",
+    "texto": "Cuando la tienda decide registrar el código de barras de sus productos, el programador usa ALTER TABLE … ADD sin perder los productos que ya existían.",
+    "resultado": "ALTER TABLE"
+   },
+   {
+    "titulo": "Registro en una red social",
+    "texto": "El correo se declara UNIQUE: el sistema no deja crear dos cuentas con el mismo correo.",
+    "resultado": "Restricción UNIQUE"
+   },
+   {
+    "titulo": "Sistema de una farmacia",
+    "texto": "El precio se guarda como DECIMAL(8,2) para que los centavos sean exactos y no se redondeen mal.",
+    "resultado": "Tipos de datos"
+   },
+   {
+    "titulo": "Nuevo sistema escolar",
+    "texto": "El equipo dibuja el modelo en MySQL Workbench y genera el script con Forward Engineer, en lugar de escribirlo a mano.",
+    "resultado": "Herramienta CASE"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La biblioteca escolar ya tiene su estructura lógica en 3FN: Editorial(<u>Clave_edit</u>, Nom_edit), Libro(<u>ISBN</u>, Titulo, Anio, Clave_edit1 FK), Alumno(<u>Mat_alum</u>, Nom_alum) y Prestamo(<u>Mat_alum1 FK, ISBN1 FK, Fecha_prest</u>). Ahora hay que crearla en MySQL”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué tipo de dato conviene para cada columna?",
+    "ops": [
+     "CHAR(13)",
+     "VARCHAR(150)",
+     "SMALLINT",
+     "DATE"
+    ],
+    "pts": 3,
+    "filas": [
+     "ISBN (siempre mide 13 caracteres)",
+     "Titulo",
+     "Anio de publicación",
+     "Fecha_prest"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué tablas se pueden crear primero porque no tienen claves foráneas?",
+    "ops": [
+     "Editorial",
+     "Libro",
+     "Alumno",
+     "Prestamo"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué instrucción usas en cada caso?",
+    "ops": [
+     "CREATE TABLE",
+     "ALTER TABLE",
+     "DROP TABLE",
+     "CREATE DATABASE"
+    ],
+    "pts": 3,
+    "filas": [
+     "Crear la base de datos biblioteca",
+     "Crear la tabla Editorial",
+     "Agregar la columna Edicion a Libro",
+     "Eliminar por completo la tabla Prestamo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué restricción necesitas en cada caso?",
+    "ops": [
+     "PRIMARY KEY",
+     "NOT NULL",
+     "FOREIGN KEY",
+     "DEFAULT"
+    ],
+    "pts": 3,
+    "filas": [
+     "Cada ISBN identifica un solo libro",
+     "El título no puede quedar vacío",
+     "Clave_edit1 debe existir en Editorial",
+     "Si no se indica, la fecha del préstamo es la de hoy"
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, el script DDL completo de la biblioteca: CREATE DATABASE, USE y los cuatro CREATE TABLE en el orden correcto, con tipos de datos, claves primarias, claves foráneas y al menos dos restricciones más. Si tienes MySQL, ejecútalo y comprueba con SHOW TABLES. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué instrucción crea una tabla?",
+   "ops": [
+    "CREATE TABLE",
+    "ALTER TABLE",
+    "INSERT INTO"
+   ]
+  },
+  {
+   "q": "¿Qué tipo de dato conviene para un precio?",
+   "ops": [
+    "VARCHAR(10)",
+    "DECIMAL(8,2)",
+    "DATE"
+   ]
+  },
+  {
+   "q": "Para agregar una columna a una tabla que ya existe usas…",
+   "ops": [
+    "DROP TABLE",
+    "ALTER TABLE … ADD",
+    "CREATE DATABASE"
+   ]
+  },
+  {
+   "q": "¿Qué tabla se crea primero?",
+   "ops": [
+    "Alumno, que tiene la clave foránea Clave_carr1",
+    "Carrera, a la que apunta Alumno",
+    "Da igual el orden"
+   ]
+  },
+  {
+   "q": "¿Qué hace Forward Engineer en MySQL Workbench?",
+   "ops": [
+    "Borra la base de datos",
+    "Genera la base de datos a partir del diagrama",
+    "Dibuja el diagrama a partir de una foto"
+   ]
+  }
+ ]
+}

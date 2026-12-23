@@ -1,0 +1,34 @@
+{
+ "id": "1.2-3",
+ "tipo": "actividad",
+ "instrucciones": "<ol class=\"ej\"><li>Toma el diagrama entidad/relación que entregaste en la actividad 1.1.1, ya con las correcciones de tu docente.</li>\n<li>Transfórmalo en tablas aplicando las cuatro reglas de transformación.</li>\n<li>Para cada tabla, escribe sus columnas, subraya su clave primaria y marca sus claves foráneas con FK.</li>\n<li>Revisa cada tabla y normalízala hasta la tercera forma normal. Anota qué cambiaste en cada paso (1FN, 2FN y 3FN) y por qué.</li>\n<li>Escribe el esquema relacional final y dibuja una flecha de cada clave foránea a la clave primaria que guarda.</li>\n<li>Entrega un PDF o fotos claras de tu cuaderno con los pasos anteriores, usando el botón <b>Subir evidencia</b>.</li></ol>",
+ "rubrica": [
+  {
+   "criterio": "Transformación del modelo",
+   "puntos": 12,
+   "descripcion": "Aplica correctamente las reglas: una tabla por entidad, FK en el lado N y tabla intermedia en cada N:M."
+  },
+  {
+   "criterio": "Claves primarias y foráneas",
+   "puntos": 12,
+   "descripcion": "Cada tabla tiene clave primaria y cada clave foránea apunta a una clave primaria existente."
+  },
+  {
+   "criterio": "Primera y segunda forma normal",
+   "puntos": 12,
+   "descripcion": "Elimina los valores múltiples y las dependencias parciales, y explica cada cambio."
+  },
+  {
+   "criterio": "Tercera forma normal",
+   "puntos": 15,
+   "descripcion": "Elimina las dependencias transitivas; ningún dato se guarda dos veces."
+  },
+  {
+   "criterio": "Presentación",
+   "puntos": 9,
+   "descripcion": "El esquema relacional es claro, ordenado y usa la notación vista en clase."
+  }
+ ],
+ "nota": "Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.",
+ "editor": null
+}

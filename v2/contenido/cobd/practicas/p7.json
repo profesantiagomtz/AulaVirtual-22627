@@ -1,0 +1,68 @@
+{
+ "n": 7,
+ "u": 3,
+ "ra": "3.2",
+ "h": 2,
+ "nombre": "Configuración de usuarios y permisos en la base de datos",
+ "mat": "Simulador de MySQL Server y Workbench",
+ "req": [
+  "3.2-1"
+ ],
+ "guia": {
+  "sim": true,
+  "evid": "usuarios",
+  "evidTitulo": "Usuarios y permisos de tu servidor",
+  "evidBoton": "evidencia",
+  "objetivo": "Crear cuentas de usuario y asignarles solo los privilegios que necesitan en la base de datos de la liga, aplicando el principio del mínimo privilegio.",
+  "org": "Liga de fútbol del plantel (continuación de la Práctica 6)",
+  "reglas": "1. El capturista de la coordinación registra y corrige resultados: necesita consultar, agregar y modificar datos de la base liga, pero nunca borrar.\n2. La pantalla del marcador de la cancha solo muestra información: necesita únicamente consultar la base liga.\n3. Las dos cuentas solo se conectan desde la misma computadora (localhost) y cada una tiene su propia contraseña.\n4. Fin de temporada: el capturista ya no debe modificar datos, solo consultar y agregar.",
+  "pasos": [
+   "Con <b>CREATE USER</b> crea las cuentas <b>'capturista'@'localhost'</b> y <b>'marcador'@'localhost'</b>, cada una con su contraseña (regla 3). Presiona <b>Revisar</b>.",
+   "Con <b>GRANT</b> dale a cada cuenta solo los privilegios de las reglas 1 y 2 sobre <code>liga.*</code>. Comprueba con <code>SHOW GRANTS FOR 'capturista'@'localhost';</code>",
+   "Aplica la regla 4 con <b>REVOKE</b>. Después crea en Workbench una conexión para el usuario <b>marcador</b>, ábrela y comprueba que un INSERT le marca «Access denied».",
+   "Revisa tu <b>evidencia</b>: la plataforma muestra las cuentas y los privilegios de tu servidor.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu evidencia y pégala en tu cuaderno."
+  ],
+  "entrega": "Las cuentas y privilegios de tu servidor, leídos del simulador. Descárgalos como imagen y pégalos en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "sim",
+    "checa": "p7a",
+    "titulo": "Cuentas de usuario",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "'capturista'@'localhost' con contraseña",
+     "'marcador'@'localhost' con contraseña"
+    ]
+   },
+   {
+    "paso": 1,
+    "tipo": "sim",
+    "checa": "p7b",
+    "titulo": "Privilegios con GRANT",
+    "puntos": 4,
+    "descuento": 1,
+    "lista": [
+     "capturista: SELECT, INSERT y UPDATE en liga.*",
+     "marcador: solo SELECT en liga.*",
+     "Ningún privilegio de más"
+    ]
+   },
+   {
+    "paso": 2,
+    "tipo": "sim",
+    "checa": "p7c",
+    "titulo": "REVOKE y conexión del marcador",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "capturista sin UPDATE",
+     "Conexión de Workbench para marcador"
+    ]
+   }
+  ]
+ }
+}

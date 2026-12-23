@@ -1,0 +1,142 @@
+{
+ "id": "1.1-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Actividad detonadora:</b> Observa tu credencial escolar o el ticket de tu última compra. ¿Qué datos aparecen? ¿Cuál de ellos identifica a cada alumno o a cada venta sin repetirse?</p><p>Sin saberlo, acabas de identificar <b>entidades</b>, <b>atributos</b> y una <b>clave primaria</b>.</p>",
+  "desarrollo": "<p>Estudia los conceptos y la simbología del diagrama entidad/relación. Sigue el ejemplo de la escuela paso a paso, analiza los ejemplos prácticos y resuelve los ejercicios.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después dibuja en tu cuaderno el diagrama entidad/relación de tu ticket de compra con las entidades VENTA y PRODUCTO, usando la simbología del tema.</p>",
+  "apuntes": "<h4>Conceptos</h4>\n<table class=\"mini\"><tr><th>Modelo de bases de datos</th><td>Conjunto de ideas lógicas para representar la estructura de una base de datos. Nos permite plasmar todos los datos que tendrá y verlos de forma global y gráfica. Existen varios modelos, pero el más utilizado es el <b>modelo relacional</b>.</td></tr>\n<tr><th>Modelo relacional</th><td>Permite visualizar la estructura de una base de datos y las relaciones entre los datos: qué datos la forman y cómo interactúan entre sí. Para construirlo usamos una herramienta de modelado.</td></tr>\n<tr><th>Diagrama entidad/relación</th><td>Herramienta para modelar y analizar una base de datos. Muestra de forma gráfica y sencilla toda su estructura y permite trabajar en equipo para analizarla. Es el <b>diseño conceptual</b>: en el R.A 1.2 lo transformarás en tablas del modelo relacional.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 215\" role=\"img\" aria-label=\"De la credencial escolar a la entidad ALUMNO con sus atributos\"><g class=\"ic\"><rect x=\"30\" y=\"34\" width=\"230\" height=\"140\" rx=\"10\"/><rect x=\"46\" y=\"58\" width=\"58\" height=\"72\" rx=\"4\"/></g><g class=\"p\"><circle cx=\"75\" cy=\"80\" r=\"8.8\"/><path d=\"M60.7 113.0 q0 -18 14.3 -18 q14.3 0 14.3 18\"/></g><rect class=\"hl\" x=\"30\" y=\"34\" width=\"230\" height=\"20\" rx=\"8\"/><text class=\"h b\" x=\"145\" y=\"49\">CREDENCIAL ESCOLAR</text><text class=\"h l\" x=\"116\" y=\"80\">Matrícula: 240101</text><text class=\"h l\" x=\"116\" y=\"104\">Nombre: Ana Torres</text><text class=\"h l\" x=\"116\" y=\"128\">Grupo: 410</text><path class=\"arr\" d=\"M282 104 h70 m-10 -8 l10 8 l-10 8\"/><text class=\"h s\" x=\"317\" y=\"92\">modelar</text><g class=\"en2\"><rect x=\"440\" y=\"88\" width=\"120\" height=\"40\" rx=\"2\"/></g><text class=\"h b\" x=\"500\" y=\"114\">ALUMNO</text><line class=\"ln2\" x1=\"420\" y1=\"54\" x2=\"470\" y2=\"88\"/><ellipse class=\"at2 pk\" cx=\"420\" cy=\"40\" rx=\"52\" ry=\"16\"/><text class=\"h u\" x=\"420\" y=\"45\">matrícula</text><line class=\"ln2\" x1=\"580\" y1=\"54\" x2=\"530\" y2=\"88\"/><ellipse class=\"at2\" cx=\"580\" cy=\"40\" rx=\"52\" ry=\"16\"/><text class=\"h \" x=\"580\" y=\"45\">nombre</text><line class=\"ln2\" x1=\"500\" y1=\"204\" x2=\"500\" y2=\"128\"/><ellipse class=\"at2\" cx=\"500\" cy=\"190\" rx=\"52\" ry=\"16\"/><text class=\"h \" x=\"500\" y=\"195\">grupo</text><text class=\"h s\" x=\"145\" y=\"196\">objeto real</text><text class=\"h s\" x=\"625\" y=\"114\">entidad</text></svg><figcaption>La credencial es un objeto real: lo que describe al alumno se vuelve entidad y sus datos se vuelven atributos.</figcaption></figure>\n<h4>Elementos del diagrama entidad/relación</h4>\n<table class=\"mini simb\"><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><rect class=\"s-e\" x=\"8\" y=\"8\" width=\"74\" height=\"24\"/></svg></td><th>Entidad</th><td>Objeto concreto o abstracto que figura en nuestra base de datos, por ejemplo: alumno, cliente, empresa, alergia.</td></tr><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><polygon class=\"s-r\" points=\"45,3 72,20 45,37 18,20\"/></svg></td><th>Relación</th><td>Asociación entre entidades. Se nombra con un verbo (estudia, cursa, imparte) y dentro del rombo se escribe su cardinalidad: 1:1, 1:N o N:M.</td></tr><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><line class=\"s-u\" x1=\"6\" y1=\"20\" x2=\"84\" y2=\"20\"/></svg></td><th>Unión entre entidades</th><td>Línea que conecta entidades, relaciones y atributos.</td></tr><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><ellipse class=\"s-a\" cx=\"45\" cy=\"20\" rx=\"26\" ry=\"13\"/></svg></td><th>Atributo</th><td>Característica de una entidad, como nombre, edad o fecha. Cada atributo debe ser general para toda la entidad.</td></tr><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><ellipse class=\"s-a pk\" cx=\"45\" cy=\"20\" rx=\"26\" ry=\"13\"/></svg></td><th>Atributo principal o clave primaria</th><td>Debe ser único y toda entidad debe tener el suyo. Identifica a cada ocurrencia sin repetirse: matrícula, código de barras, CURP. No tiene que ser un número.</td></tr><tr><td class=\"sc\"><svg class=\"sym\" viewBox=\"0 0 90 40\" aria-hidden=\"true\"><ellipse class=\"s-a\" cx=\"45\" cy=\"20\" rx=\"26\" ry=\"13\"/><path class=\"s-h\" d=\"M45 7 A26 13 0 0 0 45 33 Z\"/><ellipse class=\"s-a\" cx=\"45\" cy=\"20\" rx=\"26\" ry=\"13\" style=\"fill:none\"/></svg></td><th>Atributo foráneo o clave foránea</th><td>Es la clave primaria de otra entidad que se agrega para relacionarlas. Ej.: <i>Clave_carr1</i> en Alumno indica la carrera de cada alumno.</td></tr></table>\n<div class=\"callout\"><b>¿Y el “diagrama EER”?</b> Así lo llama MySQL Workbench. El modelo entidad/relación <i>extendido</i> agrega herencia (por ejemplo, Persona se especializa en Alumno o Profesor). En este tema usamos los elementos básicos, que son la base de cualquier diagrama.</div>\n<h4>Ejemplo: una entidad con sus atributos</h4>\n<p>Usando la simbología anterior, así se representa la entidad <b>Alumno</b>. Observa que cada atributo lleva una abreviatura de la entidad (<i>_alum</i>) para no confundirlo con los de otras entidades.</p>\n<figure class=\"dib\"><svg viewBox=\"0 10 330 170\" style=\"max-width:400px;min-width:0;margin:0 auto\" role=\"img\" aria-label=\"Entidad Alumno con cinco atributos; Mat_alum es clave primaria\"><g class=\"en2\"><rect x=\"30\" y=\"92\" width=\"90\" height=\"30\"/></g><text class=\"h b\" x=\"75.0\" y=\"112.0\">Alumno</text><path class=\"un\" d=\"M120 107 L196 30\"/><ellipse class=\"at2 pk\" cx=\"210\" cy=\"30\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"232\" y=\"35\">Mat_alum</text><path class=\"un\" d=\"M120 107 L196 62\"/><ellipse class=\"at2\" cx=\"210\" cy=\"62\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"232\" y=\"67\">Nom_alum</text><path class=\"un\" d=\"M120 107 L196 94\"/><ellipse class=\"at2\" cx=\"210\" cy=\"94\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"232\" y=\"99\">Edad_alum</text><path class=\"un\" d=\"M120 107 L196 126\"/><ellipse class=\"at2\" cx=\"210\" cy=\"126\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"232\" y=\"131\">Sem_alum</text><path class=\"un\" d=\"M120 107 L196 158\"/><ellipse class=\"at2\" cx=\"210\" cy=\"158\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"232\" y=\"163\">Gru_alum</text></svg><figcaption>La entidad Alumno con sus atributos. Mat_alum es la clave primaria (elipse rellena).</figcaption></figure>\n<h4>Reglas del negocio</h4>\n<p>La entidad Alumno sola es sencilla, pero ¿qué pasa cuando se une con otras como <b>Carrera</b>, <b>Profesor</b> y <b>Materia</b>? Esas entidades no se inventan: surgen de las <b>reglas del negocio</b>, es decir, del porqué de la base de datos y de lo que el usuario necesita guardar.</p>\n<h4>Cardinalidad o mapeo</h4>\n<p>La cardinalidad es una <b>característica de la relación</b>. Indica con cuántas <b>ocurrencias</b> (registros) de una entidad se puede relacionar <b>cada ocurrencia</b> de la otra. Una ocurrencia es un elemento concreto: Ana es una ocurrencia de Alumno e Informática es una ocurrencia de Carrera.</p>\n<p>Existen tres tipos:</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 720 270\" role=\"img\" aria-label=\"Cardinalidad con ocurrencias: uno a uno alumno credencial, uno a muchos carrera alumno, muchos a muchos alumno materia\"><rect class=\"set\" x=\"8\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"54\" y=\"24\">Alumno</text><rect class=\"set\" x=\"140\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"186\" y=\"24\">Credencial</text><line class=\"occ\" x1=\"100\" y1=\"57\" x2=\"140\" y2=\"57\"/><circle class=\"dot\" cx=\"100\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"140\" cy=\"57\" r=\"3\"/><line class=\"occ\" x1=\"100\" y1=\"113\" x2=\"140\" y2=\"113\"/><circle class=\"dot\" cx=\"100\" cy=\"113\" r=\"3\"/><circle class=\"dot\" cx=\"140\" cy=\"113\" r=\"3\"/><line class=\"occ\" x1=\"100\" y1=\"169\" x2=\"140\" y2=\"169\"/><circle class=\"dot\" cx=\"100\" cy=\"169\" r=\"3\"/><circle class=\"dot\" cx=\"140\" cy=\"169\" r=\"3\"/><text class=\"h oc\" x=\"54\" y=\"62\">Ana</text><text class=\"h oc\" x=\"54\" y=\"118\">Luis</text><text class=\"h oc\" x=\"54\" y=\"174\">Sofía</text><text class=\"h oc\" x=\"186\" y=\"62\">C-01</text><text class=\"h oc\" x=\"186\" y=\"118\">C-02</text><text class=\"h oc\" x=\"186\" y=\"174\">C-03</text><text class=\"h big\" x=\"120\" y=\"236\">1 : 1</text><text class=\"h s\" x=\"120\" y=\"258\">cada alumno, una credencial</text><rect class=\"set\" x=\"248\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"294\" y=\"24\">Carrera</text><rect class=\"set\" x=\"380\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"426\" y=\"24\">Alumno</text><line class=\"occ\" x1=\"340\" y1=\"57\" x2=\"380\" y2=\"57\"/><circle class=\"dot\" cx=\"340\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"380\" cy=\"57\" r=\"3\"/><line class=\"occ\" x1=\"340\" y1=\"57\" x2=\"380\" y2=\"94\"/><circle class=\"dot\" cx=\"340\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"380\" cy=\"94\" r=\"3\"/><line class=\"occ\" x1=\"340\" y1=\"57\" x2=\"380\" y2=\"132\"/><circle class=\"dot\" cx=\"340\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"380\" cy=\"132\" r=\"3\"/><line class=\"occ\" x1=\"340\" y1=\"169\" x2=\"380\" y2=\"169\"/><circle class=\"dot\" cx=\"340\" cy=\"169\" r=\"3\"/><circle class=\"dot\" cx=\"380\" cy=\"169\" r=\"3\"/><text class=\"h oc\" x=\"294\" y=\"62\">Informática</text><text class=\"h oc\" x=\"294\" y=\"174\">Contabilidad</text><text class=\"h oc\" x=\"426\" y=\"62\">Ana</text><text class=\"h oc\" x=\"426\" y=\"99\">Luis</text><text class=\"h oc\" x=\"426\" y=\"137\">Sofía</text><text class=\"h oc\" x=\"426\" y=\"174\">Jorge</text><text class=\"h big\" x=\"360\" y=\"236\">1 : N</text><text class=\"h s\" x=\"360\" y=\"258\">una carrera, muchos alumnos</text><rect class=\"set\" x=\"488\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"534\" y=\"24\">Alumno</text><rect class=\"set\" x=\"620\" y=\"34\" width=\"92\" height=\"168\" rx=\"40\"/><text class=\"h b\" x=\"666\" y=\"24\">Materia</text><line class=\"occ\" x1=\"580\" y1=\"57\" x2=\"620\" y2=\"57\"/><circle class=\"dot\" cx=\"580\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"57\" r=\"3\"/><line class=\"occ\" x1=\"580\" y1=\"57\" x2=\"620\" y2=\"113\"/><circle class=\"dot\" cx=\"580\" cy=\"57\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"113\" r=\"3\"/><line class=\"occ\" x1=\"580\" y1=\"113\" x2=\"620\" y2=\"113\"/><circle class=\"dot\" cx=\"580\" cy=\"113\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"113\" r=\"3\"/><line class=\"occ\" x1=\"580\" y1=\"113\" x2=\"620\" y2=\"169\"/><circle class=\"dot\" cx=\"580\" cy=\"113\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"169\" r=\"3\"/><line class=\"occ\" x1=\"580\" y1=\"169\" x2=\"620\" y2=\"57\"/><circle class=\"dot\" cx=\"580\" cy=\"169\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"57\" r=\"3\"/><line class=\"occ\" x1=\"580\" y1=\"169\" x2=\"620\" y2=\"169\"/><circle class=\"dot\" cx=\"580\" cy=\"169\" r=\"3\"/><circle class=\"dot\" cx=\"620\" cy=\"169\" r=\"3\"/><text class=\"h oc\" x=\"534\" y=\"62\">Ana</text><text class=\"h oc\" x=\"534\" y=\"118\">Luis</text><text class=\"h oc\" x=\"534\" y=\"174\">Sofía</text><text class=\"h oc\" x=\"666\" y=\"62\">Inglés</text><text class=\"h oc\" x=\"666\" y=\"118\">Física</text><text class=\"h oc\" x=\"666\" y=\"174\">Química</text><text class=\"h big\" x=\"600\" y=\"236\">N : M</text><text class=\"h s\" x=\"600\" y=\"258\">muchos con muchos</text></svg><figcaption>Cada línea une una ocurrencia (un registro) de una entidad con una ocurrencia de la otra.</figcaption></figure>\n<table class=\"mini\"><tr><th>1 : 1</th><td>Cada ocurrencia de una entidad se relaciona con <b>una sola</b> ocurrencia de la otra, y viceversa. Ej.: cada alumno tiene una credencial y cada credencial es de un alumno.</td></tr>\n<tr><th>1 : N</th><td>Cada ocurrencia de una entidad se relaciona con <b>muchas</b> ocurrencias de la otra, pero cada una de esas solo con <b>una</b>. Ej.: una carrera tiene muchos alumnos y cada alumno estudia una carrera.</td></tr>\n<tr><th>N : M</th><td>Muchas ocurrencias de una entidad se relacionan con muchas de la otra, en ambos sentidos. Ej.: un alumno cursa muchas materias y una materia la cursan muchos alumnos.</td></tr></table>\n<div class=\"callout\"><b>Truco para encontrar la cardinalidad:</b> Pregunta en los dos sentidos.<br>¿Una carrera cuántos alumnos tiene? <b>Muchos (N)</b>. ¿Un alumno cuántas carreras estudia? <b>Una (1)</b>. Entonces Carrera–Alumno es <b>1:N</b>.<br>Si las dos respuestas son “muchos”, es N:M; si las dos son “uno”, es 1:1.</div>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 190\" role=\"img\" aria-label=\"Pictogramas de cardinalidad uno a uno, uno a muchos y muchos a muchos\"><g class=\"p\"><circle cx=\"70\" cy=\"70\" r=\"8.8\"/><path d=\"M55.7 103.0 q0 -18 14.3 -18 q14.3 0 14.3 18\"/></g><line class=\"ln2\" x1=\"92\" y1=\"84\" x2=\"138\" y2=\"84\"/><g class=\"cd\"><rect x=\"140\" y=\"71\" width=\"40\" height=\"26\" rx=\"3\"/><circle cx=\"151\" cy=\"82\" r=\"5\"/><line x1=\"161\" y1=\"80\" x2=\"173\" y2=\"80\"/><line x1=\"161\" y1=\"87\" x2=\"170\" y2=\"87\"/></g><text class=\"h big\" x=\"113\" y=\"150\">1 : 1</text><text class=\"h s\" x=\"113\" y=\"172\">un alumno, una credencial</text><g class=\"ic\"><rect x=\"250\" y=\"62\" width=\"50\" height=\"40\" rx=\"3\"/></g><text class=\"h s\" x=\"275\" y=\"87\">410</text><line class=\"ln2\" x1=\"300\" y1=\"82\" x2=\"372\" y2=\"62\"/><g class=\"p\"><circle cx=\"388\" cy=\"50\" r=\"6.0\"/><path d=\"M378.25 72.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><line class=\"ln2\" x1=\"300\" y1=\"82\" x2=\"372\" y2=\"96\"/><g class=\"p\"><circle cx=\"388\" cy=\"84\" r=\"6.0\"/><path d=\"M378.25 106.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><line class=\"ln2\" x1=\"300\" y1=\"82\" x2=\"372\" y2=\"130\"/><g class=\"p\"><circle cx=\"388\" cy=\"118\" r=\"6.0\"/><path d=\"M378.25 140.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><text class=\"h big\" x=\"330\" y=\"150\">1 : N</text><text class=\"h s\" x=\"330\" y=\"172\">un grupo, muchos alumnos</text><line class=\"ln2\" x1=\"502\" y1=\"62\" x2=\"590\" y2=\"50\"/><line class=\"ln2\" x1=\"502\" y1=\"62\" x2=\"590\" y2=\"118\"/><line class=\"ln2\" x1=\"502\" y1=\"96\" x2=\"590\" y2=\"84\"/><line class=\"ln2\" x1=\"502\" y1=\"130\" x2=\"590\" y2=\"50\"/><line class=\"ln2\" x1=\"502\" y1=\"130\" x2=\"590\" y2=\"118\"/><g class=\"p\"><circle cx=\"485\" cy=\"50\" r=\"6.0\"/><path d=\"M475.25 72.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><g class=\"bk\"><rect x=\"593\" y=\"34\" width=\"24\" height=\"32\" rx=\"2\"/><line x1=\"599\" y1=\"34\" x2=\"599\" y2=\"66\"/></g><g class=\"p\"><circle cx=\"485\" cy=\"84\" r=\"6.0\"/><path d=\"M475.25 106.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><g class=\"bk\"><rect x=\"593\" y=\"68\" width=\"24\" height=\"32\" rx=\"2\"/><line x1=\"599\" y1=\"68\" x2=\"599\" y2=\"100\"/></g><g class=\"p\"><circle cx=\"485\" cy=\"118\" r=\"6.0\"/><path d=\"M475.25 140.5 q0 -18 9.75 -18 q9.75 0 9.75 18\"/></g><g class=\"bk\"><rect x=\"593\" y=\"102\" width=\"24\" height=\"32\" rx=\"2\"/><line x1=\"599\" y1=\"102\" x2=\"599\" y2=\"134\"/></g><text class=\"h big\" x=\"545\" y=\"150\">N : M</text><text class=\"h s\" x=\"545\" y=\"172\">muchos alumnos, muchos libros</text></svg><figcaption>La cardinalidad dice cuántos elementos de un lado se relacionan con cuántos del otro.</figcaption></figure>\n<h4>Modelado de una base de datos (sin normalizar)</h4>\n<div class=\"callout\"><b>Reglas del negocio:</b> Una escuela desea una base de datos que almacene los datos principales de un alumno, la carrera que estudia, las materias que cursa y los profesores que le imparten clase. También se desea llevar un registro de las materias que imparte cada profesor.</div>\n<div class=\"callout\"><b>Nota sobre los atributos:</b> En este ejemplo, las reglas del negocio no dicen qué datos se guardan de cada entidad, así que los atributos se definieron usando la lógica: ¿qué datos necesita una escuela de un alumno, una carrera, una materia o un profesor? En otras ocasiones, los atributos vendrán indicados en las mismas reglas del negocio. Por ejemplo: <i>“De cada alumno se guarda su matrícula, nombre, edad, semestre y grupo”</i>. Así ocurre en el caso de la tienda escolar de los ejercicios.</div>\n<figure class=\"dib\"><svg viewBox=\"20 155 740 430\" role=\"img\" aria-label=\"Diagrama entidad relación extendido de una escuela con Alumno, Carrera, Materia y Profesor\"><path class=\"un\" d=\"M262 286 L262 188 L408 188\"/><path class=\"un\" d=\"M488 188 L552 188 L552 288\"/><polygon class=\"rel2\" points=\"408,188 448,163.2 488,188 448,212.8\"/><text class=\"h s2\" x=\"448\" y=\"193\">1:N</text><path class=\"un\" d=\"M72 231 L72 298 L80 298\"/><path class=\"un\" d=\"M160 298 L205 300\"/><polygon class=\"rel2\" points=\"80,298 120,273.2 160,298 120,322.8\"/><text class=\"h s2\" x=\"120\" y=\"303\">N:M</text><path class=\"un\" d=\"M262 314 L262 368\"/><path class=\"un\" d=\"M262 416 L262 486\"/><polygon class=\"rel2\" points=\"222,392 262,367.2 302,392 262,416.8\"/><text class=\"h s2\" x=\"262\" y=\"397\">N:M</text><path class=\"un\" d=\"M44 231 L44 496 L75 496\"/><path class=\"un\" d=\"M155 496 L205 500\"/><polygon class=\"rel2\" points=\"75,496 115,471.2 155,496 115,520.8\"/><text class=\"h s2\" x=\"115\" y=\"501\">N:M</text><g class=\"en2\"><rect x=\"40\" y=\"205\" width=\"84\" height=\"26\"/></g><text class=\"h b\" x=\"82.0\" y=\"223.0\">Materia</text><g class=\"en2\"><rect x=\"205\" y=\"288\" width=\"84\" height=\"26\"/></g><text class=\"h b\" x=\"247.0\" y=\"306.0\">Alumno</text><g class=\"en2\"><rect x=\"510\" y=\"290\" width=\"84\" height=\"26\"/></g><text class=\"h b\" x=\"552.0\" y=\"308.0\">Carrera</text><g class=\"en2\"><rect x=\"205\" y=\"486\" width=\"84\" height=\"26\"/></g><text class=\"h b\" x=\"247.0\" y=\"504.0\">Profesor</text><path class=\"un\" d=\"M124 218 L154 186\"/><ellipse class=\"at2 pk\" cx=\"168\" cy=\"186\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"190\" y=\"191\">Clave_m</text><path class=\"un\" d=\"M124 218 L154 216\"/><ellipse class=\"at2\" cx=\"168\" cy=\"216\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"190\" y=\"221\">Nom_m</text><path class=\"un\" d=\"M124 218 L154 246\"/><ellipse class=\"at2\" cx=\"168\" cy=\"246\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"190\" y=\"251\">Ponderación</text><path class=\"un\" d=\"M289 301 L324 212\"/><ellipse class=\"at2 pk\" cx=\"338\" cy=\"212\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"217\">Mat_alum</text><path class=\"un\" d=\"M289 301 L324 240\"/><ellipse class=\"at2\" cx=\"338\" cy=\"240\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"245\">Nom_alum</text><path class=\"un\" d=\"M289 301 L324 268\"/><ellipse class=\"at2\" cx=\"338\" cy=\"268\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"273\">Edad_alum</text><path class=\"un\" d=\"M289 301 L324 296\"/><ellipse class=\"at2\" cx=\"338\" cy=\"296\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"301\">Sem_alum</text><path class=\"un\" d=\"M289 301 L324 324\"/><ellipse class=\"at2\" cx=\"338\" cy=\"324\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"329\">Gru_alum</text><path class=\"un\" d=\"M289 301 L324 352\"/><ellipse class=\"at2\" cx=\"338\" cy=\"352\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M338 343 A14 9 0 0 0 338 361 Z\"/><text class=\"h l\" x=\"360\" y=\"357\">Clave_carr1</text><path class=\"un\" d=\"M594 303 L628 272\"/><ellipse class=\"at2 pk\" cx=\"642\" cy=\"272\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"664\" y=\"277\">Clave_carr</text><path class=\"un\" d=\"M594 303 L628 302\"/><ellipse class=\"at2\" cx=\"642\" cy=\"302\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"664\" y=\"307\">Nom_carr</text><path class=\"un\" d=\"M594 303 L628 332\"/><ellipse class=\"at2\" cx=\"642\" cy=\"332\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"664\" y=\"337\">Durac_carr</text><path class=\"un\" d=\"M289 499 L324 440\"/><ellipse class=\"at2 pk\" cx=\"338\" cy=\"440\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"445\">Clave_prof</text><path class=\"un\" d=\"M289 499 L324 468\"/><ellipse class=\"at2\" cx=\"338\" cy=\"468\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"473\">Nom_p</text><path class=\"un\" d=\"M289 499 L324 496\"/><ellipse class=\"at2\" cx=\"338\" cy=\"496\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"501\">Dir_p</text><path class=\"un\" d=\"M289 499 L324 524\"/><ellipse class=\"at2\" cx=\"338\" cy=\"524\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"529\">Tel_p</text><path class=\"un\" d=\"M289 499 L324 552\"/><ellipse class=\"at2\" cx=\"338\" cy=\"552\" rx=\"14\" ry=\"9\"/><text class=\"h l\" x=\"360\" y=\"557\">Hora_p</text><path class=\"un\" d=\"M120 317 L92 331\"/><ellipse class=\"at2\" cx=\"92\" cy=\"340\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M92 331 A14 9 0 0 0 92 349 Z\"/><text class=\"h l\" x=\"114\" y=\"345\">Clave_m1</text><path class=\"un\" d=\"M120 317 L112 359\"/><ellipse class=\"at2\" cx=\"112\" cy=\"368\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M112 359 A14 9 0 0 0 112 377 Z\"/><text class=\"h l\" x=\"134\" y=\"373\">Clave_alum1</text><path class=\"un\" d=\"M302 392 L326 384\"/><ellipse class=\"at2\" cx=\"340\" cy=\"384\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M340 375 A14 9 0 0 0 340 393 Z\"/><text class=\"h l\" x=\"362\" y=\"389\">Mat_alum1</text><path class=\"un\" d=\"M302 392 L326 410\"/><ellipse class=\"at2\" cx=\"340\" cy=\"410\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M340 401 A14 9 0 0 0 340 419 Z\"/><text class=\"h l\" x=\"362\" y=\"415\">Clave_prof1</text><path class=\"un\" d=\"M115 515 L150 531\"/><ellipse class=\"at2\" cx=\"150\" cy=\"540\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M150 531 A14 9 0 0 0 150 549 Z\"/><text class=\"h l\" x=\"172\" y=\"545\">Clave_m2</text><path class=\"un\" d=\"M115 515 L170 559\"/><ellipse class=\"at2\" cx=\"170\" cy=\"568\" rx=\"14\" ry=\"9\"/><path class=\"half\" d=\"M170 559 A14 9 0 0 0 170 577 Z\"/><text class=\"h l\" x=\"192\" y=\"573\">Clave_prof2</text></svg><figcaption>Modelo sin normalizar de la escuela: Alumno, Carrera, Materia y Profesor con sus relaciones y claves.</figcaption></figure>\n<ul><li><b>Carrera – Alumno (1:N):</b> una carrera tiene muchos alumnos y cada alumno estudia una carrera; por eso Alumno lleva la clave foránea <i>Clave_carr1</i>.</li>\n<li><b>Alumno – Materia (N:M):</b> un alumno cursa muchas materias y una materia la cursan muchos alumnos. La relación guarda <i>Clave_m1</i> y <i>Clave_alum1</i>.</li>\n<li><b>Alumno – Profesor (N:M):</b> un alumno tiene muchos profesores y un profesor, muchos alumnos.</li>\n<li><b>Profesor – Materia (N:M):</b> registro de las materias que imparte cada profesor.</li></ul>\n<div class=\"callout\">En este modelo ya aparecen las claves foráneas (elipses medio rellenas) para que veas cómo se conectarán las entidades. Formalmente se agregan al transformar el diagrama en tablas, lo que harás en el R.A 1.2.</div>\n<h4>Cómo construir un diagrama entidad/relación paso a paso</h4>\n<ol class=\"flujo\"><li><b>Escribe</b> las reglas del negocio: qué necesita guardar el usuario.</li><li><b>Identifica</b> las entidades (sustantivos principales).</li><li><b>Lista</b> los atributos de cada entidad y marca su clave primaria.</li><li><b>Une</b> las entidades con rombos y escribe la cardinalidad dentro.</li><li><b>Agrega</b> los atributos foráneos donde una entidad hace referencia a otra.</li><li><b>Revisa</b> el diagrama con el usuario.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Biblioteca escolar",
+    "texto": "Un alumno puede pedir muchos libros y un libro lo pueden pedir muchos alumnos en distintas fechas.",
+    "resultado": "Alumno N:M Libro"
+   },
+   {
+    "titulo": "Taller mecánico",
+    "texto": "Un cliente lleva uno o varios vehículos; cada vehículo pertenece a un cliente, y por eso Vehículo lleva la clave del cliente como atributo foráneo.",
+    "resultado": "Cliente 1:N Vehículo · clave foránea"
+   },
+   {
+    "titulo": "Liga de fútbol del plantel",
+    "texto": "Un equipo tiene muchos jugadores y cada jugador juega en un solo equipo. Cada equipo juega muchos partidos.",
+    "resultado": "Equipo 1:N Jugador · Equipo N:M Partido"
+   },
+   {
+    "titulo": "Credencial escolar",
+    "texto": "Cada alumno tiene una sola credencial vigente y cada credencial pertenece a un solo alumno. La matrícula es su clave primaria.",
+    "resultado": "Alumno 1:1 Credencial"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“En la tienda escolar se venden productos. Cada venta la hace un empleado y puede incluir varios productos. De cada producto se guarda su código, nombre y precio”.</i>",
+  "items": [
+   {
+    "tipo": "multi",
+    "q": "Selecciona las entidades del caso.",
+    "ops": [
+     "Empleado",
+     "precio",
+     "Venta",
+     "código",
+     "Producto"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "selects",
+    "q": "En el modelo de la escuela, ¿con qué símbolo se dibuja cada elemento?",
+    "ops": [
+     "Entidad",
+     "Relación",
+     "Atributo",
+     "Atributo principal",
+     "Atributo foráneo"
+    ],
+    "pts": 5,
+    "filas": [
+     "Profesor",
+     "Mat_alum en Alumno",
+     "Clave_carr1 en Alumno",
+     "Nom_alum",
+     "El rombo entre Alumno y Carrera"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Cuál es el atributo principal de Producto?",
+    "ops": [
+     "código",
+     "nombre",
+     "precio"
+    ],
+    "pts": 1,
+    "filas": [
+     "Clave primaria de Producto"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "Elige la cardinalidad de cada relación del caso.",
+    "ops": [
+     "1:1",
+     "1:N",
+     "N:M"
+    ],
+    "pts": 2,
+    "filas": [
+     "Empleado – Venta",
+     "Venta – Producto"
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "q": "Dibuja a mano, en tu cuaderno, el diagrama entidad/relación completo de la tienda con la simbología del tema (incluye claves primarias y foráneas). Después tómale una foto clara y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "La cardinalidad 1:N entre Carrera y Alumno significa que…",
+   "ops": [
+    "Una carrera se relaciona con varias entidades distintas",
+    "Una carrera tiene muchos alumnos y cada alumno estudia una carrera",
+    "Cada carrera tiene un solo alumno"
+   ]
+  },
+  {
+   "q": "¿Cómo se dibuja el atributo principal o clave primaria?",
+   "ops": [
+    "Elipse vacía",
+    "Elipse rellena",
+    "Elipse medio rellena"
+   ]
+  },
+  {
+   "q": "¿Para qué sirve un atributo foráneo?",
+   "ops": [
+    "Para identificar una entidad externa dentro de otra",
+    "Para calcular la edad",
+    "Para ordenar la tabla"
+   ]
+  },
+  {
+   "q": "Una carrera tiene muchos alumnos y cada alumno estudia una carrera. La cardinalidad es…",
+   "ops": [
+    "1:1",
+    "1:N",
+    "N:M"
+   ]
+  },
+  {
+   "q": "Las entidades de un modelo surgen de…",
+   "ops": [
+    "Las reglas del negocio",
+    "El tipo de computadora",
+    "El SGBD instalado"
+   ]
+  }
+ ]
+}

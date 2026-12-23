@@ -1,0 +1,70 @@
+{
+ "id": "2.1-3",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 0,
+   "retro": "El SGBD lo ejecuta de forma automática cuando ocurre el evento."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "Dos momentos (BEFORE, AFTER) por tres eventos (INSERT, UPDATE, DELETE)."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "NEW tiene los valores nuevos; en un INSERT no existe OLD."
+  },
+  {
+   "i": 3,
+   "ok": 0,
+   "retro": "SIGNAL lanza un error y la fila no se guarda."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "AFTER se ejecuta cuando el cambio ya se guardó."
+  }
+ ]
+}

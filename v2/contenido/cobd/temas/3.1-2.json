@@ -1,0 +1,144 @@
+{
+ "id": "3.1-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Tú y un amigo compran boletos para el mismo concierto desde celulares distintos y los dos eligen el último asiento de la primera fila al mismo tiempo. ¿Quién se queda con él? ¿Cómo evita el sistema vendérselo a los dos?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba los bloqueos en MySQL Workbench con dos pestañas de conexión. Copia en tu cuaderno los cuatro problemas de concurrencia y los niveles de aislamiento. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la venta de boletos. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿para qué sirve un bloqueo exclusivo?</i></p>",
+  "apuntes": "<h4>¿Qué es la concurrencia?</h4>\n<p>Hay <b>concurrencia</b> cuando varias transacciones usan la base de datos al mismo tiempo: varias cajas cobrando, muchos alumnos consultando calificaciones o dos taquillas vendiendo boletos. Si no se controla, aparecen estos problemas:</p>\n<table class=\"mini\"><tr><th>Actualización perdida</th><td>Dos transacciones leen el mismo dato y la segunda escritura borra la primera.</td></tr>\n<tr><th>Lectura sucia</th><td>Se lee un cambio que todavía no tiene COMMIT y que después se deshace.</td></tr>\n<tr><th>Lectura no repetible</th><td>La misma fila, leída dos veces en la transacción, trae valores distintos.</td></tr>\n<tr><th>Lectura fantasma</th><td>La misma consulta, repetida, trae filas nuevas que otra transacción insertó.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 700 258\" role=\"img\" aria-label=\"Actualización perdida: dos taquillas venden el mismo último boleto\"><text class=\"h b\" x=\"350\" y=\"26\"></text>\n<rect class=\"tb\" x=\"183\" y=\"34\" width=\"334\" height=\"182\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"183\" y=\"34\" width=\"334\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"247\" y=\"166\" width=\"132\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"245\" y1=\"34\" x2=\"245\" y2=\"216\"/>\n<rect class=\"tbm\" x=\"383\" y=\"192\" width=\"132\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"381\" y1=\"34\" x2=\"381\" y2=\"216\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"60\" x2=\"517\" y2=\"60\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"86\" x2=\"517\" y2=\"86\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"112\" x2=\"517\" y2=\"112\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"138\" x2=\"517\" y2=\"138\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"164\" x2=\"517\" y2=\"164\"/>\n<line class=\"tbl\" x1=\"183\" y1=\"190\" x2=\"517\" y2=\"190\"/>\n<text class=\"h c k\" x=\"214\" y=\"52\">Tiempo</text>\n<text class=\"h c k\" x=\"313\" y=\"52\">T1 · taquilla 1</text>\n<text class=\"h c k\" x=\"449\" y=\"52\">T2 · taquilla 2</text>\n<text class=\"h c\" x=\"214\" y=\"78\">t1</text>\n<text class=\"h c\" x=\"313\" y=\"78\">lee Disp = 1</text>\n<text class=\"h c\" x=\"449\" y=\"78\"></text>\n<text class=\"h c\" x=\"214\" y=\"104\">t2</text>\n<text class=\"h c\" x=\"313\" y=\"104\"></text>\n<text class=\"h c\" x=\"449\" y=\"104\">lee Disp = 1</text>\n<text class=\"h c\" x=\"214\" y=\"130\">t3</text>\n<text class=\"h c\" x=\"313\" y=\"130\">escribe Disp = 0</text>\n<text class=\"h c\" x=\"449\" y=\"130\"></text>\n<text class=\"h c\" x=\"214\" y=\"156\">t4</text>\n<text class=\"h c\" x=\"313\" y=\"156\"></text>\n<text class=\"h c\" x=\"449\" y=\"156\">escribe Disp = 0</text>\n<text class=\"h c\" x=\"214\" y=\"182\">t5</text>\n<text class=\"h c\" x=\"313\" y=\"182\">COMMIT: vende</text>\n<text class=\"h c\" x=\"449\" y=\"182\"></text>\n<text class=\"h c\" x=\"214\" y=\"208\">t6</text>\n<text class=\"h c\" x=\"313\" y=\"208\"></text>\n<text class=\"h c\" x=\"449\" y=\"208\">COMMIT: vende</text><text class=\"h bad\" x=\"350\" y=\"244\">Se vendió dos veces el último boleto: se perdió una actualización.</text></svg><figcaption>Sin control de concurrencia, las dos taquillas leen el mismo dato y una venta borra a la otra.</figcaption></figure>\n<h4>Técnicas de bloqueo</h4>\n<p>Un <b>bloqueo</b> (lock) es una marca que reserva un dato para una transacción. Hay dos tipos:</p>\n<table class=\"mini\"><tr><th>Compartido (S)</th><td>Para leer. Varias transacciones pueden tenerlo al mismo tiempo sobre la misma fila.</td></tr>\n<tr><th>Exclusivo (X)</th><td>Para escribir. Solo una transacción lo tiene; las demás esperan, incluso para pedir un bloqueo compartido.</td></tr></table>\n<p>InnoDB bloquea por <b>fila</b>, así que dos usuarios pueden cambiar filas distintas de la misma tabla a la vez. También se puede bloquear la <b>tabla</b> completa.</p>\n<pre class=\"sql\"><span class=\"cm\">-- Bloqueo exclusivo de la fila (otros esperan para leerla con bloqueo o cambiarla)</span>\n<span class=\"kw\">START</span> <span class=\"kw\">TRANSACTION</span>;\n<span class=\"kw\">SELECT</span> Disp <span class=\"kw\">FROM</span> Boleto <span class=\"kw\">WHERE</span> Id_bol = 7 <span class=\"kw\">FOR</span> <span class=\"kw\">UPDATE</span>;\n<span class=\"kw\">UPDATE</span> Boleto <span class=\"kw\">SET</span> Disp = 0 <span class=\"kw\">WHERE</span> Id_bol = 7;\n<span class=\"kw\">COMMIT</span>;\n<span class=\"cm\">-- Bloqueo compartido de la fila (otros pueden leer, pero no cambiarla)</span>\n<span class=\"kw\">SELECT</span> * <span class=\"kw\">FROM</span> Boleto <span class=\"kw\">WHERE</span> Id_bol = 7 <span class=\"kw\">FOR</span> <span class=\"kw\">SHARE</span>;\n<span class=\"cm\">-- Bloqueo de tabla completa</span>\n<span class=\"kw\">LOCK</span> <span class=\"kw\">TABLES</span> Boleto <span class=\"kw\">WRITE</span>;\n<span class=\"kw\">UNLOCK</span> <span class=\"kw\">TABLES</span>;</pre>\n<figure class=\"dib\"><svg viewBox=\"0 0 700 232\" role=\"img\" aria-label=\"Con SELECT FOR UPDATE la segunda taquilla espera a que la primera termine\"><text class=\"h b\" x=\"350\" y=\"26\"></text>\n<rect class=\"tb\" x=\"142\" y=\"34\" width=\"416\" height=\"156\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"142\" y=\"34\" width=\"416\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"204\" y1=\"34\" x2=\"204\" y2=\"190\"/>\n<rect class=\"tbm\" x=\"387\" y=\"88\" width=\"169\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"387\" y=\"114\" width=\"169\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"387\" y=\"140\" width=\"169\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"385\" y1=\"34\" x2=\"385\" y2=\"190\"/>\n<line class=\"tbl\" x1=\"142\" y1=\"60\" x2=\"558\" y2=\"60\"/>\n<line class=\"tbl\" x1=\"142\" y1=\"86\" x2=\"558\" y2=\"86\"/>\n<line class=\"tbl\" x1=\"142\" y1=\"112\" x2=\"558\" y2=\"112\"/>\n<line class=\"tbl\" x1=\"142\" y1=\"138\" x2=\"558\" y2=\"138\"/>\n<line class=\"tbl\" x1=\"142\" y1=\"164\" x2=\"558\" y2=\"164\"/>\n<text class=\"h c k\" x=\"173\" y=\"52\">Tiempo</text>\n<text class=\"h c k\" x=\"294\" y=\"52\">T1 · taquilla 1</text>\n<text class=\"h c k\" x=\"472\" y=\"52\">T2 · taquilla 2</text>\n<text class=\"h c\" x=\"173\" y=\"78\">t1</text>\n<text class=\"h c\" x=\"294\" y=\"78\">SELECT … FOR UPDATE: 1</text>\n<text class=\"h c\" x=\"472\" y=\"78\"></text>\n<text class=\"h c\" x=\"173\" y=\"104\">t2</text>\n<text class=\"h c\" x=\"294\" y=\"104\"></text>\n<text class=\"h c\" x=\"472\" y=\"104\">SELECT … FOR UPDATE</text>\n<text class=\"h c\" x=\"173\" y=\"130\">t3</text>\n<text class=\"h c\" x=\"294\" y=\"130\">UPDATE Disp = 0</text>\n<text class=\"h c\" x=\"472\" y=\"130\">espera…</text>\n<text class=\"h c\" x=\"173\" y=\"156\">t4</text>\n<text class=\"h c\" x=\"294\" y=\"156\">COMMIT: libera</text>\n<text class=\"h c\" x=\"472\" y=\"156\">espera…</text>\n<text class=\"h c\" x=\"173\" y=\"182\">t5</text>\n<text class=\"h c\" x=\"294\" y=\"182\"></text>\n<text class=\"h c\" x=\"472\" y=\"182\">lee Disp = 0: agotado</text><text class=\"h ok2\" x=\"350\" y=\"218\">Con el bloqueo, T2 espera y ve el dato correcto.</text></svg><figcaption>FOR UPDATE pone un bloqueo exclusivo en la fila: T2 espera hasta que T1 confirma y entonces lee el valor real.</figcaption></figure>\n<div class=\"callout\"><b>Pruébalo:</b> En MySQL Workbench abre dos pestañas de conexión, que funcionan como dos usuarios. Ejecuta el FOR UPDATE en la primera sin hacer COMMIT y después en la segunda: verás que la segunda se queda esperando.</div>\n<h4>Interbloqueo</h4>\n<p>Un <b>interbloqueo</b> (deadlock) ocurre cuando dos transacciones se esperan una a la otra y ninguna puede continuar.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 620 255\" role=\"img\" aria-label=\"Interbloqueo: T1 espera a T2 y T2 espera a T1\"><defs><marker id=\"fl31b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><defs><marker id=\"fl31c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path style=\"fill:#d0453f\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><g class=\"cd\"><circle cx=\"110\" cy=\"130\" r=\"40\"/><circle cx=\"510\" cy=\"130\" r=\"40\"/></g><text class=\"h b\" x=\"110\" y=\"136\">T1</text><text class=\"h b\" x=\"510\" y=\"136\">T2</text><g class=\"bk\"><rect x=\"250\" y=\"20\" width=\"120\" height=\"40\" rx=\"6\"/><rect x=\"250\" y=\"200\" width=\"120\" height=\"40\" rx=\"6\"/></g><text class=\"h b\" x=\"310\" y=\"46\">Fila A</text><text class=\"h b\" x=\"310\" y=\"226\">Fila B</text><path class=\"fkarr\" marker-end=\"url(#fl31b)\" d=\"M246 44 L146 104\"/><path class=\"fkarr\" marker-end=\"url(#fl31b)\" d=\"M374 216 L474 156\"/><path class=\"fkarr\" marker-end=\"url(#fl31c)\" style=\"stroke:#d0453f;stroke-dasharray:6 5\" d=\"M146 156 L246 212\"/><path class=\"fkarr\" marker-end=\"url(#fl31c)\" style=\"stroke:#d0453f;stroke-dasharray:6 5\" d=\"M474 104 L374 48\"/><text class=\"h ok2\" x=\"170\" y=\"62\">T1 tiene A</text><text class=\"h ok2\" x=\"452\" y=\"210\">T2 tiene B</text><text class=\"h bad\" x=\"168\" y=\"210\">T1 espera B</text><text class=\"h bad\" x=\"452\" y=\"62\">T2 espera A</text></svg><figcaption>Cada transacción tiene la fila que la otra necesita: ninguna puede avanzar. InnoDB lo detecta y deshace una de las dos.</figcaption></figure>\n<div class=\"callout\"><b>¿Qué hace MySQL?</b> InnoDB detecta el interbloqueo, deshace una de las transacciones y le muestra el error 1213 (Deadlock found). El programa debe volver a intentarla. Para evitarlo, bloquea las tablas y filas siempre en el mismo orden.</div>\n<h4>Niveles de aislamiento</h4>\n<p>El <b>nivel de aislamiento</b> decide qué tanto se protege una transacción de las demás. Más aislamiento da más seguridad, pero más esperas.</p>\n<table class=\"mini\"><tr><th>READ UNCOMMITTED</th><td>Permite lecturas sucias. Casi no se usa.</td></tr>\n<tr><th>READ COMMITTED</th><td>Solo lee datos confirmados, pero permite lecturas no repetibles.</td></tr>\n<tr><th>REPEATABLE READ</th><td>El predeterminado de InnoDB. La misma lectura da el mismo resultado durante toda la transacción.</td></tr>\n<tr><th>SERIALIZABLE</th><td>El más estricto: las transacciones se comportan como si se ejecutaran una tras otra.</td></tr></table>\n<pre class=\"sql\"><span class=\"kw\">SET</span> <span class=\"kw\">SESSION</span> <span class=\"kw\">TRANSACTION</span> <span class=\"kw\">ISOLATION</span> <span class=\"kw\">LEVEL</span> <span class=\"kw\">READ</span> <span class=\"kw\">COMMITTED</span>;\n<span class=\"kw\">SELECT</span> @@transaction_isolation;</pre>\n<h4>Serializabilidad con bloqueo en dos fases</h4>\n<p>Un plan de ejecución concurrente es <b>serializable</b> cuando su resultado es igual al de ejecutar las transacciones una después de otra, en algún orden. Es la forma de decir que la concurrencia no dañó los datos.</p>\n<div class=\"callout\"><b>La regla:</b> Si todas las transacciones siguen el protocolo de bloqueo en dos fases, cualquier plan que resulte es serializable. Por eso InnoDB combina 2PL con bloqueos por fila y la detección de interbloqueos.</div>\n<h4>Cómo controlar la concurrencia paso a paso</h4>\n<ol class=\"flujo\"><li><b>Identifica</b> qué datos pueden cambiar dos usuarios a la vez.</li><li><b>Agrupa</b> las instrucciones en una transacción.</li><li><b>Bloquea</b> con FOR UPDATE las filas que vas a leer y luego cambiar.</li><li><b>Respeta</b> siempre el mismo orden de bloqueo.</li><li><b>Mantén</b> la transacción corta y termina con COMMIT.</li><li><b>Reintenta</b> si MySQL responde con el error 1213.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Venta de boletos en línea",
+    "texto": "El sistema aparta el asiento con un bloqueo exclusivo mientras pagas; los demás lo ven ocupado.",
+    "resultado": "Bloqueo exclusivo"
+   },
+   {
+    "titulo": "Cajeros automáticos",
+    "texto": "Dos personas retiran de la misma cuenta conjunta al mismo tiempo; los bloqueos evitan que el saldo quede mal.",
+    "resultado": "Actualización perdida"
+   },
+   {
+    "titulo": "Inventario de un almacén",
+    "texto": "Dos vendedores apartan productos en orden distinto y se esperan uno al otro; MySQL deshace una operación y la reintenta.",
+    "resultado": "Interbloqueo"
+   },
+   {
+    "titulo": "Consulta de calificaciones",
+    "texto": "Cientos de alumnos leen sus calificaciones a la vez con bloqueos compartidos, sin estorbarse.",
+    "resultado": "Bloqueo compartido"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“Un teatro vende boletos en dos taquillas y en línea. La tabla Boleto(<u>Id_bol</u>, Asiento, Precio, Disp) indica con Disp = 1 que el asiento está libre. En la última función se vendieron dos veces los mismos asientos”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué problema de concurrencia es cada caso?",
+    "ops": [
+     "Actualización perdida",
+     "Lectura sucia",
+     "Lectura no repetible",
+     "Lectura fantasma"
+    ],
+    "pts": 4,
+    "filas": [
+     "Las dos taquillas venden el mismo asiento y una venta borra a la otra",
+     "T1 lee un precio que T2 cambió sin COMMIT, y después T2 hace ROLLBACK",
+     "T1 lee el precio de un asiento dos veces y obtiene valores distintos",
+     "T1 cuenta los asientos libres dos veces y aparece uno nuevo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué pasa con la petición de T2?",
+    "ops": [
+     "Se concede",
+     "Espera"
+    ],
+    "pts": 3,
+    "filas": [
+     "T1 tiene bloqueo compartido y T2 pide compartido",
+     "T1 tiene bloqueo compartido y T2 pide exclusivo",
+     "T1 tiene bloqueo exclusivo y T2 pide compartido",
+     "T1 tiene bloqueo exclusivo y T2 pide exclusivo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué nivel de aislamiento corresponde?",
+    "ops": [
+     "READ UNCOMMITTED",
+     "READ COMMITTED",
+     "REPEATABLE READ",
+     "SERIALIZABLE"
+    ],
+    "pts": 3,
+    "filas": [
+     "El predeterminado de InnoDB",
+     "Permite lecturas sucias",
+     "El más estricto, como si fueran una tras otra",
+     "Solo lee datos confirmados, pero permite lecturas no repetibles"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué afirmaciones son correctas?",
+    "ops": [
+     "Un plan es serializable si da el mismo resultado que ejecutar las transacciones una tras otra",
+     "Si todas siguen el bloqueo en dos fases, el plan es serializable",
+     "InnoDB resuelve un interbloqueo deshaciendo una de las transacciones",
+     "Con bloqueos nunca puede haber interbloqueo"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Dibuja a mano, en tu cuaderno, una tabla de tiempo (t1, t2, t3…) con dos columnas, T1 y T2, donde las dos taquillas intentan vender el asiento 7 usando START TRANSACTION, SELECT … FOR UPDATE, UPDATE y COMMIT. Marca en qué momento T2 espera y qué valor lee al final. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Hay concurrencia cuando…",
+   "ops": [
+    "Varias transacciones usan la base al mismo tiempo",
+    "La base tiene muchas tablas",
+    "Se hace un respaldo"
+   ]
+  },
+  {
+   "q": "¿Qué bloqueo pone SELECT … FOR UPDATE?",
+   "ops": [
+    "Compartido",
+    "Exclusivo",
+    "Ninguno"
+   ]
+  },
+  {
+   "q": "¿Cuál es el nivel de aislamiento predeterminado de InnoDB?",
+   "ops": [
+    "READ COMMITTED",
+    "REPEATABLE READ",
+    "SERIALIZABLE"
+   ]
+  },
+  {
+   "q": "Un interbloqueo es…",
+   "ops": [
+    "Cuando dos transacciones se esperan una a la otra",
+    "Un respaldo bloqueado",
+    "Un usuario sin permisos"
+   ]
+  },
+  {
+   "q": "¿Qué garantiza el bloqueo en dos fases?",
+   "ops": [
+    "Que no haya bloqueos",
+    "Que el plan sea serializable",
+    "Que la base sea más rápida"
+   ]
+  }
+ ]
+}

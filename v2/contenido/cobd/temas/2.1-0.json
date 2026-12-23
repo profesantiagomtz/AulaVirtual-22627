@@ -1,0 +1,5 @@
+{
+ "id": "2.1-0",
+ "tipo": "intro",
+ "html": "<p>En la unidad 1 diseñaste y construiste la base de datos: ya tienes las tablas, pero están vacías. En este resultado de aprendizaje aprenderás a <b>llenarla, consultarla y cuidarla</b> con el lenguaje SQL.</p>\n<p>Usarás el <b>Lenguaje de Manipulación de Datos (DML)</b> para insertar, actualizar y eliminar información; escribirás <b>consultas</b> que filtran, ordenan, calculan y combinan tablas; y programarás <b>disparadores</b>, pequeños programas que el SGBD ejecuta solo cuando cambian los datos.</p>\n<div class=\"callout\"><b>Al terminar el R.A 2.1 podrás:</b>\n<ul><li>Insertar, actualizar y eliminar datos respetando las claves y restricciones.</li>\n<li>Escribir consultas con operadores, funciones de agregado y combinación de tablas.</li>\n<li>Crear disparadores que validen datos o registren cambios de forma automática.</li></ul></div>\n<table class=\"mini\"><tr><th>Duración</th><td>25 horas</td></tr><tr><th>Evidencia</th><td>Procedimientos de consulta y disparadores generados</td></tr><tr><th>Ponderación</th><td>15 % de la calificación del módulo</td></tr></table>"
+}

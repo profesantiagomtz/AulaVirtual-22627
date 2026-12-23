@@ -1,0 +1,60 @@
+{
+ "n": 3,
+ "verificas": [
+  {
+   "paso": 0,
+   "filas": [
+    {
+     "ok": "Torneos",
+     "bien": "Torneos guarda varios valores en una celda: rompe la 1FN."
+    },
+    {
+     "ok": "Mat_jug + Clave_tor",
+     "bien": "La clave compuesta Mat_jug + Clave_tor no se repite."
+    }
+   ]
+  },
+  {
+   "paso": 1,
+   "filas": [
+    {
+     "ok": "Solo de Mat_jug",
+     "bien": "Nom_jug depende solo de Mat_jug (parcial)."
+    },
+    {
+     "ok": "Solo de Mat_jug",
+     "bien": "Clave_eq depende solo de Mat_jug (parcial)."
+    },
+    {
+     "ok": "Solo de Mat_jug",
+     "bien": "Nom_eq depende solo de Mat_jug (parcial)."
+    },
+    {
+     "ok": "Solo de Clave_tor",
+     "bien": "Nom_tor depende solo de Clave_tor (parcial)."
+    },
+    {
+     "ok": "De toda la clave",
+     "bien": "Goles depende de toda la clave (completa)."
+    }
+   ]
+  },
+  {
+   "paso": 2,
+   "filas": [
+    {
+     "ok": "Jugador",
+     "bien": "La dependencia transitiva está en Jugador."
+    },
+    {
+     "ok": "Nom_eq",
+     "bien": "Nom_eq es el atributo con dependencia transitiva."
+    },
+    {
+     "ok": "Clave_eq",
+     "bien": "Mat_jug → Clave_eq → Nom_eq: Nom_eq se va a la tabla Equipo."
+    }
+   ]
+  }
+ ]
+}

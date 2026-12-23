@@ -1,0 +1,201 @@
+{
+ "n": 1,
+ "verificas": [
+  {
+   "paso": 0,
+   "entidades": [
+    {
+     "n": "Equipo",
+     "alias": [
+      "equipo"
+     ],
+     "atr": [
+      [
+       "Clave",
+       [
+        "clave",
+        "cve",
+        "id",
+        "codigo",
+        "cod"
+       ]
+      ],
+      [
+       "Nombre",
+       [
+        "nombre",
+        "nom"
+       ]
+      ],
+      [
+       "Color del uniforme",
+       [
+        "color",
+        "uniforme"
+       ]
+      ]
+     ]
+    },
+    {
+     "n": "Jugador",
+     "alias": [
+      "jugador"
+     ],
+     "atr": [
+      [
+       "Matrícula",
+       [
+        "matricula",
+        "mat"
+       ]
+      ],
+      [
+       "Nombre",
+       [
+        "nombre",
+        "nom"
+       ]
+      ],
+      [
+       "Número de playera",
+       [
+        "numero",
+        "num",
+        "playera"
+       ]
+      ]
+     ]
+    },
+    {
+     "n": "Entrenador",
+     "alias": [
+      "entrenador",
+      "coach"
+     ],
+     "atr": [
+      [
+       "Clave",
+       [
+        "clave",
+        "cve",
+        "id",
+        "codigo",
+        "cod"
+       ]
+      ],
+      [
+       "Nombre",
+       [
+        "nombre",
+        "nom"
+       ]
+      ],
+      [
+       "Teléfono",
+       [
+        "telefono",
+        "tel",
+        "cel",
+        "celular"
+       ]
+      ]
+     ]
+    },
+    {
+     "n": "Torneo",
+     "alias": [
+      "torneo"
+     ],
+     "atr": [
+      [
+       "Clave",
+       [
+        "clave",
+        "cve",
+        "id",
+        "codigo",
+        "cod"
+       ]
+      ],
+      [
+       "Nombre",
+       [
+        "nombre",
+        "nom"
+       ]
+      ],
+      [
+       "Fecha de inicio",
+       [
+        "fecha",
+        "inicio",
+        "fec"
+       ]
+      ]
+     ]
+    }
+   ],
+   "noSon": {
+    "liga": "La liga es la organización completa, no una entidad dentro de ella.",
+    "uniforme": "El color del uniforme es un dato (atributo) del equipo.",
+    "playera": "El número de playera es un dato (atributo) del jugador.",
+    "partido": "Las reglas no dicen que se guarden datos de partidos.",
+    "plantel": "El plantel no tiene datos propios en estas reglas."
+   }
+  },
+  {
+   "paso": 1,
+   "rels": [
+    {
+     "a": "Equipo",
+     "b": "Jugador",
+     "card": "1:N",
+     "regla": 3
+    },
+    {
+     "a": "Equipo",
+     "b": "Entrenador",
+     "card": "1:1",
+     "regla": 4
+    },
+    {
+     "a": "Equipo",
+     "b": "Torneo",
+     "card": "N:M",
+     "regla": 5
+    }
+   ]
+  },
+  {
+   "paso": 2,
+   "fks": [
+    {
+     "a": "Equipo",
+     "b": "Jugador",
+     "card": "1:N",
+     "en": [
+      "Jugador"
+     ],
+     "regla": 3
+    },
+    {
+     "a": "Equipo",
+     "b": "Entrenador",
+     "card": "1:1",
+     "en": [
+      "Equipo",
+      "Entrenador"
+     ],
+     "regla": 4
+    },
+    {
+     "a": "Equipo",
+     "b": "Torneo",
+     "card": "N:M",
+     "en": [],
+     "regla": 5
+    }
+   ]
+  }
+ ]
+}

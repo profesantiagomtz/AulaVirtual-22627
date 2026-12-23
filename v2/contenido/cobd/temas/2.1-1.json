@@ -1,0 +1,139 @@
+{
+ "id": "2.1-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Cuando cambias tu foto de perfil en una red social o borras un mensaje, ¿qué crees que pasa en la base de datos de la aplicación? ¿Se crea una fila nueva, se cambia la que ya existe o se elimina?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba cada instrucción en MySQL Workbench con la base escuela que creaste en el R.A 1.3. Copia en tu cuaderno la tabla de errores comunes. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la biblioteca. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿por qué es peligroso un UPDATE sin WHERE?</i></p>",
+  "apuntes": "<h4>¿Qué es el DML?</h4>\n<p>El <b>Lenguaje de Manipulación de Datos (DML)</b> es la parte de SQL que trabaja con los <b>datos</b>, no con la estructura. Sus instrucciones son <b>INSERT</b> (agregar), <b>UPDATE</b> (modificar), <b>DELETE</b> (eliminar) y <b>SELECT</b> (consultar), que verás en el tema siguiente.</p>\n<table class=\"mini\"><tr><th>DDL</th><td>Crea y cambia la estructura: CREATE, ALTER, DROP. Lo viste en el R.A 1.3.</td></tr>\n<tr><th>DML</th><td>Agrega, cambia, borra y consulta las filas: INSERT, UPDATE, DELETE, SELECT.</td></tr></table>\n<h4>Insertar datos: INSERT INTO</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 788 216\" role=\"img\" aria-label=\"Una instrucción INSERT agrega una fila nueva a la tabla Alumno\"><g class=\"ic\"><rect x=\"10\" y=\"40\" width=\"300\" height=\"166\" rx=\"8\"/></g><text class=\"h c l2\" x=\"24\" y=\"68\">INSERT INTO Alumno</text><text class=\"h c l2\" x=\"24\" y=\"92\">(Mat_alum, Nom_alum,</text><text class=\"h c l2\" x=\"24\" y=\"116\"> Sem_alum, Clave_carr1)</text><text class=\"h c l2\" x=\"24\" y=\"140\">VALUES</text><text class=\"h c l2\" x=\"24\" y=\"164\">('240104', 'Pedro Gil',</text><text class=\"h c l2\" x=\"24\" y=\"188\"> 2, 'INF');</text><path class=\"arr\" d=\"M318 110 h70 m-10 -8 l10 8 l-10 8\"/><text class=\"h\" x=\"352\" y=\"98\">ejecutar</text><text class=\"h b\" x=\"584\" y=\"32\">Alumno</text>\n<rect class=\"tb\" x=\"400\" y=\"40\" width=\"368\" height=\"130\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"400\" y=\"40\" width=\"368\" height=\"26\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"402\" y=\"146\" width=\"73\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"479\" y=\"146\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"477\" y1=\"40\" x2=\"477\" y2=\"170\"/>\n<rect class=\"tbm\" x=\"571\" y=\"146\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"569\" y1=\"40\" x2=\"569\" y2=\"170\"/>\n<rect class=\"tbm\" x=\"648\" y=\"146\" width=\"118\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"646\" y1=\"40\" x2=\"646\" y2=\"170\"/>\n<line class=\"tbl\" x1=\"400\" y1=\"66\" x2=\"768\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"400\" y1=\"92\" x2=\"768\" y2=\"92\"/>\n<line class=\"tbl\" x1=\"400\" y1=\"118\" x2=\"768\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"400\" y1=\"144\" x2=\"768\" y2=\"144\"/>\n<text class=\"h c k u\" x=\"438\" y=\"58\">Mat_alum</text>\n<text class=\"h c k\" x=\"523\" y=\"58\">Nom_alum</text>\n<text class=\"h c k\" x=\"608\" y=\"58\">Sem_alum</text>\n<text class=\"h c k\" x=\"707\" y=\"58\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"438\" y=\"84\">240101</text>\n<text class=\"h c\" x=\"523\" y=\"84\">Ana Torres</text>\n<text class=\"h c\" x=\"608\" y=\"84\">4</text>\n<text class=\"h c\" x=\"707\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"438\" y=\"110\">240102</text>\n<text class=\"h c\" x=\"523\" y=\"110\">Luis Pérez</text>\n<text class=\"h c\" x=\"608\" y=\"110\">4</text>\n<text class=\"h c\" x=\"707\" y=\"110\">CON</text>\n<text class=\"h c\" x=\"438\" y=\"136\">240103</text>\n<text class=\"h c\" x=\"523\" y=\"136\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"608\" y=\"136\">4</text>\n<text class=\"h c\" x=\"707\" y=\"136\">INF</text>\n<text class=\"h c\" x=\"438\" y=\"162\">240104</text>\n<text class=\"h c\" x=\"523\" y=\"162\">Pedro Gil</text>\n<text class=\"h c\" x=\"608\" y=\"162\">2</text>\n<text class=\"h c\" x=\"707\" y=\"162\">INF</text><text class=\"h s\" x=\"584\" y=\"194\">fila nueva al final de la tabla</text></svg><figcaption>INSERT INTO agrega una fila. Los valores van en el mismo orden que la lista de columnas.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Carrera (Clave_carr, Nom_carr, Durac_carr)\n<span class=\"kw\">VALUES</span> (<span class=\"st\">'INF'</span>, <span class=\"st\">'Informática'</span>, 6);\n<span class=\"cm\">-- Varias filas en una sola instrucción</span>\n<span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Materia (Clave_m, Nom_m)\n<span class=\"kw\">VALUES</span> (<span class=\"st\">'COBD'</span>, <span class=\"st\">'Construcción de BD'</span>), (<span class=\"st\">'MATE'</span>, <span class=\"st\">'Matemáticas'</span>);</pre>\n<div class=\"callout\"><b>Comillas:</b> El texto y las fechas van entre comillas simples ('INF', '2026-11-09'); los números van sin comillas. Si una columna puede quedar vacía, escribe NULL sin comillas.</div>\n<p>Igual que al crear las tablas, el <b>orden</b> importa: primero se llenan las tablas sin claves foráneas (Carrera, Materia) y después las que apuntan a ellas (Alumno, Cursa).</p>\n<h4>Modificar datos: UPDATE</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 886 198\" role=\"img\" aria-label=\"UPDATE cambia el semestre de Luis de 4 a 5\"><text class=\"h b\" x=\"204\" y=\"42\">Antes</text>\n<rect class=\"tb\" x=\"20\" y=\"50\" width=\"368\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"368\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"50\" x2=\"97\" y2=\"154\"/>\n<rect class=\"tbm\" x=\"191\" y=\"104\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"50\" x2=\"189\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"266\" y1=\"50\" x2=\"266\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"76\" x2=\"388\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"102\" x2=\"388\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"128\" x2=\"388\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"58\" y=\"68\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"68\">Nom_alum</text>\n<text class=\"h c k\" x=\"228\" y=\"68\">Sem_alum</text>\n<text class=\"h c k\" x=\"327\" y=\"68\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"58\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"94\">Ana Torres</text>\n<text class=\"h c\" x=\"228\" y=\"94\">4</text>\n<text class=\"h c\" x=\"327\" y=\"94\">INF</text>\n<text class=\"h c\" x=\"58\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"120\">Luis Pérez</text>\n<text class=\"h c\" x=\"228\" y=\"120\">4</text>\n<text class=\"h c\" x=\"327\" y=\"120\">CON</text>\n<text class=\"h c\" x=\"58\" y=\"146\">240103</text>\n<text class=\"h c\" x=\"143\" y=\"146\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"228\" y=\"146\">4</text>\n<text class=\"h c\" x=\"327\" y=\"146\">INF</text><text class=\"h b\" x=\"682\" y=\"42\">Después</text>\n<rect class=\"tb\" x=\"498\" y=\"50\" width=\"368\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"498\" y=\"50\" width=\"368\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"575\" y1=\"50\" x2=\"575\" y2=\"154\"/>\n<rect class=\"tbm\" x=\"669\" y=\"104\" width=\"73\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"667\" y1=\"50\" x2=\"667\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"744\" y1=\"50\" x2=\"744\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"498\" y1=\"76\" x2=\"866\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"498\" y1=\"102\" x2=\"866\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"498\" y1=\"128\" x2=\"866\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"536\" y=\"68\">Mat_alum</text>\n<text class=\"h c k\" x=\"621\" y=\"68\">Nom_alum</text>\n<text class=\"h c k\" x=\"706\" y=\"68\">Sem_alum</text>\n<text class=\"h c k\" x=\"805\" y=\"68\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"536\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"621\" y=\"94\">Ana Torres</text>\n<text class=\"h c\" x=\"706\" y=\"94\">4</text>\n<text class=\"h c\" x=\"805\" y=\"94\">INF</text>\n<text class=\"h c\" x=\"536\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"621\" y=\"120\">Luis Pérez</text>\n<text class=\"h c\" x=\"706\" y=\"120\">5</text>\n<text class=\"h c\" x=\"805\" y=\"120\">CON</text>\n<text class=\"h c\" x=\"536\" y=\"146\">240103</text>\n<text class=\"h c\" x=\"621\" y=\"146\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"706\" y=\"146\">4</text>\n<text class=\"h c\" x=\"805\" y=\"146\">INF</text><path class=\"arr\" d=\"M402 115 h82 m-10 -8 l10 8 l-10 8\"/><text class=\"h\" x=\"443\" y=\"103\">UPDATE</text><text class=\"h s\" x=\"443\" y=\"184\">Solo cambia la celda de la fila que cumple el WHERE; las demás quedan igual.</text></svg><figcaption>UPDATE Alumno SET Sem_alum = 5 WHERE Mat_alum = '240102'; cambia solo el semestre de Luis.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">UPDATE</span> Alumno <span class=\"kw\">SET</span> Sem_alum = 5 <span class=\"kw\">WHERE</span> Mat_alum = <span class=\"st\">'240102'</span>;\n<span class=\"cm\">-- Se pueden usar operaciones: todos los de Informática suben un semestre</span>\n<span class=\"kw\">UPDATE</span> Alumno <span class=\"kw\">SET</span> Sem_alum = Sem_alum + 1 <span class=\"kw\">WHERE</span> Clave_carr1 = <span class=\"st\">'INF'</span>;</pre>\n<div class=\"callout\"><b>Nunca olvides el WHERE:</b> Sin WHERE, UPDATE cambia <u>todas</u> las filas de la tabla. Por eso MySQL Workbench trae activado el modo <i>Safe Updates</i>, que bloquea un UPDATE o DELETE sin una condición sobre la clave.</div>\n<h4>Eliminar datos: DELETE</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 804 233\" role=\"img\" aria-label=\"DELETE borra la fila de Sofía; borrar una carrera con alumnos se rechaza\"><text class=\"h b\" x=\"204\" y=\"42\">Alumno</text>\n<rect class=\"tb\" x=\"20\" y=\"50\" width=\"368\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"50\" width=\"368\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"50\" x2=\"97\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"50\" x2=\"189\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"266\" y1=\"50\" x2=\"266\" y2=\"154\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"76\" x2=\"388\" y2=\"76\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"102\" x2=\"388\" y2=\"102\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"128\" x2=\"388\" y2=\"128\"/>\n<text class=\"h c k u\" x=\"58\" y=\"68\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"68\">Nom_alum</text>\n<text class=\"h c k\" x=\"228\" y=\"68\">Sem_alum</text>\n<text class=\"h c k\" x=\"327\" y=\"68\">Clave_carr1<tspan class=\"fk\"> FK</tspan></text>\n<text class=\"h c\" x=\"58\" y=\"94\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"94\">Ana Torres</text>\n<text class=\"h c\" x=\"228\" y=\"94\">4</text>\n<text class=\"h c\" x=\"327\" y=\"94\">INF</text>\n<text class=\"h c\" x=\"58\" y=\"120\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"120\">Luis Pérez</text>\n<text class=\"h c\" x=\"228\" y=\"120\">4</text>\n<text class=\"h c\" x=\"327\" y=\"120\">CON</text>\n<text class=\"h c bad\" x=\"58\" y=\"146\">240103</text>\n<text class=\"h c bad\" x=\"143\" y=\"146\">Sofía Ruiz</text>\n<text class=\"h c bad\" x=\"228\" y=\"146\">4</text>\n<text class=\"h c bad\" x=\"327\" y=\"146\">INF</text>\n<path class=\"red\" d=\"M270 133 L384 149\"/>\n<path class=\"red\" d=\"M24 133 L93 149\"/>\n<path class=\"red\" d=\"M101 133 L185 149\"/>\n<path class=\"red\" d=\"M193 133 L262 149\"/><path class=\"arr alt\" d=\"M464 141 h-62 m10 -8 l-10 8 l10 8\"/><text class=\"h ok2 l\" x=\"474\" y=\"146\">DELETE … WHERE Mat_alum = '240103'</text><text class=\"h l\" x=\"474\" y=\"193\">DELETE FROM Carrera WHERE Clave_carr = 'INF';</text><text class=\"h bad l\" x=\"474\" y=\"217\">Error 1451: INF todavía tiene alumnos.</text></svg><figcaption>DELETE borra solo las filas que cumplen el WHERE. Si otra tabla las usa como clave foránea, MySQL lo impide.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">DELETE</span> <span class=\"kw\">FROM</span> Alumno <span class=\"kw\">WHERE</span> Mat_alum = <span class=\"st\">'240103'</span>;\n<span class=\"cm\">-- Borra todas las filas y reinicia el AUTO_INCREMENT (no se puede deshacer)</span>\n<span class=\"kw\">TRUNCATE</span> <span class=\"kw\">TABLE</span> Bitacora;</pre>\n<h4>Errores comunes</h4>\n<p>Cuando un dato rompe una restricción, MySQL no lo guarda y muestra un error. Aprende a leerlos:</p>\n<table class=\"mini\"><tr><th>1062</th><td>Duplicate entry: intentas repetir una clave primaria o un valor UNIQUE.</td></tr>\n<tr><th>1048</th><td>Column cannot be null: dejaste vacía una columna NOT NULL.</td></tr>\n<tr><th>1452</th><td>Cannot add or update a child row: la clave foránea apunta a algo que no existe.</td></tr>\n<tr><th>1451</th><td>Cannot delete or update a parent row: intentas borrar algo que otra tabla todavía usa.</td></tr></table>\n<h4>Cómo actualizar datos paso a paso</h4>\n<ol class=\"flujo\"><li><b>Revisa</b> con DESCRIBE qué columnas y restricciones tiene la tabla.</li><li><b>Inserta</b> primero en las tablas sin claves foráneas.</li><li><b>Escribe</b> los valores en el orden de la lista de columnas.</li><li><b>Consulta</b> con SELECT las filas que vas a cambiar o borrar.</li><li><b>Ejecuta</b> el UPDATE o DELETE con el mismo WHERE.</li><li><b>Verifica</b> el resultado con otro SELECT.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Registro en una app de comida",
+    "texto": "Al crear tu cuenta, la app ejecuta un INSERT con tu nombre, correo y teléfono en la tabla de clientes.",
+    "resultado": "INSERT"
+   },
+   {
+    "titulo": "Cambio de domicilio en el banco",
+    "texto": "El ejecutivo busca tu número de cliente y actualiza solo tu dirección con un UPDATE … WHERE.",
+    "resultado": "UPDATE con WHERE"
+   },
+   {
+    "titulo": "Carrito de compras",
+    "texto": "Cuando quitas un producto del carrito, el sistema ejecuta un DELETE solo de esa fila.",
+    "resultado": "DELETE"
+   },
+   {
+    "titulo": "Alta duplicada en control escolar",
+    "texto": "Si capturan dos veces la misma matrícula, MySQL responde “Duplicate entry” y no guarda la segunda.",
+    "resultado": "Error 1062"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La base biblioteca del R.A 1.3 ya tiene sus tablas: Editorial(<u>Clave_edit</u>, Nom_edit), Libro(<u>ISBN</u>, Titulo, Anio, Clave_edit1 FK), Alumno(<u>Mat_alum</u>, Nom_alum) y Prestamo(<u>Mat_alum1 FK, ISBN1 FK, Fecha_prest</u>). Hoy hay que capturar los primeros datos”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué instrucción usas en cada caso?",
+    "ops": [
+     "INSERT",
+     "UPDATE",
+     "DELETE"
+    ],
+    "pts": 3,
+    "filas": [
+     "Registrar la editorial Trillas",
+     "Corregir el año de un libro mal capturado",
+     "Quitar un préstamo que se registró por error",
+     "Dar de alta a un alumno nuevo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué error aparecería en cada caso?",
+    "ops": [
+     "1062 Duplicate entry",
+     "1048 Column cannot be null",
+     "1452 Cannot add or update a child row",
+     "1451 Cannot delete or update a parent row"
+    ],
+    "pts": 4,
+    "filas": [
+     "Insertar un libro con un ISBN que ya existe",
+     "Insertar un libro con Clave_edit1 = 'E99', que no existe",
+     "Borrar una editorial que todavía tiene libros",
+     "Insertar un libro sin título (Titulo es NOT NULL)"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Cuáles instrucciones están bien escritas?",
+    "ops": [
+     "INSERT INTO Editorial (Clave_edit, Nom_edit) VALUES ('E01', 'Trillas');",
+     "INSERT INTO Editorial VALUES (E01, Trillas);",
+     "UPDATE Libro SET Anio = 2021 WHERE ISBN = '9786071234567';",
+     "DELETE Libro WHERE ISBN = '9786071234567';"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "multi",
+    "q": "Alguien ejecutó UPDATE Libro SET Anio = 2020; sin WHERE. ¿Qué pasó?",
+    "ops": [
+     "Todos los libros quedaron con el año 2020",
+     "Solo cambió el primer libro",
+     "MySQL pidió confirmación antes de cambiar",
+     "Con Safe Updates activado, Workbench lo habría bloqueado"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, las instrucciones para: insertar tres editoriales, cinco libros y dos alumnos (en el orden correcto); actualizar el título de un libro; y eliminar un alumno que no tenga préstamos. Si tienes MySQL, ejecútalas y comprueba con SELECT * FROM. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué instrucción agrega filas a una tabla?",
+   "ops": [
+    "UPDATE",
+    "INSERT INTO",
+    "ALTER TABLE"
+   ]
+  },
+  {
+   "q": "¿Qué pasa si ejecutas DELETE FROM Alumno; sin WHERE?",
+   "ops": [
+    "Se borra solo la primera fila",
+    "Se borran todas las filas",
+    "Se borra la tabla completa con su estructura"
+   ]
+  },
+  {
+   "q": "¿Cómo se escriben los textos en un INSERT?",
+   "ops": [
+    "Entre comillas simples",
+    "Sin comillas",
+    "Entre paréntesis"
+   ]
+  },
+  {
+   "q": "¿En qué tabla se inserta primero?",
+   "ops": [
+    "En Alumno",
+    "En Carrera, porque Alumno apunta a ella",
+    "Da igual"
+   ]
+  },
+  {
+   "q": "El error 1062 “Duplicate entry” significa que…",
+   "ops": [
+    "Repetiste una clave primaria o un valor UNIQUE",
+    "La tabla no existe",
+    "Falta el WHERE"
+   ]
+  }
+ ]
+}

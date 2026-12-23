@@ -1,0 +1,145 @@
+{
+ "id": "3.1-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Pagas un pedido en línea, el banco te descuenta el dinero y justo en ese momento se cae la página. ¿Qué debería pasar con tu dinero y con tu pedido? ¿Qué pasaría si el sistema guardara solo una parte?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y prueba en MySQL Workbench los ejemplos de COMMIT, ROLLBACK y SAVEPOINT. Copia en tu cuaderno las propiedades ACID y las dos fases del bloqueo. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la tienda en línea. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿qué significa que una transacción sea “todo o nada”?</i></p>",
+  "apuntes": "<h4>¿Qué es una transacción?</h4>\n<p>Una <b>transacción</b> es un conjunto de instrucciones que forman una sola unidad de trabajo: <b>o se ejecutan todas o no se ejecuta ninguna</b>. El ejemplo clásico es una transferencia: si se descuenta el dinero de una cuenta, también debe sumarse en la otra.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 774 190\" role=\"img\" aria-label=\"Una transferencia bancaria como transacción: todo o nada\"><g class=\"cd\"><rect x=\"10\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"28\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"28\" y=\"43\">1</text><text class=\"h b\" x=\"98.0\" y=\"50\">START</text><text class=\"h s\" x=\"90.0\" y=\"74\">TRANSACTION</text><path class=\"arr\" d=\"M176 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"206\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"224\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"224\" y=\"43\">2</text><text class=\"h b\" x=\"294.0\" y=\"50\">Cuenta A</text><text class=\"h s\" x=\"286.0\" y=\"74\">saldo − 200</text><path class=\"arr\" d=\"M372 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"402\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"420\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"420\" y=\"43\">3</text><text class=\"h b\" x=\"490.0\" y=\"50\">Cuenta B</text><text class=\"h s\" x=\"482.0\" y=\"74\">saldo + 200</text><path class=\"arr\" d=\"M568 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"598\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"616\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"616\" y=\"43\">4</text><text class=\"h b\" x=\"686.0\" y=\"50\">COMMIT</text><text class=\"h s\" x=\"678.0\" y=\"74\">se guarda todo</text><text class=\"h bad\" x=\"545\" y=\"122\">¿Se va la luz entre el paso 2 y el 3?</text><path class=\"arr alt\" d=\"M330 100 C300 170 120 170 90 102 m-6 12 l6 -12 l8 11\"/><text class=\"h ok2\" x=\"210\" y=\"176\">ROLLBACK: la cuenta A vuelve a tener su dinero</text></svg><figcaption>Los dos UPDATE forman una sola transacción. Si algo falla antes del COMMIT, se deshace todo y nadie pierde dinero.</figcaption></figure>\n<h4>Propiedades ACID</h4>\n<table class=\"mini\"><tr><th>Atomicidad</th><td>Todo o nada: la transacción no se queda a medias.</td></tr>\n<tr><th>Consistencia</th><td>La base pasa de un estado válido a otro estado válido; se cumplen las claves y restricciones.</td></tr>\n<tr><th>Aislamiento</th><td>Una transacción no ve los cambios a medias de otra que corre al mismo tiempo.</td></tr>\n<tr><th>Durabilidad</th><td>Lo confirmado con COMMIT permanece, aunque después se apague el servidor.</td></tr></table>\n<h4>Programar transacciones en MySQL</h4>\n<pre class=\"sql\"><span class=\"kw\">START</span> <span class=\"kw\">TRANSACTION</span>;\n<span class=\"kw\">UPDATE</span> Cuenta <span class=\"kw\">SET</span> Saldo = Saldo - 200 <span class=\"kw\">WHERE</span> Num_cta = <span class=\"st\">'A'</span>;\n<span class=\"kw\">UPDATE</span> Cuenta <span class=\"kw\">SET</span> Saldo = Saldo + 200 <span class=\"kw\">WHERE</span> Num_cta = <span class=\"st\">'B'</span>;\n<span class=\"kw\">COMMIT</span>;\n<span class=\"cm\">-- Si algo sale mal antes del COMMIT, se deshace todo:</span>\n<span class=\"kw\">ROLLBACK</span>;</pre>\n<p>Con <b>SAVEPOINT</b> marcas un punto intermedio y puedes deshacer solo lo que vino después:</p>\n<pre class=\"sql\"><span class=\"kw\">START</span> <span class=\"kw\">TRANSACTION</span>;\n<span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Venta <span class=\"kw\">VALUES</span> (101, <span class=\"kw\">CURDATE</span>(), <span class=\"st\">'P01'</span>, 2);\n<span class=\"kw\">SAVEPOINT</span> prod1;\n<span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Venta <span class=\"kw\">VALUES</span> (102, <span class=\"kw\">CURDATE</span>(), <span class=\"st\">'P09'</span>, 1); -- error 1452: P09 no existe\n<span class=\"kw\">ROLLBACK</span> <span class=\"kw\">TO</span> <span class=\"kw\">SAVEPOINT</span> prod1; -- se deshace solo lo posterior a prod1\n<span class=\"kw\">COMMIT</span>;</pre>\n<div class=\"callout\"><b>Autocommit:</b> MySQL trae activado el modo autocommit: cada instrucción suelta se confirma sola. START TRANSACTION lo suspende hasta el COMMIT o el ROLLBACK. Recuerda que solo el motor InnoDB maneja transacciones y que las instrucciones DDL (CREATE, ALTER, DROP) hacen un COMMIT automático.</div>\n<h4>Estados de una transacción</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 650 215\" role=\"img\" aria-label=\"Estados de una transacción: activa, parcialmente confirmada, confirmada, fallida y abortada\"><defs><marker id=\"fl31a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><g class=\"cd\"><rect x=\"20\" y=\"90\" width=\"130\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"85\" y=\"121\">Activa</text><g class=\"cd\"><rect x=\"230\" y=\"20\" width=\"170\" height=\"56\" rx=\"12\"/></g><text class=\"h b\" x=\"315\" y=\"45\">Parcialmente</text><text class=\"h b\" x=\"315\" y=\"65\">confirmada</text><g class=\"bk\"><rect x=\"490\" y=\"20\" width=\"140\" height=\"56\" rx=\"12\"/></g><text class=\"h b\" x=\"560\" y=\"54\">Confirmada</text><g class=\"cd\"><rect x=\"230\" y=\"150\" width=\"170\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"315\" y=\"181\">Fallida</text><g class=\"cd\"><rect x=\"490\" y=\"150\" width=\"140\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"560\" y=\"181\">Abortada</text><path class=\"fkarr\" marker-end=\"url(#fl31a)\" d=\"M150 104 L226 60\"/><path class=\"fkarr\" marker-end=\"url(#fl31a)\" d=\"M150 126 L226 168\"/><path class=\"fkarr\" marker-end=\"url(#fl31a)\" d=\"M400 48 L486 48\"/><path class=\"fkarr\" marker-end=\"url(#fl31a)\" d=\"M315 78 L315 146\"/><path class=\"fkarr\" marker-end=\"url(#fl31a)\" d=\"M400 175 L486 175\"/><text class=\"h s\" x=\"160\" y=\"62\">última instrucción</text><text class=\"h s\" x=\"168\" y=\"176\">error</text><text class=\"h s\" x=\"444\" y=\"40\">COMMIT</text><text class=\"h s l\" x=\"322\" y=\"118\">falla al guardar</text><text class=\"h s\" x=\"444\" y=\"167\">ROLLBACK</text></svg><figcaption>Una transacción termina siempre en uno de dos estados: confirmada (COMMIT) o abortada (ROLLBACK).</figcaption></figure>\n<h4>Protocolo de bloqueo en dos fases</h4>\n<p>Para que dos transacciones no se estorben, cada una <b>bloquea</b> los datos que usa. El <b>protocolo de bloqueo en dos fases</b> (2PL, por sus siglas en inglés) ordena cuándo se piden y cuándo se sueltan los bloqueos:</p>\n<table class=\"mini\"><tr><th>Fase de crecimiento</th><td>La transacción obtiene los bloqueos que necesita y no libera ninguno.</td></tr>\n<tr><th>Fase de decrecimiento</th><td>La transacción libera sus bloqueos y ya no puede pedir uno nuevo.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 680 232\" role=\"img\" aria-label=\"Bloqueo en dos fases: primero solo se adquieren bloqueos y después solo se liberan\"><path class=\"un\" d=\"M50 200 V20 m-6 10 l6 -10 l6 10\"/><path class=\"un\" d=\"M50 200 H660 m-10 -6 l10 6 l-10 6\"/><text class=\"h s\" x=\"40\" y=\"14\">bloqueos</text><text class=\"h s\" x=\"640\" y=\"222\">tiempo</text><path class=\"arr\" d=\"M60 190 H120 V150 H200 V110 H280 V70 H360 V110 H440 V150 H520 V190 H600\"/><text class=\"h s\" x=\"160\" y=\"140\">bloquea A</text><text class=\"h s\" x=\"240\" y=\"100\">bloquea B</text><text class=\"h s\" x=\"320\" y=\"60\">bloquea C</text><text class=\"h s\" x=\"400\" y=\"100\">libera C</text><text class=\"h s\" x=\"480\" y=\"140\">libera B</text><text class=\"h s\" x=\"560\" y=\"180\">libera A</text><line class=\"ln2\" x1=\"360\" y1=\"40\" x2=\"360\" y2=\"200\"/><text class=\"h ok2\" x=\"360\" y=\"32\">punto de bloqueo</text><text class=\"h b\" x=\"205\" y=\"222\">fase de crecimiento</text><text class=\"h b\" x=\"480\" y=\"222\">fase de decrecimiento</text></svg><figcaption>En la fase de crecimiento la transacción solo pide bloqueos; en cuanto libera uno, ya no puede pedir más.</figcaption></figure>\n<div class=\"callout\"><b>2PL estricto:</b> InnoDB, el motor de MySQL, guarda todos los bloqueos de escritura hasta el COMMIT o el ROLLBACK. Así ninguna otra transacción lee datos que todavía podrían deshacerse.</div>\n<h4>Recuperación mediante transacciones</h4>\n<p>El SGBD anota cada cambio en una <b>bitácora</b> (log) antes de escribirlo en las tablas. Si hay una falla, al reiniciar usa esa bitácora:</p>\n<table class=\"mini\"><tr><th>REDO (rehacer)</th><td>Vuelve a aplicar los cambios de las transacciones que tenían COMMIT, aunque no hubieran llegado al disco.</td></tr>\n<tr><th>UNDO (deshacer)</th><td>Quita los cambios de las transacciones que no alcanzaron a confirmarse.</td></tr>\n<tr><th>Punto de control</th><td>Momento en que todo lo confirmado ya está en disco; la recuperación empieza desde ahí y es más rápida.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 700 186\" role=\"img\" aria-label=\"Recuperación tras una falla: se rehacen las transacciones confirmadas y se deshacen las que no\"><path class=\"un\" d=\"M40 150 H640 m-10 -6 l10 6 l-10 6\"/><text class=\"h s\" x=\"620\" y=\"172\">tiempo</text><rect class=\"tbm\" x=\"80\" y=\"40\" width=\"280\" height=\"30\" rx=\"6\"/><text class=\"h c\" x=\"220\" y=\"60\">T1</text><text class=\"h ok2\" x=\"360\" y=\"32\">COMMIT</text><line class=\"ln2\" x1=\"360\" y1=\"40\" x2=\"360\" y2=\"150\"/><g class=\"cd\"><rect x=\"260\" y=\"90\" width=\"250\" height=\"30\" rx=\"6\"/></g><text class=\"h c\" x=\"385\" y=\"110\">T2 (sin COMMIT)</text><path class=\"red\" d=\"M510 20 l-12 40 l16 0 l-12 40 l16 0 l-12 50\" style=\"stroke-width:2.5;fill:none\"/><text class=\"h bad\" x=\"520\" y=\"172\">falla</text><text class=\"h ok2 l\" x=\"540\" y=\"60\">REDO T1: se rehace</text><text class=\"h bad l\" x=\"540\" y=\"110\">UNDO T2: se deshace</text></svg><figcaption>Al reiniciar, el SGBD lee su bitácora: rehace lo que tenía COMMIT y deshace lo que no alcanzó a confirmarse.</figcaption></figure>\n<h4>Cómo programar una transacción paso a paso</h4>\n<ol class=\"flujo\"><li><b>Identifica</b> las instrucciones que deben ocurrir juntas.</li><li><b>Inicia</b> con START TRANSACTION.</li><li><b>Ejecuta</b> las instrucciones en orden.</li><li><b>Revisa</b> que no haya errores ni datos inválidos.</li><li><b>Confirma</b> con COMMIT si todo salió bien.</li><li><b>Deshaz</b> con ROLLBACK si algo falló.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Transferencia entre cuentas",
+    "texto": "El banco descuenta de una cuenta y abona a la otra en la misma transacción; si falla el abono, se deshace el descuento.",
+    "resultado": "Atomicidad"
+   },
+   {
+    "titulo": "Compra en línea",
+    "texto": "Registrar el pedido, descontar el inventario y guardar el pago van juntos: si el pago se rechaza, se hace ROLLBACK.",
+    "resultado": "COMMIT y ROLLBACK"
+   },
+   {
+    "titulo": "Carrito con varios productos",
+    "texto": "Si un producto se agotó, se deshace solo ese con ROLLBACK TO SAVEPOINT y se confirman los demás.",
+    "resultado": "SAVEPOINT"
+   },
+   {
+    "titulo": "Apagón en el súper",
+    "texto": "Al volver la luz, el servidor revisa su bitácora: las ventas confirmadas siguen ahí y la que estaba a medias desaparece.",
+    "resultado": "Recuperación"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“Una tienda en línea registra cada compra en tres pasos: insertar el pedido, descontar la existencia del producto y registrar el pago. A veces el pago se rechaza o el servidor se reinicia a la mitad”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué propiedad ACID se cumple en cada caso?",
+    "ops": [
+     "Atomicidad",
+     "Consistencia",
+     "Aislamiento",
+     "Durabilidad"
+    ],
+    "pts": 4,
+    "filas": [
+     "Si el pago se rechaza, tampoco queda registrado el pedido",
+     "La existencia nunca queda en números negativos",
+     "Dos clientes que compran a la vez no ven los datos a medias del otro",
+     "Una compra confirmada sigue ahí aunque se vaya la luz"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué instrucción usas?",
+    "ops": [
+     "START TRANSACTION",
+     "COMMIT",
+     "ROLLBACK",
+     "SAVEPOINT"
+    ],
+    "pts": 3,
+    "filas": [
+     "Iniciar la compra",
+     "Guardar definitivamente los tres pasos",
+     "Deshacer todo porque el pago se rechazó",
+     "Marcar un punto después de insertar el pedido"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "Según el bloqueo en dos fases, ¿en qué fase ocurre cada acción?",
+    "ops": [
+     "Fase de crecimiento",
+     "Fase de decrecimiento",
+     "El protocolo no lo permite"
+    ],
+    "pts": 3,
+    "filas": [
+     "Bloquear la fila del producto",
+     "Bloquear la fila del cliente",
+     "Liberar todos los bloqueos al hacer COMMIT",
+     "Pedir un bloqueo nuevo después de liberar uno"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "El servidor se reinició: T1 ya tenía COMMIT y T2 no. Al recuperarse…",
+    "ops": [
+     "Los cambios de T1 se rehacen (REDO)",
+     "Los cambios de T2 se deshacen (UNDO)",
+     "T2 queda guardada a medias",
+     "T1 se pierde porque no estaba en disco"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, la transacción de una compra en la tienda: START TRANSACTION, el INSERT del pedido, un SAVEPOINT, el UPDATE de la existencia, el INSERT del pago y el COMMIT. Debajo, explica qué instrucción usarías si el pago se rechaza y por qué. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Una transacción es…",
+   "ops": [
+    "Una tabla especial",
+    "Un conjunto de instrucciones que se ejecutan todas o ninguna",
+    "Un usuario del SGBD"
+   ]
+  },
+  {
+   "q": "¿Qué instrucción deshace una transacción que no se ha confirmado?",
+   "ops": [
+    "COMMIT",
+    "ROLLBACK",
+    "DELETE"
+   ]
+  },
+  {
+   "q": "La “D” de ACID significa…",
+   "ops": [
+    "Durabilidad",
+    "Duplicidad",
+    "Dependencia"
+   ]
+  },
+  {
+   "q": "En la fase de decrecimiento del bloqueo en dos fases…",
+   "ops": [
+    "Se piden bloqueos nuevos",
+    "Solo se liberan bloqueos",
+    "No hay bloqueos"
+   ]
+  },
+  {
+   "q": "Tras una falla, ¿qué se hace con las transacciones sin COMMIT?",
+   "ops": [
+    "Se rehacen",
+    "Se deshacen",
+    "Se confirman solas"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "2.1-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "i": 2,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    3
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "INSERT INTO agrega filas nuevas."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "Sin WHERE, DELETE borra todas las filas, aunque la tabla sigue existiendo."
+  },
+  {
+   "i": 2,
+   "ok": 0,
+   "retro": "Los textos y las fechas van entre comillas simples, como 'INF'."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "La clave foránea solo acepta valores que ya existan en la otra tabla."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "MySQL no deja repetir una clave primaria ni un valor UNIQUE."
+  }
+ ]
+}

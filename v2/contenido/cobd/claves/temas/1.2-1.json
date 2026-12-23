@@ -1,0 +1,68 @@
+{
+ "id": "1.2-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "ok": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "filas": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "Cada fila es una tupla: los datos de una ocurrencia."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "La clave primaria del lado “uno” viaja al lado “muchos”: Alumno guarda Clave_carr1."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "La tabla intermedia guarda las claves primarias de las dos entidades."
+  },
+  {
+   "i": 3,
+   "ok": 0,
+   "retro": "La integridad de entidad exige una clave primaria única y no nula."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "El grado es el número de columnas; el número de filas es su cardinalidad."
+  }
+ ]
+}

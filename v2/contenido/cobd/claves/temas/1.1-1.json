@@ -1,0 +1,68 @@
+{
+ "id": "1.1-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    1,
+    2,
+    0,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "filas": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "Guardar el mismo dato varias veces es redundancia."
+  },
+  {
+   "i": 1,
+   "ok": 0,
+   "retro": "El Sistema Gestor de Bases de Datos administra el acceso y el almacenamiento."
+  },
+  {
+   "i": 2,
+   "ok": 2,
+   "retro": "MongoDB guarda documentos; los otros dos son relacionales."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "DDL define la estructura: tablas, columnas y relaciones."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "La concurrencia controla el acceso simultáneo."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "n": 5,
+ "u": 1,
+ "ra": "1.3",
+ "h": 2,
+ "nombre": "Creación de base de datos y tablas con SQL (DDL)",
+ "mat": "Simulador de MySQL Server y Workbench",
+ "req": [
+  "1.3-1",
+  "1.3-2"
+ ],
+ "guia": {
+  "sim": true,
+  "evid": "bd",
+  "evidTitulo": "Tu base de datos en MySQL",
+  "evidBoton": "esquema",
+  "objetivo": "Implementar en MySQL el esquema relacional de la liga (Práctica 2) con CREATE TABLE, definiendo claves primarias, claves foráneas y restricciones UNIQUE.",
+  "org": "Liga de fútbol del plantel (continuación de las prácticas 2 y 4)",
+  "reglas": "1. Trabaja en la base de datos liga que creaste en la Práctica 4 (USE liga;).\n2. Usa los nombres de tu esquema de la Práctica 2, en minúsculas: equipo, jugador, entrenador, torneo y tu tabla intermedia.\n3. Tipos sugeridos: claves VARCHAR(5) (matrícula INT), nombres VARCHAR(40), color y teléfono VARCHAR(15), número de playera y lugar INT, fecha de inicio DATE.\n4. Primero se crean las tablas sin claves foráneas y después las que apuntan a ellas.",
+  "pasos": [
+   "Crea las tablas <b>equipo</b>(clave_eq, nom_eq, color_eq) y <b>torneo</b>(clave_tor, nom_tor, fecha_ini), cada una con su <b>PRIMARY KEY</b>. Ejecuta el SQL en el simulador y presiona <b>Revisar</b>.",
+   "Crea <b>jugador</b>(mat_jug, nom_jug, num_play, clave_eq1) y <b>entrenador</b>(clave_ent, nom_ent, tel_ent, clave_eq1). En las dos, clave_eq1 es <b>FOREIGN KEY</b> que hace referencia a equipo(clave_eq); en entrenador además lleva <b>UNIQUE</b>, porque la relación es 1:1.",
+   "Crea tu <b>tabla intermedia</b> con clave_eq1, clave_tor1 y lugar. Su clave primaria es compuesta: <code>PRIMARY KEY (clave_eq1, clave_tor1)</code>, y cada columna es clave foránea hacia su tabla.",
+   "Revisa el <b>esquema de tu base de datos</b>: la plataforma lo lee directo del simulador. Si quieres, compáralo con <code>SHOW CREATE TABLE</code> en Workbench.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu esquema y pégalo en tu cuaderno."
+  ],
+  "entrega": "El esquema de tu base de datos liga, leído del simulador. Descárgalo como imagen y pégalo en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "sim",
+    "checa": "p5a",
+    "titulo": "Tablas equipo y torneo",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "Tablas equipo y torneo en la base liga",
+     "Sus columnas",
+     "Clave primaria de cada una"
+    ]
+   },
+   {
+    "paso": 1,
+    "tipo": "sim",
+    "checa": "p5b",
+    "titulo": "Tablas jugador y entrenador con claves foráneas",
+    "puntos": 4,
+    "descuento": 1,
+    "lista": [
+     "Tablas jugador y entrenador con sus columnas",
+     "Claves primarias",
+     "clave_eq1 como FOREIGN KEY hacia equipo",
+     "UNIQUE en entrenador.clave_eq1"
+    ]
+   },
+   {
+    "paso": 2,
+    "tipo": "sim",
+    "checa": "p5c",
+    "titulo": "Tabla intermedia",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "Tabla intermedia con clave_eq1, clave_tor1 y lugar",
+     "Clave primaria compuesta",
+     "Dos claves foráneas"
+    ]
+   }
+  ]
+ }
+}

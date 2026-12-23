@@ -1,0 +1,69 @@
+{
+ "id": "1.3-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "ok": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "filas": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "MySQL escucha por el puerto 3306, salvo que se configure otro."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "Workbench es el cliente; el servidor es MySQL Server."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "root es el administrador; por eso su contraseña debe ser segura."
+  },
+  {
+   "i": 3,
+   "ok": 2,
+   "retro": "utf8mb4 es el Unicode completo de MySQL: acepta acentos, ñ y emojis."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "Si el servicio está detenido, nadie puede conectarse."
+  }
+ ]
+}

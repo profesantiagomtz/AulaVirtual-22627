@@ -1,0 +1,34 @@
+{
+ "id": "1.1-3",
+ "tipo": "actividad",
+ "instrucciones": "<ol class=\"ej\"><li>Elige una organización real de tu comunidad (papelería, cafetería escolar, taller, consultorio) o usa el caso que te asigne tu docente.</li>\n<li>Recolecta sus requerimientos: haz una entrevista breve y revisa al menos un formato que usen (ticket, lista o formulario).</li>\n<li>Haz una lista de entidades, atributos (señalando la clave de cada entidad) y relaciones.</li>\n<li>Define la cardinalidad de cada relación.</li>\n<li>Escribe el nombre de la organización y redacta sus reglas del negocio en el espacio de abajo.</li>\n<li>Dibuja el diagrama entidad/relación en el editor de abajo, con la simbología vista en el tema B.</li>\n<li>Cuando termines, presiona <b>Entregar actividad</b>. Tu docente verá tus reglas del negocio y tu diagrama.</li></ol>",
+ "rubrica": [
+  {
+   "criterio": "Requerimientos",
+   "puntos": 9,
+   "descripcion": "Describe la organización y la información que necesita, con evidencia de la entrevista."
+  },
+  {
+   "criterio": "Entidades",
+   "puntos": 12,
+   "descripcion": "Identifica todas las entidades necesarias, sin duplicados."
+  },
+  {
+   "criterio": "Atributos y claves",
+   "puntos": 12,
+   "descripcion": "Cada entidad tiene atributos pertinentes y una clave correcta."
+  },
+  {
+   "criterio": "Relaciones y cardinalidad",
+   "puntos": 18,
+   "descripcion": "Las relaciones tienen nombre y su cardinalidad corresponde al caso."
+  },
+  {
+   "criterio": "Notación y presentación",
+   "puntos": 9,
+   "descripcion": "Usa correctamente la simbología del diagrama entidad/relación; el documento es claro y ordenado."
+  }
+ ],
+ "nota": "Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.",
+ "editor": "er"
+}

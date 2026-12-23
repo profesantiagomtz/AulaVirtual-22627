@@ -1,0 +1,122 @@
+[
+ {
+  "id": "t1",
+  "ra": "1.1",
+  "tras": "Tema A · Antecedentes y evolución de las bases de datos",
+  "titulo": "Los datos de mi plantel",
+  "instrucciones": "En tu cuaderno haz una tabla con 5 lugares del plantel que guardan datos (por ejemplo control escolar, biblioteca, cooperativa, enfermería y prefectura). Para cada uno anota: qué datos guarda, si usa papel, hojas de cálculo o un sistema, y un problema de redundancia o inconsistencia que podría pasarle.\nSube: foto clara de tu tabla.\nSe califica sobre 10: Cinco lugares del plantel (3); Datos que guarda cada uno, bien identificados (3); Medio que usa (papel, hoja de cálculo o sistema) (1); Problema de redundancia o inconsistencia bien explicado (3).",
+  "tema": 1
+ },
+ {
+  "id": "t2",
+  "ra": "1.1",
+  "tras": "Tema B · Elaboración del modelo entidad/relación",
+  "titulo": "Del ticket al diagrama",
+  "instrucciones": "Consigue un ticket o recibo real (tienda, papelería, farmacia). En tu cuaderno escribe 4 reglas del negocio que se deduzcan del ticket, la lista de entidades con sus atributos (marca la clave) y dibuja el diagrama entidad/relación con la simbología vista en clase, con la cardinalidad de cada relación.\nSube: foto del ticket y foto de tu cuaderno.\nSe califica sobre 10: Cuatro reglas del negocio claras (2); Entidades y atributos con su clave (3); Relaciones con cardinalidad correcta (3); Simbología y orden del dibujo (2).",
+  "tema": 2
+ },
+ {
+  "id": "t3",
+  "ra": "1.2",
+  "tras": "Tema A · Modelo relacional basado en el modelo entidad/relación",
+  "titulo": "La biblioteca en tablas",
+  "instrucciones": "Reglas del negocio: un alumno puede pedir muchos préstamos y cada préstamo es de un alumno; un libro puede tener varios autores y un autor puede escribir varios libros. En tu cuaderno transforma este caso en tablas (Alumno, Préstamo, Libro, Autor y la tabla intermedia que haga falta), marca claves primarias y foráneas y escribe 3 registros de ejemplo en cada tabla. Después da 2 ejemplos de datos que violarían una regla de integridad y di cuál.\nSube: foto de tus tablas.\nSe califica sobre 10: Tablas completas con sus atributos (2); Claves primarias y foráneas correctas (3); Tabla intermedia para la relación N:M (2); Registros de ejemplo coherentes (1); Dos violaciones de integridad bien explicadas (2).",
+  "tema": 1
+ },
+ {
+  "id": "t4",
+  "ra": "1.2",
+  "tras": "Tema B · Normalización del modelo relacional",
+  "titulo": "Normaliza los pedidos de la cooperativa",
+  "instrucciones": "La cooperativa anota sus pedidos así: Folio, Fecha, Nombre del alumno, Grupo, Productos (varios en la misma celda: \"Torta, Refresco, Galletas\"), Precios y Total. Copia la tabla con 4 pedidos inventados y normalízala paso a paso: primera, segunda y tercera forma normal. En cada paso escribe qué regla no se cumplía y cómo la corregiste.\nSube: foto de tu cuaderno con los tres pasos.\nSe califica sobre 10: Tabla original con datos de ejemplo (1); Primera forma normal correcta (3); Segunda forma normal correcta (3); Tercera forma normal correcta (2); Justificación de cada paso (1).",
+  "tema": 2
+ },
+ {
+  "id": "t5",
+  "ra": "1.3",
+  "tras": "Tema A · Instalación y configuración del SGBD",
+  "titulo": "Ficha comparativa de SGBD",
+  "instrucciones": "Investiga MySQL, PostgreSQL, SQL Server y SQLite. En tu cuaderno haz una tabla con: tipo de licencia, sistema operativo, puerto predeterminado, una ventaja y una desventaja de cada uno. Al final escribe cuál elegirías para el control escolar del plantel y por qué (mínimo 5 renglones). Anota tus fuentes.\nSube: foto de tu ficha.\nSe califica sobre 10: Cuatro SGBD con todos los datos (4); Datos correctos (licencia, puerto, sistema) (2); Elección justificada para el plantel (3); Fuentes consultadas (1).",
+  "tema": 1
+ },
+ {
+  "id": "t6",
+  "ra": "1.3",
+  "tras": "Tema B · Diseño físico con DDL",
+  "titulo": "Mi primer script DDL",
+  "instrucciones": "En el Simulador crea la base de datos biblioteca con las tablas de la tarea «La biblioteca en tablas»: usa CREATE DATABASE, CREATE TABLE con PRIMARY KEY y FOREIGN KEY y los tipos de dato adecuados. Después agrega una columna con ALTER TABLE y crea y borra una tabla de prueba con DROP TABLE. Escribe un comentario (-- ...) que explique cada instrucción.\nSube: tu script .sql, o foto del script copiado en tu cuaderno.\nSe califica sobre 10: Base de datos y tablas creadas (3); Claves primarias y foráneas en el script (3); Tipos de dato adecuados (2); ALTER TABLE y DROP TABLE (1); Comentarios que explican el script (1).",
+  "tema": 2
+ },
+ {
+  "id": "t7",
+  "ra": "2.1",
+  "tras": "Tema A · Actualización de información mediante SQL",
+  "titulo": "Altas, cambios y bajas",
+  "instrucciones": "Con la tabla Alumno (Mat_alum, Nom_alum, Semestre, Promedio) escribe: 3 INSERT con alumnos inventados, 2 UPDATE con WHERE (por ejemplo cambiar el semestre de un alumno y subir 0.5 al promedio de otro) y 1 DELETE con WHERE. Pruébalos en el Simulador. Al final explica qué pasaría si ejecutas el UPDATE o el DELETE sin WHERE.\nSube: tu script .sql o foto del cuaderno, más una captura del resultado.\nSe califica sobre 10: Tres INSERT correctos (3); Dos UPDATE con WHERE correctos (3); Un DELETE con WHERE correcto (2); Explicación de qué pasa sin WHERE (2).",
+  "tema": 1
+ },
+ {
+  "id": "t8",
+  "ra": "2.1",
+  "tras": "Tema B · Elaboración de consultas mediante SQL",
+  "titulo": "Diez preguntas, diez consultas",
+  "instrucciones": "Con la base escuela (Alumno, Carrera, Materia, Inscripción) escribe la consulta SELECT que responde cada pregunta: 1) alumnos de 4.º semestre; 2) alumnos con promedio mayor a 8; 3) alumnos ordenados por nombre; 4) cuántos alumnos hay; 5) promedio general; 6) alumnos cuyo nombre empieza con A; 7) alumnos de 2.º o 4.º semestre; 8) nombre del alumno con el nombre de su carrera (JOIN); 9) cuántos alumnos hay por carrera (GROUP BY); 10) una pregunta inventada por ti con su consulta.\nSube: tu archivo .sql o foto del cuaderno.\nSe califica sobre 10: Consultas 1 a 3 (filtros y orden) (2); Consultas 4 a 7 (funciones y operadores) (3); Consultas 8 y 9 (JOIN y GROUP BY) (3); Pregunta propia con su consulta (2).",
+  "tema": 2
+ },
+ {
+  "id": "t9",
+  "ra": "2.1",
+  "tras": "Tema C · Manejo de disparadores",
+  "titulo": "El disparador vigilante",
+  "instrucciones": "Diseña un disparador AFTER UPDATE sobre la tabla Alumno que guarde en una tabla Bitacora la matrícula, el promedio anterior, el promedio nuevo y la fecha cada vez que cambie un promedio. Escribe primero el CREATE TABLE de Bitacora y luego el CREATE TRIGGER. Explica con un ejemplo de la vida real la diferencia entre un disparador BEFORE y uno AFTER.\nSube: tu script .sql o foto del cuaderno.\nSe califica sobre 10: Tabla Bitacora bien definida (2); Disparador con sintaxis correcta (4); Usa los valores OLD y NEW (2); Ejemplo BEFORE y AFTER explicado (2).",
+  "tema": 3
+ },
+ {
+  "id": "t10",
+  "ra": "2.2",
+  "tras": "Tema A · Elaboración de aplicaciones con vistas",
+  "titulo": "Una vista para cada quien",
+  "instrucciones": "Con la base escuela crea 2 vistas: una para el prefecto, con matrícula, nombre y grupo, sin promedios; y otra para el tutor, solo con los alumnos con promedio menor a 7. Escribe el CREATE VIEW de cada una, una consulta que las use y explica en 3 renglones por qué una vista ayuda a proteger la información.\nSube: tu script .sql o foto del cuaderno.\nSe califica sobre 10: Vista del prefecto correcta (3); Vista del tutor con su condición (3); Consultas que usan las vistas (2); Explicación de la protección de datos (2).",
+  "tema": 1
+ },
+ {
+  "id": "t11",
+  "ra": "2.2",
+  "tras": "Tema B · Elaboración de formularios y reportes",
+  "titulo": "Boceto de formulario y reporte",
+  "instrucciones": "Dibuja en tu cuaderno: 1) un formulario para registrar un préstamo de la biblioteca, con cada campo, su tipo de control (cuadro de texto, lista, fecha, casilla) y una validación; 2) un reporte «Préstamos vencidos del mes» con encabezado, columnas, agrupación por grupo y total al final.\nSube: foto de tus dos bocetos.\nSe califica sobre 10: Formulario con los campos necesarios (3); Tipo de control y validación de cada campo (2); Reporte con encabezado y columnas (2); Agrupación y totales en el reporte (3).",
+  "tema": 2
+ },
+ {
+  "id": "t12",
+  "ra": "3.1",
+  "tras": "Tema A · Administración de transacciones",
+  "titulo": "La transferencia que no se pierde",
+  "instrucciones": "Escribe una transacción que pase $200 de la cuenta de un alumno a otra: START TRANSACTION, los dos UPDATE y COMMIT, y la versión que termina con ROLLBACK si el saldo no alcanza. Explica qué pasaría si se va la luz entre los dos UPDATE y cómo la transacción lo evita. Da un ejemplo propio de cada propiedad ACID.\nSube: foto del cuaderno o tu archivo .sql.\nSe califica sobre 10: Transacción con COMMIT correcta (3); Caso con ROLLBACK (2); Explicación del corte de luz (2); Ejemplo de cada propiedad ACID (3).",
+  "tema": 1
+ },
+ {
+  "id": "t13",
+  "ra": "3.1",
+  "tras": "Tema B · Manejo de concurrencia",
+  "titulo": "El último refresco",
+  "instrucciones": "Dos alumnos compran al mismo tiempo el último refresco de la cooperativa desde dos cajas. Dibuja una línea de tiempo con las dos transacciones sin bloqueo y señala el problema que aparece. Luego dibuja la misma situación con bloqueo en dos fases (fase de crecimiento y fase de decrecimiento) y explica por qué ya no hay error.\nSube: foto de tus dos líneas de tiempo.\nSe califica sobre 10: Línea de tiempo sin bloqueo (3); Problema de concurrencia identificado (2); Línea de tiempo con bloqueo en dos fases (3); Explicación de la solución (2).",
+  "tema": 2
+ },
+ {
+  "id": "t14",
+  "ra": "3.2",
+  "tras": "Tema A · Configuración de controles de acceso",
+  "titulo": "¿Quién puede ver qué?",
+  "instrucciones": "Haz una tabla con los roles director, docente, prefecto y alumno, y con los permisos SELECT, INSERT, UPDATE y DELETE sobre las tablas Alumno y Calificación. Después escribe el CREATE USER y los GRANT de dos de esos roles, y un REVOKE que quite un permiso. Justifica por qué un alumno no debe poder modificar calificaciones.\nSube: foto del cuaderno o tu archivo .sql.\nSe califica sobre 10: Tabla de roles y permisos coherente (3); CREATE USER y GRANT correctos (3); REVOKE correcto (2); Justificación (2).",
+  "tema": 1
+ },
+ {
+  "id": "t15",
+  "ra": "3.2",
+  "tras": "Tema B · Respaldo de datos",
+  "titulo": "Plan de respaldos del control escolar",
+  "instrucciones": "Diseña el plan de respaldos de la base del control escolar: qué tipo de respaldo se hace cada día de la semana (completo o incremental), a qué hora, dónde se guarda la copia y cuántas copias se conservan. Escribe el comando mysqldump para el respaldo completo y los pasos para restaurarlo si se daña la base.\nSube: foto de tu plan.\nSe califica sobre 10: Calendario semanal completo e incremental (3); Dónde y cuántas copias se guardan (2); Comando mysqldump correcto (3); Pasos para restaurar (2).",
+  "tema": 2
+ }
+]

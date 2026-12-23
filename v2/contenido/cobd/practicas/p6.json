@@ -1,0 +1,76 @@
+{
+ "n": 6,
+ "u": 2,
+ "ra": "2.1",
+ "h": 2,
+ "nombre": "Manipulación de datos con SQL (SELECT, INSERT, UPDATE, DELETE)",
+ "mat": "Simulador de MySQL Server y Workbench",
+ "req": [
+  "2.1-1",
+  "2.1-2"
+ ],
+ "guia": {
+  "sim": true,
+  "evid": "consultas",
+  "evidTitulo": "Tus consultas",
+  "evidBoton": "evidencia",
+  "objetivo": "Insertar, modificar, eliminar y consultar los datos de la liga con las instrucciones INSERT, UPDATE, DELETE y SELECT.",
+  "org": "Liga de fútbol del plantel (continuación de la Práctica 5)",
+  "reglas": "1. Equipos: EQ1 Halcones, uniforme Rojo; EQ2 Pumas, Azul; EQ3 Tigres, Amarillo.\n2. Entrenadores: EN1 Raúl Garza, 8681234567, de EQ1; EN2 Laura Treviño, 8687654321, de EQ2; EN3 Jorge Leal, 8681112233, de EQ3.\n3. Jugadores: 2401 Luis Pérez, playera 7, EQ1; 2402 Ana Ruiz, 10, EQ1; 2403 Iván Soto, 9, EQ2; 2404 Carla Méndez, 11, EQ2; 2405 Diego Salazar, 5, EQ3; 2406 Mariana Cantú, 14, EQ3.\n4. Torneos: T01 Copa Otoño, inicia el 2026-09-15; T02 Relámpago, inicia el 2026-11-03.\n5. Lugares: en T01 quedaron EQ1 en 1.º, EQ2 en 2.º y EQ3 en 3.º; en T02, EQ2 en 1.º y EQ1 en 2.º.",
+  "pasos": [
+   "Con <b>INSERT INTO</b>, captura en el simulador todos los datos de las reglas 1 a 5, en la base liga. Recuerda el orden: primero las tablas sin claves foráneas. Presiona <b>Revisar</b>.",
+   "Con <b>UPDATE</b> y <b>DELETE</b>: los Pumas cambiaron su uniforme a <b>Verde</b>, y Diego Salazar (2405) dejó la liga. No olvides el WHERE.",
+   "Con <b>SELECT</b>, escribe abajo la consulta que responde cada pregunta. Pruébala primero en el simulador y después pégala aquí.",
+   "Revisa tu <b>evidencia</b>: la plataforma muestra el resultado de tus consultas.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu evidencia y pégala en tu cuaderno."
+  ],
+  "entrega": "Los resultados de tus tres consultas, tomados del simulador. Descárgalos como imagen y pégalos en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "sim",
+    "checa": "p6a",
+    "titulo": "Captura de datos con INSERT",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "3 equipos, 3 entrenadores y 6 jugadores",
+     "2 torneos",
+     "5 lugares en la tabla intermedia"
+    ]
+   },
+   {
+    "paso": 1,
+    "tipo": "sim",
+    "checa": "p6b",
+    "titulo": "Cambios con UPDATE y DELETE",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "Uniforme de los Pumas: Verde",
+     "Diego Salazar ya no está en jugador",
+     "Los demás jugadores siguen ahí"
+    ]
+   },
+   {
+    "paso": 2,
+    "tipo": "consultas",
+    "titulo": "Consultas con SELECT",
+    "puntos": 4,
+    "descuento": 1,
+    "preguntas": [
+     {
+      "q": "Nombre y número de playera de los jugadores de Halcones (EQ1), ordenados por número de playera."
+     },
+     {
+      "q": "Nombre de cada jugador junto con el nombre de su equipo."
+     },
+     {
+      "q": "Equipos que quedaron en primer lugar: nombre del equipo y nombre del torneo."
+     }
+    ]
+   }
+  ]
+ }
+}

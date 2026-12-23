@@ -1,0 +1,139 @@
+{
+ "id": "3.2-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> ¿Alguna vez perdiste las fotos o los chats de un celular que se descompuso o te robaron? ¿Qué habrías necesitado hacer antes para recuperarlos? Ahora imagina que lo que se pierde son las calificaciones de toda la escuela.</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y haz un respaldo de tu base escuela con mysqldump o con Data Export; después restáuralo en una base de prueba. Copia en tu cuaderno los tipos de respaldo y la regla 3-2-1. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la papelería. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿qué diferencia hay entre un respaldo completo y uno incremental?</i></p>",
+  "apuntes": "<h4>¿Por qué respaldar?</h4>\n<p>Un <b>respaldo</b> (backup) es una copia de la base de datos que permite recuperarla si se pierde o se daña: falla del disco, un DELETE sin WHERE, un virus que secuestra los archivos o un incendio. La base más segura no sirve de nada sin respaldo.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 600 140\" role=\"img\" aria-label=\"Regla 3-2-1 de los respaldos\"><g class=\"cd\"><circle cx=\"80\" cy=\"50\" r=\"32\"/></g><text class=\"h big\" x=\"80\" y=\"59\">3</text><text class=\"h b\" x=\"80\" y=\"106\">copias</text><text class=\"h s\" x=\"80\" y=\"128\">la original + 2 respaldos</text><g class=\"cd\"><circle cx=\"300\" cy=\"50\" r=\"32\"/></g><text class=\"h big\" x=\"300\" y=\"59\">2</text><text class=\"h b\" x=\"300\" y=\"106\">medios distintos</text><text class=\"h s\" x=\"300\" y=\"128\">disco externo y nube</text><g class=\"cd\"><circle cx=\"520\" cy=\"50\" r=\"32\"/></g><text class=\"h big\" x=\"520\" y=\"59\">1</text><text class=\"h b\" x=\"520\" y=\"106\">fuera del sitio</text><text class=\"h s\" x=\"520\" y=\"128\">otra sede o la nube</text></svg><figcaption>La regla 3-2-1: tres copias, en dos medios distintos, y una de ellas fuera del lugar donde está el servidor.</figcaption></figure>\n<h4>Tipos de respaldo</h4>\n<table class=\"mini\"><tr><th>Completo</th><td>Copia toda la base. Es el más fácil de restaurar, pero tarda más y ocupa más espacio.</td></tr>\n<tr><th>Incremental</th><td>Copia solo los cambios desde el último respaldo, de cualquier tipo. Es rápido y pequeño, pero para restaurar se necesita el completo y todos los incrementales en orden.</td></tr>\n<tr><th>Diferencial</th><td>Copia los cambios desde el último completo. Para restaurar basta el completo y el último diferencial.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 720 154\" role=\"img\" aria-label=\"Plan semanal: respaldo completo el domingo e incrementales de lunes a sábado\"><g class=\"bk\"><rect x=\"20\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"63\" y=\"64\">Dom</text><text class=\"h s\" x=\"63\" y=\"86\">completo</text><g class=\"cd\"><rect x=\"120\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"163\" y=\"64\">Lun</text><text class=\"h s\" x=\"163\" y=\"86\">incremental</text><g class=\"cd\"><rect x=\"220\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"263\" y=\"64\">Mar</text><text class=\"h s\" x=\"263\" y=\"86\">incremental</text><g class=\"cd\"><rect x=\"320\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"363\" y=\"64\">Mié</text><text class=\"h s\" x=\"363\" y=\"86\">incremental</text><g class=\"cd\"><rect x=\"420\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"463\" y=\"64\">Jue</text><text class=\"h bad\" x=\"463\" y=\"86\">falla 10:00</text><g class=\"cd\"><rect x=\"520\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"563\" y=\"64\">Vie</text><text class=\"h s\" x=\"563\" y=\"86\">incremental</text><g class=\"cd\"><rect x=\"620\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\"/></g><text class=\"h b\" x=\"663\" y=\"64\">Sáb</text><text class=\"h s\" x=\"663\" y=\"86\">incremental</text><rect x=\"420\" y=\"40\" width=\"86\" height=\"56\" rx=\"8\" style=\"fill:none;stroke:#d0453f;stroke-width:2.5;stroke-dasharray:6 4\"/><path class=\"arr alt\" d=\"M20 116 H406 m-10 -8 l10 8 l-10 8\"/><text class=\"h ok2\" x=\"203\" y=\"140\">restaurar: completo del domingo + Lun + Mar + Mié</text></svg><figcaption>Para recuperar el jueves se restaura el completo del domingo y, en orden, los incrementales de lunes a miércoles.</figcaption></figure>\n<table class=\"mini\"><tr><th>Manual</th><td>Una persona lo ejecuta cuando hace falta, por ejemplo, antes de una actualización.</td></tr>\n<tr><th>Automatizado</th><td>Se programa para que ocurra solo, a una hora fija, todos los días.</td></tr></table>\n<h4>Respaldo completo manual: mysqldump</h4>\n<p><b>mysqldump</b> es un programa que viene con MySQL y genera un script .sql con todo lo necesario para recrear la base: tablas, datos, vistas, disparadores y rutinas. Se ejecuta en la terminal (símbolo del sistema), no dentro de Workbench.</p>\n<pre class=\"sql\"><span class=\"cm\">-- Respaldar (te pedirá la contraseña)</span>\nmysqldump -u root -p --databases papeleria --routines --triggers --events &gt; papeleria_2026-11-09.sql\n<span class=\"cm\">-- Restaurar</span>\nmysql -u root -p &lt; papeleria_2026-11-09.sql</pre>\n<div class=\"callout\"><b>Con ventanas:</b> En MySQL Workbench también puedes respaldar desde Server → Data Export y restaurar desde Server → Data Import/Restore. Por dentro usan mysqldump.</div>\n<h4>Respaldo incremental: la bitácora binaria</h4>\n<p>MySQL 8 guarda en la <b>bitácora binaria</b> (binary log) cada cambio que se hace a los datos. Esos archivos son el respaldo incremental: se aplican después del último completo.</p>\n<pre class=\"sql\"><span class=\"kw\">SHOW</span> BINARY LOGS;\n<span class=\"cm\">-- Al terminar el respaldo completo, empieza un archivo nuevo de bitácora</span>\n<span class=\"kw\">FLUSH</span> BINARY LOGS;\n<span class=\"cm\">-- Restaurar: primero el completo y después los cambios, en orden (en la terminal)</span>\nmysqlbinlog binlog.000012 binlog.000013 | mysql -u root -p</pre>\n<h4>Respaldo automatizado</h4>\n<figure class=\"dib\"><svg viewBox=\"0 0 774 110\" role=\"img\" aria-label=\"Respaldo automatizado con el Programador de tareas\"><g class=\"cd\"><rect x=\"10\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"28\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"28\" y=\"43\">1</text><text class=\"h b\" x=\"98.0\" y=\"50\">Programador</text><text class=\"h s\" x=\"90.0\" y=\"74\">todos los días 2:00</text><path class=\"arr\" d=\"M176 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"206\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"224\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"224\" y=\"43\">2</text><text class=\"h b\" x=\"294.0\" y=\"50\">respaldo.bat</text><text class=\"h s\" x=\"286.0\" y=\"74\">ejecuta mysqldump</text><path class=\"arr\" d=\"M372 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"402\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"420\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"420\" y=\"43\">3</text><text class=\"h b\" x=\"490.0\" y=\"50\">Archivo .sql</text><text class=\"h s\" x=\"482.0\" y=\"74\">con la fecha</text><path class=\"arr\" d=\"M568 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"598\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"616\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"616\" y=\"43\">4</text><text class=\"h b\" x=\"686.0\" y=\"50\">Copia</text><text class=\"h s\" x=\"678.0\" y=\"74\">a la nube o disco</text></svg><figcaption>El Programador de tareas ejecuta el archivo .bat a la hora indicada, sin que nadie tenga que acordarse.</figcaption></figure>\n<p>En Windows, guarda estas líneas en un archivo respaldo.bat y prográmalo en el <b>Programador de tareas</b> para que se ejecute todos los días:</p>\n<pre class=\"sql\">@echo off\nset FECHA=%date:~6,4%-%date:~3,2%-%date:~0,2%\n\"C:&#92;Program Files&#92;MySQL&#92;MySQL Server 8.0&#92;bin&#92;mysqldump.exe\" -u respaldos -p\"Clave_resp1\" --databases papeleria --routines --triggers &gt; D:&#92;respaldos&#92;papeleria_%FECHA%.sql</pre>\n<p>En Linux se hace lo mismo con <b>cron</b>: la línea 0 2 * * * ejecuta el comando todos los días a las 2:00.</p>\n<div class=\"callout\"><b>Seguridad del respaldo:</b> Crea un usuario solo para respaldar, con privilegios de lectura (SELECT, SHOW VIEW, TRIGGER, EVENT y LOCK TABLES). El archivo .sql contiene todos tus datos: guárdalo en un lugar protegido.</div>\n<h4>El plan de respaldos</h4>\n<table class=\"mini\"><tr><th>Qué</th><td>Qué bases de datos se respaldan.</td></tr><tr><th>Cuándo</th><td>Frecuencia y tipo: completo los domingos e incremental diario, por ejemplo.</td></tr>\n<tr><th>Dónde</th><td>En qué medios y lugares se guardan, siguiendo la regla 3-2-1.</td></tr><tr><th>Quién</th><td>Responsable de revisar que se hagan.</td></tr>\n<tr><th>Prueba</th><td>Cada cuánto se restaura un respaldo en una base de prueba para comprobar que sirve.</td></tr></table>\n<div class=\"callout\"><b>Ojo:</b> Un respaldo que nunca se ha restaurado no es un respaldo, es una esperanza. Pruébalo restaurándolo en una base de prueba.</div>\n<h4>Cómo respaldar una base de datos paso a paso</h4>\n<ol class=\"flujo\"><li><b>Define</b> el plan: qué, cuándo, dónde y quién.</li><li><b>Haz</b> un respaldo completo con mysqldump.</li><li><b>Inicia</b> una bitácora binaria nueva con FLUSH BINARY LOGS.</li><li><b>Automatiza</b> el respaldo con el Programador de tareas o cron.</li><li><b>Copia</b> los archivos a otro medio y a otro lugar.</li><li><b>Prueba</b> la restauración en una base de prueba.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Copia de seguridad de WhatsApp",
+    "texto": "El celular respalda tus chats cada noche en la nube de forma automática; al cambiar de teléfono, los restauras.",
+    "resultado": "Respaldo automatizado"
+   },
+   {
+    "titulo": "Hospital",
+    "texto": "Hace un respaldo completo cada domingo e incrementales cada hora, para perder lo menos posible si hay una falla.",
+    "resultado": "Completo e incremental"
+   },
+   {
+    "titulo": "Empresa atacada por un virus",
+    "texto": "Un virus cifró sus archivos y pidió rescate; como tenía una copia fuera de la oficina, recuperó todo sin pagar.",
+    "resultado": "Regla 3-2-1"
+   },
+   {
+    "titulo": "Actualización del sistema escolar",
+    "texto": "Antes de instalar la nueva versión, el administrador hace un respaldo manual por si algo sale mal.",
+    "resultado": "Respaldo manual"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La papelería La Pluma solo tiene su base de datos en la computadora de la caja. La dueña quiere un plan para no perder sus ventas: hoy hace un respaldo completo cada domingo a las 23:00 y uno incremental cada noche”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué tipo de respaldo es?",
+    "ops": [
+     "Completo",
+     "Incremental",
+     "Diferencial"
+    ],
+    "pts": 3,
+    "filas": [
+     "Copia toda la base cada domingo",
+     "Copia solo lo que cambió desde el respaldo anterior",
+     "Copia lo que cambió desde el último completo",
+     "Es el más rápido de hacer, pero el más largo de restaurar"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué herramienta usas?",
+    "ops": [
+     "mysqldump",
+     "mysql",
+     "mysqlbinlog",
+     "Programador de tareas"
+    ],
+    "pts": 4,
+    "filas": [
+     "Generar el script .sql de la base",
+     "Restaurar ese script",
+     "Aplicar los cambios guardados en la bitácora binaria",
+     "Ejecutar el respaldo todos los días a las 2:00"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "El disco falla el jueves a las 10:00. ¿Qué necesitas para recuperar la base?",
+    "ops": [
+     "El respaldo completo del domingo",
+     "Los incrementales del lunes, martes y miércoles, en ese orden",
+     "Solo el incremental del miércoles",
+     "Nada: basta con reiniciar la computadora"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué prácticas son correctas?",
+    "ops": [
+     "Tener tres copias de los datos",
+     "Guardar todos los respaldos en el mismo disco de la caja",
+     "Tener una copia fuera de la papelería",
+     "Probar de vez en cuando que el respaldo se pueda restaurar"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, el plan de respaldos de la papelería en una tabla (qué, cuándo, tipo, dónde y quién), el comando mysqldump para el respaldo completo, el comando para restaurarlo y las líneas del archivo .bat para automatizarlo. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Un respaldo incremental copia…",
+   "ops": [
+    "Toda la base",
+    "Solo los cambios desde el último respaldo",
+    "Solo la estructura"
+   ]
+  },
+  {
+   "q": "¿Qué programa de MySQL genera un respaldo en un archivo .sql?",
+   "ops": [
+    "mysqldump",
+    "Workbench Form Editor",
+    "SHOW TABLES"
+   ]
+  },
+  {
+   "q": "En la regla 3-2-1, el “1” significa…",
+   "ops": [
+    "Un solo respaldo",
+    "Una copia fuera del sitio",
+    "Un respaldo al día"
+   ]
+  },
+  {
+   "q": "¿Dónde guarda MySQL los cambios que sirven como respaldo incremental?",
+   "ops": [
+    "En la bitácora binaria",
+    "En una vista",
+    "En la tabla mysql.user"
+   ]
+  },
+  {
+   "q": "¿Cómo sabes que un respaldo sirve?",
+   "ops": [
+    "Por su tamaño",
+    "Restaurándolo en una base de prueba",
+    "Por la fecha del archivo"
+   ]
+  }
+ ]
+}

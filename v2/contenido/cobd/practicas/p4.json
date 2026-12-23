@@ -1,0 +1,69 @@
+{
+ "n": 4,
+ "u": 1,
+ "ra": "1.3",
+ "h": 2,
+ "nombre": "Instalación y configuración del SGBD",
+ "mat": "Simulador de MySQL Server y Workbench",
+ "req": [
+  "1.3-1"
+ ],
+ "guia": {
+  "sim": true,
+  "evid": "servidor",
+  "evidTitulo": "Tu servidor MySQL",
+  "evidBoton": "constancia",
+  "objetivo": "Instalar y configurar MySQL Server en el simulador, conectarse desde MySQL Workbench y crear la base de datos de la liga.",
+  "org": "Liga de fútbol del plantel: servidor de la coordinación de deportes",
+  "reglas": "1. La coordinación de deportes necesita un servidor MySQL 8.0 para guardar los datos de la liga.\n2. El servidor usa el puerto por defecto de MySQL y el servicio de Windows se llama MySQL80.\n3. La contraseña de root debe ser segura: al menos 8 caracteres, con una mayúscula y un número. Anótala en tu cuaderno.\n4. En Workbench debe haber una conexión llamada Liga para el usuario root.\n5. La base de datos se llama liga.",
+  "pasos": [
+   "En el simulador de abajo, abre el <b>instalador</b> y configura MySQL Server según las reglas 2 y 3: puerto, contraseña de root y servicio de Windows. Al terminar, presiona <b>Revisar</b>.",
+   "En la pantalla de inicio de Workbench crea una <b>conexión nueva</b> (botón ⊕) llamada <b>Liga</b>, para el usuario root en el puerto del servidor. Ábrela con tu contraseña.",
+   "Dentro de la conexión escribe y ejecuta <code>CREATE DATABASE liga;</code> y después <code>SHOW DATABASES;</code> para comprobar que aparece.",
+   "Revisa la <b>constancia de tu servidor</b>: la plataforma la arma con lo que configuraste.",
+   "Presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10. Descarga tu constancia y pégala en tu cuaderno."
+  ],
+  "entrega": "La constancia de tu servidor MySQL: configuración, conexión y base de datos. Descárgala como imagen y pégala en tu cuaderno como evidencia.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "sim",
+    "checa": "p4a",
+    "titulo": "Instalación de MySQL Server",
+    "puntos": 4,
+    "descuento": 1,
+    "lista": [
+     "MySQL Server instalado y en ejecución",
+     "Puerto 3306",
+     "Contraseña de root segura",
+     "Servicio MySQL80"
+    ]
+   },
+   {
+    "paso": 1,
+    "tipo": "sim",
+    "checa": "p4b",
+    "titulo": "Conexión en Workbench",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "Conexión llamada Liga",
+     "Usuario root",
+     "Puerto del servidor"
+    ]
+   },
+   {
+    "paso": 2,
+    "tipo": "sim",
+    "checa": "p4c",
+    "titulo": "Base de datos de la liga",
+    "puntos": 3,
+    "descuento": 1,
+    "lista": [
+     "Base de datos liga creada"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula virtual · Alumno</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4ea3">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="css/aula.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 13h3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+</svg>
+
+<header class="topbar gutter">
+  <div class="container">
+    <div class="brand"><span class="brand-mark"><svg class="i"><use href="#i-book"/></svg></span>Aula Virtual</div>
+    <div class="top-meta">
+      <dl>
+        <div><dt>Grupo</dt><dd class="num" data-perfil="grupo">—</dd></div>
+        <div><dt>Matrícula</dt><dd class="num" data-perfil="matricula">—</dd></div>
+      </dl>
+      <span class="avatar" data-avatar aria-hidden="true">··</span>
+    </div>
+  </div>
+</header>
+
+<div class="gutter">
+<div class="container sheet">
+  <section class="page-head" id="head">
+    <p class="greet"><span data-bienvenida>Bienvenido(a)</span>, <strong class="alumno" data-perfil="nombre">…</strong></p>
+    <h1 data-materia="nombre"></h1>
+    <div class="facts">
+      <span class="solo-movil"><svg class="i"><use href="#i-users"/></svg>Grupo <b class="num" data-perfil="grupo">—</b></span>
+      <span class="solo-movil"><svg class="i"><use href="#i-id"/></svg>Matrícula <b class="num" data-perfil="matricula">—</b></span>
+      <span><svg class="i"><use href="#i-book"/></svg><span data-materia="sub"></span></span>
+      <span><svg class="i"><use href="#i-cal"/></svg><b id="fecha"></b></span>
+      <span><svg class="i"><use href="#i-check"/></svg><span id="avance"></span></span>
+    </div>
+  </section>
+
+  <section class="rep-banner" id="rep-banner" hidden></section>
+  <section class="resume" id="resume" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones de la materia">
+    <button class="tab" role="tab" data-tab="apuntes"><svg class="i"><use href="#i-book"/></svg><span>Apuntes<span class="t-lg"> y ejercicios</span></span></button>
+    <button class="tab" role="tab" data-tab="practicas"><svg class="i"><use href="#i-flask"/></svg>Prácticas</button>
+    <button class="tab" role="tab" data-tab="simulador"><svg class="i"><use href="#i-sliders"/></svg>Simulador</button>
+    <button class="tab" role="tab" data-tab="boleta"><svg class="i"><use href="#i-check"/></svg>Boleta</button>
+    <button class="tab" role="tab" data-tab="avisos"><svg class="i"><use href="#i-bookmark"/></svg>Avisos<span class="badge num" id="badge-avisos" hidden></span></button>
+  </nav>
+
+  <div class="body" id="body">
+    <aside class="side" id="side" aria-label="Unidades"></aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <section class="lector" id="lector" hidden></section>
+
+  <p class="foot" data-materia="programa">Material didáctico elaborado por el Ing. Santiago Martínez González</p>
+</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Dibujo ampliado"><div class="zoom-barra"><span>Desliza para ver todo el dibujo</span><button class="btn btn-ghost" data-zcerrar>Cerrar</button></div><div class="zoom-c"></div></div>
+<div class="impresion" id="impresion" hidden role="dialog" aria-modal="true" aria-label="Apuntes para descargar"></div>
+
+<script src="js/sellos.js"></script>
+<script src="js/sim/sql-wasm.js"></script>
+<script src="js/sim/simulador.js"></script>
+<script type="module" src="js/alumno/app.js"></script>
+</html>

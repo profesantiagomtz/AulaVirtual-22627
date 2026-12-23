@@ -1,0 +1,141 @@
+{
+ "id": "2.1-3",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Cuando compras algo en línea, te llega un correo de confirmación al instante y las existencias del producto bajan solas. ¿Crees que una persona hace eso a mano? ¿Quién lo hace?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y crea en MySQL Workbench los disparadores de ejemplo. Copia en tu cuaderno la tabla de NEW y OLD. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la biblioteca. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿cuándo conviene un disparador BEFORE y cuándo uno AFTER?</i></p>",
+  "apuntes": "<h4>¿Qué es un disparador?</h4>\n<p>Un <b>disparador</b> (trigger) es un bloque de instrucciones SQL que se guarda en la base de datos y que el SGBD <b>ejecuta solo</b> cada vez que ocurre un INSERT, un UPDATE o un DELETE en una tabla. Nadie lo llama: se “dispara” con el cambio.</p>\n<table class=\"mini\"><tr><th>Validar</th><td>Rechazar datos que no cumplen una regla del negocio.</td></tr>\n<tr><th>Completar</th><td>Ajustar un dato antes de guardarlo, como pasar un nombre a mayúsculas.</td></tr>\n<tr><th>Auditar</th><td>Guardar en una bitácora quién cambió qué y cuándo.</td></tr>\n<tr><th>Sincronizar</th><td>Actualizar otra tabla, como descontar existencias al vender.</td></tr></table>\n<h4>Tipos de disparadores</h4>\n<p>Cada disparador se define por dos cosas: el <b>momento</b> (BEFORE, antes del cambio, o AFTER, después) y el <b>evento</b> (INSERT, UPDATE o DELETE). Eso da seis combinaciones.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 774 134\" role=\"img\" aria-label=\"Orden en que se ejecutan los disparadores BEFORE y AFTER\"><g class=\"cd\"><rect x=\"10\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"28\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"28\" y=\"43\">1</text><text class=\"h b\" x=\"98.0\" y=\"50\">INSERT</text><text class=\"h s\" x=\"90.0\" y=\"74\">en la tabla Venta</text><path class=\"arr\" d=\"M176 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"206\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"224\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"224\" y=\"43\">2</text><text class=\"h b\" x=\"294.0\" y=\"50\">BEFORE INSERT</text><text class=\"h s\" x=\"286.0\" y=\"74\">revisa o ajusta NEW</text><path class=\"arr\" d=\"M372 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"cd\"><rect x=\"402\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"420\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"420\" y=\"43\">3</text><text class=\"h b\" x=\"490.0\" y=\"50\">Se guarda</text><text class=\"h s\" x=\"482.0\" y=\"74\">la fila en Venta</text><path class=\"arr\" d=\"M568 56 h22 m-9 -7 l9 7 l-9 7\"/><g class=\"bk\"><rect x=\"598\" y=\"20\" width=\"160\" height=\"72\" rx=\"10\"/></g><circle class=\"kdot\" cx=\"616\" cy=\"38\" r=\"11\"/><text class=\"h b\" x=\"616\" y=\"43\">4</text><text class=\"h b\" x=\"686.0\" y=\"50\">AFTER INSERT</text><text class=\"h s\" x=\"678.0\" y=\"74\">descuenta existencias</text><text class=\"h bad\" x=\"285\" y=\"120\">Si BEFORE lanza un SIGNAL, la fila no se guarda</text></svg><figcaption>El disparador BEFORE se ejecuta antes de guardar la fila y el AFTER, justo después. Tú no los llamas: el SGBD los ejecuta solo.</figcaption></figure>\n<table class=\"mini\"><tr><th>BEFORE</th><td>Sirve para validar o corregir los datos que van a entrar. Puede cambiar NEW.</td></tr>\n<tr><th>AFTER</th><td>Sirve para hacer algo con el cambio ya guardado: bitácoras o actualizar otras tablas. Ya no puede cambiar NEW.</td></tr></table>\n<h4>NEW y OLD</h4>\n<p>Dentro del disparador, <b>NEW</b> representa la fila con los valores nuevos y <b>OLD</b> la fila con los valores de antes.</p>\n<table class=\"mini\"><tr><th>INSERT</th><td>Solo existe NEW (la fila que entra).</td></tr><tr><th>UPDATE</th><td>Existen OLD (antes) y NEW (después).</td></tr><tr><th>DELETE</th><td>Solo existe OLD (la fila que se borra).</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 602 270\" role=\"img\" aria-label=\"OLD y NEW en un disparador AFTER UPDATE que guarda una bitácora\"><text class=\"h l\" x=\"20\" y=\"24\">UPDATE Producto SET Precio = 25 WHERE Clave_prod = 'P01';</text><text class=\"h b\" x=\"136\" y=\"62\">OLD (antes)</text>\n<rect class=\"tb\" x=\"20\" y=\"70\" width=\"231\" height=\"52\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"70\" width=\"231\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"112\" y1=\"70\" x2=\"112\" y2=\"122\"/>\n<rect class=\"tbm\" x=\"191\" y=\"98\" width=\"58\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"70\" x2=\"189\" y2=\"122\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"96\" x2=\"251\" y2=\"96\"/>\n<text class=\"h c k u\" x=\"66\" y=\"88\">Clave_prod</text>\n<text class=\"h c k\" x=\"150\" y=\"88\">Nom_prod</text>\n<text class=\"h c k\" x=\"220\" y=\"88\">Precio</text>\n<text class=\"h c\" x=\"66\" y=\"114\">P01</text>\n<text class=\"h c\" x=\"150\" y=\"114\">Cuaderno</text>\n<text class=\"h c\" x=\"220\" y=\"114\">20.00</text><text class=\"h b\" x=\"466\" y=\"62\">NEW (después)</text>\n<rect class=\"tb\" x=\"351\" y=\"70\" width=\"231\" height=\"52\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"351\" y=\"70\" width=\"231\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"443\" y1=\"70\" x2=\"443\" y2=\"122\"/>\n<rect class=\"tbm\" x=\"522\" y=\"98\" width=\"58\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"520\" y1=\"70\" x2=\"520\" y2=\"122\"/>\n<line class=\"tbl\" x1=\"351\" y1=\"96\" x2=\"582\" y2=\"96\"/>\n<text class=\"h c k u\" x=\"397\" y=\"88\">Clave_prod</text>\n<text class=\"h c k\" x=\"482\" y=\"88\">Nom_prod</text>\n<text class=\"h c k\" x=\"551\" y=\"88\">Precio</text>\n<text class=\"h c\" x=\"397\" y=\"114\">P01</text>\n<text class=\"h c\" x=\"482\" y=\"114\">Cuaderno</text>\n<text class=\"h c\" x=\"551\" y=\"114\">25.00</text><path class=\"arr\" d=\"M263 109 h76 m-10 -8 l10 8 l-10 8\"/><text class=\"h b\" x=\"249\" y=\"194\">Bitacora</text>\n<rect class=\"tb\" x=\"20\" y=\"202\" width=\"458\" height=\"52\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"202\" width=\"458\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"66\" y1=\"202\" x2=\"66\" y2=\"254\"/>\n<rect class=\"tbm\" x=\"160\" y=\"230\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"158\" y1=\"202\" x2=\"158\" y2=\"254\"/>\n<rect class=\"tbm\" x=\"252\" y=\"230\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"250\" y1=\"202\" x2=\"250\" y2=\"254\"/>\n<line class=\"tbl\" x1=\"342\" y1=\"202\" x2=\"342\" y2=\"254\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"228\" x2=\"478\" y2=\"228\"/>\n<text class=\"h c k u\" x=\"43\" y=\"220\">Id</text>\n<text class=\"h c k\" x=\"112\" y=\"220\">Clave_prod</text>\n<text class=\"h c k\" x=\"204\" y=\"220\">Precio_ant</text>\n<text class=\"h c k\" x=\"296\" y=\"220\">Precio_nvo</text>\n<text class=\"h c k\" x=\"410\" y=\"220\">Fecha</text>\n<text class=\"h c\" x=\"43\" y=\"246\">1</text>\n<text class=\"h c\" x=\"112\" y=\"246\">P01</text>\n<text class=\"h c\" x=\"204\" y=\"246\">20.00</text>\n<text class=\"h c\" x=\"296\" y=\"246\">25.00</text>\n<text class=\"h c\" x=\"410\" y=\"246\">2026-11-09 10:15</text><path class=\"arr alt\" d=\"M136 130 V168 m-8 -10 l8 10 l8 -10\"/><path class=\"arr alt\" d=\"M466 130 V168 m-8 -10 l8 10 l8 -10\"/><text class=\"h ok2\" x=\"301\" y=\"164\">AFTER UPDATE guarda los dos</text></svg><figcaption>En un UPDATE, OLD tiene los valores de antes y NEW los de después. El disparador los copia a la bitácora.</figcaption></figure>\n<h4>Crear un disparador</h4>\n<p>Como el disparador tiene varias instrucciones separadas por punto y coma, primero se cambia el delimitador con <b>DELIMITER</b> para que MySQL no corte el código a la mitad.</p>\n<pre class=\"sql\"><span class=\"kw\">DELIMITER</span> //\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TRIGGER</span> trg_nombre_mayus\n<span class=\"kw\">BEFORE</span> <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> Alumno\n<span class=\"kw\">FOR</span> <span class=\"kw\">EACH</span> <span class=\"kw\">ROW</span>\n<span class=\"kw\">BEGIN</span>\n  <span class=\"kw\">SET</span> <span class=\"kw\">NEW</span>.Nom_alum = <span class=\"kw\">UPPER</span>(<span class=\"kw\">NEW</span>.Nom_alum);\n<span class=\"kw\">END</span> //\n<span class=\"kw\">DELIMITER</span> ;</pre>\n<p><b>FOR EACH ROW</b> indica que se ejecuta una vez por cada fila afectada. Entre <b>BEGIN</b> y <b>END</b> van las instrucciones.</p>\n<h4>Tres usos en la vida real</h4>\n<pre class=\"sql\"><span class=\"cm\">-- 1. Validar: rechazar un semestre fuera de rango</span>\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TRIGGER</span> trg_valida_sem <span class=\"kw\">BEFORE</span> <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> Alumno\n<span class=\"kw\">FOR</span> <span class=\"kw\">EACH</span> <span class=\"kw\">ROW</span>\n<span class=\"kw\">BEGIN</span>\n  <span class=\"kw\">IF</span> <span class=\"kw\">NEW</span>.Sem_alum &gt; 6 <span class=\"kw\">THEN</span>\n    <span class=\"kw\">SIGNAL</span> <span class=\"kw\">SQLSTATE</span> <span class=\"st\">'45000'</span> <span class=\"kw\">SET</span> <span class=\"kw\">MESSAGE_TEXT</span> = <span class=\"st\">'El semestre debe ser de 1 a 6'</span>;\n  <span class=\"kw\">END</span> <span class=\"kw\">IF</span>;\n<span class=\"kw\">END</span> //\n<span class=\"cm\">-- 2. Auditar: guardar el cambio de precio en la bitácora</span>\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TRIGGER</span> trg_bitacora_precio <span class=\"kw\">AFTER</span> <span class=\"kw\">UPDATE</span> <span class=\"kw\">ON</span> Producto\n<span class=\"kw\">FOR</span> <span class=\"kw\">EACH</span> <span class=\"kw\">ROW</span>\n<span class=\"kw\">BEGIN</span>\n  <span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Bitacora (Clave_prod, Precio_ant, Precio_nvo, Fecha)\n  <span class=\"kw\">VALUES</span> (<span class=\"kw\">OLD</span>.Clave_prod, <span class=\"kw\">OLD</span>.Precio, <span class=\"kw\">NEW</span>.Precio, <span class=\"kw\">NOW</span>());\n<span class=\"kw\">END</span> //\n<span class=\"cm\">-- 3. Sincronizar: descontar existencias al vender</span>\n<span class=\"kw\">CREATE</span> <span class=\"kw\">TRIGGER</span> trg_descuenta <span class=\"kw\">AFTER</span> <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> Venta\n<span class=\"kw\">FOR</span> <span class=\"kw\">EACH</span> <span class=\"kw\">ROW</span>\n<span class=\"kw\">BEGIN</span>\n  <span class=\"kw\">UPDATE</span> Producto <span class=\"kw\">SET</span> Existencia = Existencia - <span class=\"kw\">NEW</span>.Cantidad\n  <span class=\"kw\">WHERE</span> Clave_prod = <span class=\"kw\">NEW</span>.Clave_prod1;\n<span class=\"kw\">END</span> //</pre>\n<div class=\"callout\"><b>SIGNAL:</b> SIGNAL SQLSTATE '45000' lanza un error con tu propio mensaje. La operación se cancela y la fila no se guarda.</div>\n<div class=\"callout\"><b>Cuidado:</b> En MySQL, un disparador no puede hacer INSERT, UPDATE ni DELETE en la misma tabla que lo disparó. Para cambiar la fila que entra, usa SET NEW.columna en un BEFORE.</div>\n<h4>Administrar disparadores</h4>\n<pre class=\"sql\"><span class=\"kw\">SHOW</span> TRIGGERS;\n<span class=\"kw\">DROP</span> <span class=\"kw\">TRIGGER</span> <span class=\"kw\">IF</span> <span class=\"kw\">EXISTS</span> trg_nombre_mayus;</pre>\n<p>MySQL no tiene ALTER TRIGGER: para cambiar uno, se borra con DROP TRIGGER y se vuelve a crear.</p>\n<h4>Cómo crear un disparador paso a paso</h4>\n<ol class=\"flujo\"><li><b>Escribe</b> la regla del negocio en una frase.</li><li><b>Elige</b> la tabla y el evento (INSERT, UPDATE o DELETE).</li><li><b>Decide</b> el momento: BEFORE para validar, AFTER para registrar.</li><li><b>Usa</b> NEW y OLD según el evento.</li><li><b>Crea</b> el disparador entre DELIMITER // y DELIMITER ;.</li><li><b>Prueba</b> con un INSERT, UPDATE o DELETE y revisa el resultado.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Inventario de una tienda",
+    "texto": "Cada venta registrada dispara un AFTER INSERT que descuenta del inventario la cantidad vendida.",
+    "resultado": "Sincronizar tablas"
+   },
+   {
+    "titulo": "Banco",
+    "texto": "Cada movimiento a una cuenta se copia a una bitácora con la fecha y el usuario: así se puede auditar quién hizo qué.",
+    "resultado": "Bitácora (AFTER)"
+   },
+   {
+    "titulo": "Registro de un torneo",
+    "texto": "Un BEFORE INSERT rechaza a los jugadores menores de 15 años con un mensaje de error.",
+    "resultado": "Validación con SIGNAL"
+   },
+   {
+    "titulo": "Control escolar",
+    "texto": "Al capturar un alumno, un BEFORE INSERT pasa su nombre a mayúsculas para que todos queden igual.",
+    "resultado": "Ajustar NEW"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“La biblioteca agregó la columna Disponible (1 = sí, 0 = no) a la tabla Libro y una tabla Bitacora_prestamo. La directora quiere que el sistema marque solo los libros prestados y que nadie pueda prestar un libro que no está disponible”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué momento conviene para cada disparador?",
+    "ops": [
+     "BEFORE",
+     "AFTER"
+    ],
+    "pts": 3,
+    "filas": [
+     "Impedir un préstamo si el libro no está disponible",
+     "Marcar el libro como no disponible al registrar el préstamo",
+     "Guardar en la bitácora un préstamo que se borró",
+     "Pasar el título a mayúsculas antes de guardarlo"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué usas para leer cada valor dentro del disparador?",
+    "ops": [
+     "NEW",
+     "OLD"
+    ],
+    "pts": 3,
+    "filas": [
+     "En un INSERT, el ISBN del préstamo que entra",
+     "En un DELETE, la fecha del préstamo que se borró",
+     "En un UPDATE, el título antes del cambio",
+     "En un UPDATE, el título después del cambio"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Para qué sirve cada parte?",
+    "ops": [
+     "DELIMITER //",
+     "FOR EACH ROW",
+     "SIGNAL SQLSTATE '45000'",
+     "SHOW TRIGGERS"
+    ],
+    "pts": 4,
+    "filas": [
+     "Cambiar el delimitador para escribir varias instrucciones",
+     "Ejecutar el disparador una vez por fila",
+     "Cancelar la operación con un mensaje de error",
+     "Ver los disparadores que existen"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué afirmaciones son correctas?",
+    "ops": [
+     "El SGBD ejecuta el disparador solo, sin que nadie lo llame",
+     "Un disparador AFTER puede cambiar los valores de NEW",
+     "En un disparador de DELETE solo existe OLD",
+     "Para modificar un disparador se usa ALTER TRIGGER"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, dos disparadores para la biblioteca: 1) un BEFORE INSERT en Prestamo que use SIGNAL para rechazar el préstamo si el libro tiene Disponible = 0; 2) un AFTER INSERT en Prestamo que cambie Disponible a 0 en la tabla Libro. Incluye DELIMITER y una prueba con INSERT. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué es un disparador?",
+   "ops": [
+    "Un programa que se ejecuta solo al insertar, actualizar o borrar datos",
+    "Una consulta que se guarda con un nombre",
+    "Un usuario de la base de datos"
+   ]
+  },
+  {
+   "q": "¿Cuántas combinaciones de momento y evento hay?",
+   "ops": [
+    "Tres",
+    "Seis",
+    "Nueve"
+   ]
+  },
+  {
+   "q": "En un disparador de INSERT, la fila que entra se lee con…",
+   "ops": [
+    "OLD",
+    "NEW",
+    "THIS"
+   ]
+  },
+  {
+   "q": "¿Para qué sirve SIGNAL SQLSTATE '45000'?",
+   "ops": [
+    "Para cancelar la operación con un mensaje propio",
+    "Para borrar el disparador",
+    "Para cambiar el delimitador"
+   ]
+  },
+  {
+   "q": "¿Qué momento conviene para guardar una bitácora de cambios?",
+   "ops": [
+    "BEFORE",
+    "AFTER"
+   ]
+  }
+ ]
+}

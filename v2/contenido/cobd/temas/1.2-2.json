@@ -1,0 +1,138 @@
+{
+ "id": "1.2-2",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> Imagina que control escolar guarda todo en una sola hoja de cálculo: en cada renglón, la matrícula, el nombre del alumno, su carrera y sus materias separadas por comas. Si la carrera de Informática cambia de nombre, ¿cuántos renglones hay que corregir? ¿Qué pasa si se te olvida uno?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y sigue el ejemplo de las inscripciones, que se normaliza paso a paso desde la primera hasta la tercera forma normal. Después revisa las formas normales superiores, analiza los ejemplos prácticos y resuelve los ejercicios del caso del taller mecánico. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe con tus palabras, en una sola línea cada una, la regla de la 1FN, la 2FN y la 3FN.</p>",
+  "apuntes": "<h4>¿Por qué normalizar?</h4>\n<p>La <b>normalización</b> es el proceso de dividir una tabla grande y desordenada en tablas más pequeñas y bien relacionadas. También la propuso Codd. Su objetivo es que cada dato se guarde <b>una sola vez</b>, para evitar tres problemas llamados <b>anomalías</b>:</p>\n<table class=\"mini\"><tr><th>Anomalía de inserción</th><td>No puedes guardar un dato sin inventar otro. Ej.: no puedes registrar una carrera nueva hasta que tenga un alumno.</td></tr>\n<tr><th>Anomalía de actualización</th><td>Un mismo dato está en muchas filas; si cambias una y olvidas otra, la tabla se contradice.</td></tr>\n<tr><th>Anomalía de borrado</th><td>Al borrar una fila pierdes datos que no querías borrar. Ej.: si se da de baja el único alumno de Contabilidad, desaparece la carrera.</td></tr></table>\n<figure class=\"dib\"><svg viewBox=\"0 0 537 160\" role=\"img\" aria-label=\"Tabla sin normalizar con datos repetidos y varias materias en una celda\"><text class=\"h b\" x=\"268\" y=\"32\">Inscripciones (sin normalizar)</text>\n<rect class=\"tb\" x=\"20\" y=\"40\" width=\"497\" height=\"104\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"40\" width=\"497\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"40\" x2=\"97\" y2=\"144\"/>\n<line class=\"tbl\" x1=\"189\" y1=\"40\" x2=\"189\" y2=\"144\"/>\n<rect class=\"tbm\" x=\"283\" y=\"68\" width=\"103\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"283\" y=\"120\" width=\"103\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"281\" y1=\"40\" x2=\"281\" y2=\"144\"/>\n<line class=\"tbl\" x1=\"388\" y1=\"40\" x2=\"388\" y2=\"144\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"66\" x2=\"517\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"92\" x2=\"517\" y2=\"92\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"118\" x2=\"517\" y2=\"118\"/>\n<text class=\"h c k u\" x=\"58\" y=\"58\">Mat_alum</text>\n<text class=\"h c k\" x=\"143\" y=\"58\">Nom_alum</text>\n<text class=\"h c k\" x=\"235\" y=\"58\">Clave_carr</text>\n<text class=\"h c k\" x=\"334\" y=\"58\">Nom_carr</text>\n<text class=\"h c k\" x=\"452\" y=\"58\">Materias</text>\n<text class=\"h c\" x=\"58\" y=\"84\">240101</text>\n<text class=\"h c\" x=\"143\" y=\"84\">Ana Torres</text>\n<text class=\"h c\" x=\"235\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"334\" y=\"84\">Informática</text>\n<text class=\"h c bad\" x=\"452\" y=\"84\">COBD, MATE, ING</text>\n<text class=\"h c\" x=\"58\" y=\"110\">240102</text>\n<text class=\"h c\" x=\"143\" y=\"110\">Luis Pérez</text>\n<text class=\"h c\" x=\"235\" y=\"110\">CON</text>\n<text class=\"h c\" x=\"334\" y=\"110\">Contabilidad</text>\n<text class=\"h c bad\" x=\"452\" y=\"110\">MATE, ING</text>\n<text class=\"h c\" x=\"58\" y=\"136\">240103</text>\n<text class=\"h c\" x=\"143\" y=\"136\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"235\" y=\"136\">INF</text>\n<text class=\"h c\" x=\"334\" y=\"136\">Informática</text>\n<text class=\"h c bad\" x=\"452\" y=\"136\">COBD, ING</text>\n<path class=\"red\" d=\"M392 123 L513 139\"/>\n<path class=\"red\" d=\"M392 71 L513 87\"/>\n<path class=\"red\" d=\"M392 97 L513 113\"/></svg><figcaption>En amarillo, un dato repetido (Informática). Tachadas, las celdas con varios valores: así no se puede consultar quién cursa MATE.</figcaption></figure>\n<h4>Dependencia funcional</h4>\n<p>Antes de normalizar necesitas una idea clave. Un atributo B <b>depende funcionalmente</b> de A (se escribe A → B) cuando, al conocer el valor de A, conoces un solo valor de B.</p>\n<p>Ejemplo: Mat_alum → Nom_alum, porque cada matrícula corresponde a un solo nombre. Al revés no siempre se cumple: puede haber dos alumnos llamados Luis Pérez.</p>\n<h4>Tipos de dependencia funcional</h4>\n<p>Cuando la clave primaria es compuesta o hay atributos que dependen de otros, la dependencia puede ser de tres tipos. Usa como ejemplo la tabla de inscripciones, con clave Mat_alum + Clave_m:</p>\n<table class=\"mini\"><tr><th>Completa</th><td>El atributo depende de <b>toda</b> la clave primaria. Ejemplo: si la tabla guardara la calificación, (Mat_alum, Clave_m) → Calificación, porque la calificación es de ese alumno en esa materia. Es la dependencia correcta.</td></tr>\n<tr><th>Parcial</th><td>El atributo depende solo de <b>una parte</b> de una clave compuesta. Ejemplo: Mat_alum → Nom_alum, aunque la clave sea Mat_alum + Clave_m. <u>Se elimina en la 2FN.</u></td></tr>\n<tr><th>Transitiva</th><td>El atributo depende de otro atributo que <b>no es clave</b>: A → B → C. Ejemplo: Mat_alum → Clave_carr → Nom_carr. <u>Se elimina en la 3FN.</u></td></tr></table>\n<div class=\"anim\" data-anim=\"dep\"></div>\n<div class=\"callout\"><b>Truco para distinguirlas:</b> Tapa con la mano parte de la clave. Si todavía sabes el valor del atributo, la dependencia es parcial. Si el atributo se deduce de una columna que no es clave, es transitiva.</div>\n<h4>Primera forma normal (1FN)</h4>\n<p>Una tabla está en 1FN cuando <b>cada celda tiene un solo valor</b> (valores atómicos), no tiene grupos repetidos y tiene clave primaria.</p>\n<p>En la tabla de inscripciones, la columna Materias guarda varias materias en una celda. Para corregirlo se escribe una fila por cada materia, y la clave primaria pasa a ser compuesta: Mat_alum + Clave_m.</p>\n<div class=\"anim\" data-anim=\"fn1\"></div>\n<figure class=\"dib solo-pdf\"><svg viewBox=\"0 0 629 186\" role=\"img\" aria-label=\"Tabla en primera forma normal con clave compuesta\"><text class=\"h b\" x=\"314\" y=\"32\">Inscripciones en 1FN</text>\n<rect class=\"tb\" x=\"20\" y=\"40\" width=\"589\" height=\"130\" rx=\"3\"/>\n<rect class=\"tbh\" x=\"20\" y=\"40\" width=\"589\" height=\"26\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"97\" y1=\"40\" x2=\"97\" y2=\"170\"/>\n<rect class=\"tbm\" x=\"169\" y=\"68\" width=\"88\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"169\" y=\"94\" width=\"88\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"167\" y1=\"40\" x2=\"167\" y2=\"170\"/>\n<line class=\"tbl\" x1=\"259\" y1=\"40\" x2=\"259\" y2=\"170\"/>\n<line class=\"tbl\" x1=\"351\" y1=\"40\" x2=\"351\" y2=\"170\"/>\n<rect class=\"tbm\" x=\"460\" y=\"94\" width=\"147\" height=\"22\" rx=\"3\"/>\n<rect class=\"tbm\" x=\"460\" y=\"120\" width=\"147\" height=\"22\" rx=\"3\"/>\n<line class=\"tbl\" x1=\"458\" y1=\"40\" x2=\"458\" y2=\"170\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"66\" x2=\"609\" y2=\"66\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"92\" x2=\"609\" y2=\"92\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"118\" x2=\"609\" y2=\"118\"/>\n<line class=\"tbl\" x1=\"20\" y1=\"144\" x2=\"609\" y2=\"144\"/>\n<text class=\"h c k u\" x=\"58\" y=\"58\">Mat_alum</text>\n<text class=\"h c k u\" x=\"132\" y=\"58\">Clave_m</text>\n<text class=\"h c k\" x=\"213\" y=\"58\">Nom_alum</text>\n<text class=\"h c k\" x=\"305\" y=\"58\">Clave_carr</text>\n<text class=\"h c k\" x=\"404\" y=\"58\">Nom_carr</text>\n<text class=\"h c k\" x=\"534\" y=\"58\">Nom_m</text>\n<text class=\"h c\" x=\"58\" y=\"84\">240101</text>\n<text class=\"h c\" x=\"132\" y=\"84\">COBD</text>\n<text class=\"h c\" x=\"213\" y=\"84\">Ana Torres</text>\n<text class=\"h c\" x=\"305\" y=\"84\">INF</text>\n<text class=\"h c\" x=\"404\" y=\"84\">Informática</text>\n<text class=\"h c\" x=\"534\" y=\"84\">Construcción de BD</text>\n<text class=\"h c\" x=\"58\" y=\"110\">240101</text>\n<text class=\"h c\" x=\"132\" y=\"110\">MATE</text>\n<text class=\"h c\" x=\"213\" y=\"110\">Ana Torres</text>\n<text class=\"h c\" x=\"305\" y=\"110\">INF</text>\n<text class=\"h c\" x=\"404\" y=\"110\">Informática</text>\n<text class=\"h c\" x=\"534\" y=\"110\">Matemáticas</text>\n<text class=\"h c\" x=\"58\" y=\"136\">240102</text>\n<text class=\"h c\" x=\"132\" y=\"136\">MATE</text>\n<text class=\"h c\" x=\"213\" y=\"136\">Luis Pérez</text>\n<text class=\"h c\" x=\"305\" y=\"136\">CON</text>\n<text class=\"h c\" x=\"404\" y=\"136\">Contabilidad</text>\n<text class=\"h c\" x=\"534\" y=\"136\">Matemáticas</text>\n<text class=\"h c\" x=\"58\" y=\"162\">240103</text>\n<text class=\"h c\" x=\"132\" y=\"162\">COBD</text>\n<text class=\"h c\" x=\"213\" y=\"162\">Sofía Ruiz</text>\n<text class=\"h c\" x=\"305\" y=\"162\">INF</text>\n<text class=\"h c\" x=\"404\" y=\"162\">Informática</text>\n<text class=\"h c\" x=\"534\" y=\"162\">Construcción de BD</text></svg><figcaption>En 1FN cada celda tiene un solo valor. La clave primaria es compuesta (Mat_alum + Clave_m), pero aún se repiten datos.</figcaption></figure>\n<h4>Segunda forma normal (2FN)</h4>\n<p>Una tabla está en 2FN cuando está en 1FN y <b>ningún atributo depende solo de una parte</b> de la clave primaria compuesta, es decir, no hay dependencias parciales. Todos los atributos deben tener dependencia completa con la clave.</p>\n<p>En la tabla anterior la clave es Mat_alum + Clave_m. Nom_alum, Clave_carr y Nom_carr dependen solo de Mat_alum; Nom_m depende solo de Clave_m. Por eso se separan en tres tablas:</p>\n<div class=\"anim\" data-anim=\"fn2\"></div>\n<figure class=\"dib\"><svg viewBox=\"0 0 531 190\" role=\"img\" aria-label=\"Tablas en segunda forma normal: Alumno, Inscripción y Materia\"><defs><marker id=\"fl12c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><rect class=\"tb\" x=\"20\" y=\"30\" width=\"110\" height=\"124\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"20\" y=\"30\" width=\"110\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"75\" y=\"49\">Alumno</text>\n<text class=\"h c l2 u\" x=\"32\" y=\"72\">Mat_alum</text>\n<circle class=\"kdot\" cx=\"118\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"32\" y=\"96\">Nom_alum</text>\n<text class=\"h c l2\" x=\"32\" y=\"120\">Clave_carr</text>\n<rect class=\"tbm\" x=\"23\" y=\"130\" width=\"104\" height=\"20\" rx=\"3\"/>\n<text class=\"h c l2\" x=\"32\" y=\"144\">Nom_carr</text><text class=\"h s l\" x=\"20\" y=\"176\">Nom_carr aún depende de Clave_carr: falta la 3FN</text><rect class=\"tb\" x=\"210\" y=\"30\" width=\"111\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"210\" y=\"30\" width=\"111\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"266\" y=\"49\">Inscripción</text>\n<text class=\"h c l2 u\" x=\"222\" y=\"72\">Mat_alum<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"309\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2 u\" x=\"222\" y=\"96\">Clave_m<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"309\" cy=\"92.0\" r=\"4\"/><rect class=\"tb\" x=\"401\" y=\"30\" width=\"110\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"401\" y=\"30\" width=\"110\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"456\" y=\"49\">Materia</text>\n<text class=\"h c l2 u\" x=\"413\" y=\"72\">Clave_m</text>\n<circle class=\"kdot\" cx=\"499\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"413\" y=\"96\">Nom_m</text><path class=\"fkarr\" marker-end=\"url(#fl12c)\" d=\"M210 68 H170 V68 H130\"/><path class=\"fkarr\" marker-end=\"url(#fl12c)\" d=\"M321 92 H361 V68 H401\"/></svg><figcaption>En 2FN cada dato depende de toda la clave de su tabla.</figcaption></figure>\n<div class=\"callout\"><b>Atajo:</b> Si la clave primaria tiene un solo atributo y la tabla ya está en 1FN, automáticamente está en 2FN, porque no hay “partes” de la clave de las que se pueda depender.</div>\n<h4>Tercera forma normal (3FN)</h4>\n<p>Una tabla está en 3FN cuando está en 2FN y <b>ningún atributo que no es clave depende de otro que tampoco lo es</b>, es decir, no hay dependencias transitivas.</p>\n<p>En Alumno se cumple Mat_alum → Clave_carr → Nom_carr. El nombre de la carrera depende de la clave de la carrera, no del alumno. Se separa en su propia tabla y Alumno conserva Clave_carr1 como clave foránea.</p>\n<div class=\"anim\" data-anim=\"fn3\"></div>\n<figure class=\"dib\"><svg viewBox=\"0 0 707 150\" role=\"img\" aria-label=\"Tablas en tercera forma normal: Carrera, Alumno, Inscripción y Materia\"><defs><marker id=\"fl12d\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><rect class=\"tb\" x=\"20\" y=\"30\" width=\"110\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"20\" y=\"30\" width=\"110\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"75\" y=\"49\">Carrera</text>\n<text class=\"h c l2 u\" x=\"32\" y=\"72\">Clave_carr</text>\n<circle class=\"kdot\" cx=\"118\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"32\" y=\"96\">Nom_carr</text><rect class=\"tb\" x=\"200\" y=\"30\" width=\"126\" height=\"100\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"200\" y=\"30\" width=\"126\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"263\" y=\"49\">Alumno</text>\n<text class=\"h c l2 u\" x=\"212\" y=\"72\">Mat_alum</text>\n<circle class=\"kdot\" cx=\"314\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"212\" y=\"96\">Nom_alum</text>\n<text class=\"h c l2\" x=\"212\" y=\"120\">Clave_carr<tspan class=\"fk\"> FK</tspan></text><rect class=\"tb\" x=\"396\" y=\"30\" width=\"111\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"396\" y=\"30\" width=\"111\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"452\" y=\"49\">Inscripción</text>\n<text class=\"h c l2 u\" x=\"408\" y=\"72\">Mat_alum<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"495\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2 u\" x=\"408\" y=\"96\">Clave_m<tspan class=\"fk\"> FK</tspan></text>\n<circle class=\"kdot\" cx=\"495\" cy=\"92.0\" r=\"4\"/><rect class=\"tb\" x=\"577\" y=\"30\" width=\"110\" height=\"76\" rx=\"4\"/>\n<rect class=\"tbh\" x=\"577\" y=\"30\" width=\"110\" height=\"26\" rx=\"4\"/>\n<text class=\"h b\" x=\"632\" y=\"49\">Materia</text>\n<text class=\"h c l2 u\" x=\"589\" y=\"72\">Clave_m</text>\n<circle class=\"kdot\" cx=\"675\" cy=\"68.0\" r=\"4\"/>\n<text class=\"h c l2\" x=\"589\" y=\"96\">Nom_m</text><path class=\"fkarr\" marker-end=\"url(#fl12d)\" d=\"M200 116 H165 V68 H130\"/><path class=\"fkarr\" marker-end=\"url(#fl12d)\" d=\"M396 68 H361 V68 H326\"/><path class=\"fkarr\" marker-end=\"url(#fl12d)\" d=\"M507 92 H542 V68 H577\"/></svg><figcaption>Resultado en 3FN: cada dato se guarda una sola vez. Compáralo con el diagrama de la escuela del R.A 1.1.</figcaption></figure>\n<div class=\"callout\"><b>Frase para recordar:</b> Cada atributo debe depender de la clave (1FN), de toda la clave (2FN) y de nada más que la clave (3FN).</div>\n<h4>Formas normales superiores</h4>\n<p>En la mayoría de los sistemas basta con llegar a la 3FN. Las siguientes formas atienden casos menos comunes:</p>\n<table class=\"mini\"><tr><th>FNBC (Boyce-Codd)</th><td>Versión más estricta de la 3FN: todo atributo que determina a otro debe ser clave candidata.</td></tr>\n<tr><th>4FN</th><td>Está en FNBC y no tiene dependencias multivaluadas independientes. Ej.: no mezclar en una misma tabla los idiomas y los deportes de un alumno, porque no tienen relación entre sí.</td></tr>\n<tr><th>5FN</th><td>Está en 4FN y ya no se puede dividir más sin perder información: al volver a unir las tablas se obtiene exactamente la original.</td></tr></table>\n<div class=\"callout\"><b>Ejemplo de FNBC:</b> En Asesoría(<u>Alumno, Materia</u>, Asesor), si cada asesor da una sola materia, entonces Asesor → Materia, pero Asesor no es clave candidata. La tabla está en 3FN, pero no en FNBC. Se divide en Asesor(<u>Asesor</u>, Materia) y Asesoría(<u>Alumno, Asesor</u>).</div>\n<h4>Cómo normalizar paso a paso</h4>\n<ol class=\"flujo\"><li><b>Junta</b> todos los datos en una tabla y elige su clave primaria.</li><li><b>Separa</b> los valores múltiples: una fila por valor (1FN).</li><li><b>Saca</b> a otra tabla lo que depende solo de una parte de la clave (2FN).</li><li><b>Saca</b> a otra tabla lo que depende de un atributo que no es clave (3FN).</li><li><b>Une</b> las tablas con claves foráneas.</li><li><b>Comprueba</b> que puedes reconstruir la información original.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Contactos del celular",
+    "texto": "Si guardaras varios teléfonos en un solo campo, separados por comas, no estaría en 1FN. Las apps los guardan como filas separadas: casa, trabajo y móvil.",
+    "resultado": "1FN: valores atómicos"
+   },
+   {
+    "titulo": "Boleta de calificaciones",
+    "texto": "La calificación depende del alumno y de la materia juntos; el nombre de la materia solo depende de la materia. Por eso van en tablas distintas.",
+    "resultado": "2FN: sin dependencias parciales"
+   },
+   {
+    "titulo": "Catálogo de una tienda",
+    "texto": "El nombre del proveedor no se escribe en cada producto: el producto guarda la clave del proveedor y su nombre está en otra tabla.",
+    "resultado": "3FN: sin dependencias transitivas"
+   },
+   {
+    "titulo": "Cambio de nombre de una colonia",
+    "texto": "Si el nombre de la colonia se escribiera en cada cliente, al cambiarlo habría que corregir miles de registros. Normalizado, se cambia una sola vez.",
+    "resultado": "Anomalía de actualización"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“El taller mecánico Los Pistones guarda sus órdenes de servicio en una sola hoja con estas columnas: Folio, Fecha, Placa, Modelo, Clave_cliente, Nom_cliente, Tel_cliente y Servicios. En Servicios se escriben juntos los trabajos realizados, por ejemplo: ‘Afinación, Frenos’, cada uno con su precio”.</i>",
+  "items": [
+   {
+    "tipo": "multi",
+    "q": "¿Qué problemas tiene la hoja del taller?",
+    "ops": [
+     "La columna Servicios tiene varios valores en una celda",
+     "El nombre del cliente se repite en cada orden",
+     "El folio identifica cada orden",
+     "Tiene demasiadas columnas"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué forma normal se viola en cada situación?",
+    "ops": [
+     "1FN",
+     "2FN",
+     "3FN"
+    ],
+    "pts": 3,
+    "filas": [
+     "Servicios guarda “Afinación, Frenos” en una celda",
+     "Con clave Folio + Clave_serv, la fecha depende solo del folio",
+     "Nom_cliente depende de Clave_cliente, que no es clave de la orden"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué tipo de dependencia funcional es cada una?",
+    "ops": [
+     "Completa",
+     "Parcial",
+     "Transitiva"
+    ],
+    "pts": 3,
+    "filas": [
+     "(Folio, Clave_serv) → Precio_cobrado",
+     "(Folio, Clave_serv) → Fecha, aunque Folio → Fecha",
+     "Folio → Placa → Modelo"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "Selecciona las tablas que tendría el taller en 3FN.",
+    "ops": [
+     "Cliente(Clave_cliente, Nom_cliente, Tel_cliente)",
+     "Vehículo(Placa, Modelo, Clave_cliente FK)",
+     "Orden(Folio, Fecha, Placa FK)",
+     "Orden_servicio(Folio FK, Clave_serv FK, Precio_cobrado)",
+     "Servicio(Clave_serv, Nom_serv)",
+     "Taller(Nom_cliente, Servicios)"
+    ],
+    "pts": 3
+   },
+   {
+    "tipo": "archivo",
+    "q": "Normaliza a mano, en tu cuaderno, la hoja del taller hasta la tercera forma normal. Escribe las tablas de cada paso (1FN, 2FN y 3FN), subraya las claves primarias y marca las foráneas con FK. Después tómale una foto clara y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Cuál es el objetivo principal de la normalización?",
+   "ops": [
+    "Que la base de datos ocupe más espacio",
+    "Que cada dato se guarde una sola vez",
+    "Que todo quede en una sola tabla"
+   ]
+  },
+  {
+   "q": "Una celda que guarda “Afinación, Frenos” viola la…",
+   "ops": [
+    "1FN",
+    "2FN",
+    "3FN"
+   ]
+  },
+  {
+   "q": "La 2FN elimina las dependencias…",
+   "ops": [
+    "Transitivas",
+    "Parciales",
+    "Multivaluadas"
+   ]
+  },
+  {
+   "q": "En Alumno(Mat_alum, Nom_alum, Clave_carr, Nom_carr), Nom_carr provoca una dependencia…",
+   "ops": [
+    "Completa",
+    "Parcial",
+    "Transitiva"
+   ]
+  },
+  {
+   "q": "¿Hasta qué forma normal debe llegar la evidencia de este R.A?",
+   "ops": [
+    "Primera",
+    "Tercera",
+    "Quinta"
+   ]
+  }
+ ]
+}

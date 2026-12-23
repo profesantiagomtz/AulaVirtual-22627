@@ -1,0 +1,70 @@
+{
+ "id": "3.1-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    1
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "La transacción es una unidad de trabajo indivisible."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "ROLLBACK regresa los datos a como estaban al iniciar la transacción."
+  },
+  {
+   "i": 2,
+   "ok": 0,
+   "retro": "Lo confirmado permanece aunque haya fallas."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "Una vez que se libera un bloqueo, ya no se puede pedir otro."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "Con la bitácora se deshacen (UNDO) para no dejar datos a medias."
+  }
+ ]
+}

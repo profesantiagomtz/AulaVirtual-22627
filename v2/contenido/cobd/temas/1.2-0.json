@@ -1,0 +1,5 @@
+{
+ "id": "1.2-0",
+ "tipo": "intro",
+ "html": "<p>En el R.A 1.1 dibujaste el plano general de la base de datos: el diagrama entidad/relación. Ahora toca convertir ese plano en <b>tablas</b>, que es la forma en que MySQL y los demás sistemas gestores relacionales guardan la información.</p>\n<p>Pero no basta con tener tablas: deben estar bien diseñadas. Una tabla mal pensada repite datos, se contradice y hace difícil actualizar la información. Para evitarlo usarás la <b>normalización</b>, un conjunto de reglas que ordena las tablas paso a paso.</p>\n<div class=\"callout\"><b>Al terminar el R.A 1.2 podrás:</b>\n<ul><li>Transformar un diagrama entidad/relación en tablas con claves primarias y foráneas.</li>\n<li>Aplicar las reglas de integridad del modelo relacional.</li>\n<li>Normalizar tablas hasta la tercera forma normal y reconocer las formas normales superiores.</li></ul></div>\n<table class=\"mini\"><tr><th>Duración</th><td>25 horas</td></tr><tr><th>Evidencia</th><td>Estructura lógica normalizada hasta la tercera forma normal</td></tr><tr><th>Ponderación</th><td>20 % de la calificación del módulo</td></tr></table>"
+}

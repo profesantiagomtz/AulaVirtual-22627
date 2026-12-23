@@ -1,0 +1,71 @@
+{
+ "id": "3.1-2",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    2,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 0,
+   "retro": "Concurrencia es acceso simultáneo de varios usuarios o procesos."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "FOR UPDATE reserva la fila para cambiarla; las demás transacciones esperan."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "InnoDB usa REPEATABLE READ si no se indica otro."
+  },
+  {
+   "i": 3,
+   "ok": 0,
+   "retro": "Ninguna puede avanzar; MySQL deshace una de ellas."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "Con 2PL, el resultado equivale a una ejecución en serie."
+  }
+ ]
+}

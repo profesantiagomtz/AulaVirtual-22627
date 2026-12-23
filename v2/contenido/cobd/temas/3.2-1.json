@@ -1,0 +1,146 @@
+{
+ "id": "3.2-1",
+ "tipo": "tema",
+ "secciones": {
+  "inicio": "<p><b>Pregunta detonadora:</b> En un hospital, ¿debería la recepcionista poder leer el diagnóstico de un paciente? ¿Y el médico, ver la nómina de los enfermeros? ¿Qué pasaría si todos entraran con la misma contraseña?</p><p>Coméntalo con tu compañero de al lado durante cinco minutos.</p>",
+  "desarrollo": "<p>Lee los apuntes y crea en MySQL Workbench un usuario y un rol de prueba; después conéctate con ese usuario y comprueba qué te deja hacer. Copia en tu cuaderno la tabla de privilegios y la de cifrado. Analiza los ejemplos prácticos y resuelve los ejercicios del caso de la papelería. El último se hace a mano en tu cuaderno.</p>",
+  "cierre": "<p>Contesta la mini-evaluación. Después escribe en una frase: <i>¿por qué las contraseñas se guardan con hash y no cifradas con una llave?</i></p>",
+  "apuntes": "<h4>Autenticación y autorización</h4>\n<p>El control de acceso responde dos preguntas. La <b>autenticación</b> comprueba quién eres, con una cuenta y una contraseña. La <b>autorización</b> decide qué puedes hacer, según los <b>privilegios</b> de esa cuenta.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 700 210\" role=\"img\" aria-label=\"Control de acceso: primero autenticación y después autorización\"><defs><marker id=\"fl32a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><defs><marker id=\"fl32b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path style=\"fill:#d0453f\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><g class=\"cd\"><circle cx=\"60\" cy=\"70\" r=\"16\"/></g><path class=\"un\" d=\"M32 120 q28 -36 56 0\"/><text class=\"h s\" x=\"60\" y=\"142\">cajero@localhost</text><g class=\"cd\"><rect x=\"140\" y=\"40\" width=\"170\" height=\"64\" rx=\"12\"/></g><text class=\"h b\" x=\"225\" y=\"69\">Autenticación</text><text class=\"h b\" x=\"225\" y=\"89\">¿quién eres?</text><g class=\"cd\"><rect x=\"370\" y=\"40\" width=\"170\" height=\"64\" rx=\"12\"/></g><text class=\"h b\" x=\"455\" y=\"69\">Autorización</text><text class=\"h b\" x=\"455\" y=\"89\">¿qué puedes hacer?</text><g class=\"cy\"><path d=\"M600 40 v60 a40 10 0 0 0 80 0 v-60\"/><ellipse cx=\"640\" cy=\"40\" rx=\"40\" ry=\"10\"/></g><text class=\"h b\" x=\"640\" y=\"82\">datos</text><path class=\"fkarr\" marker-end=\"url(#fl32a)\" d=\"M96 72 L136 72\"/><path class=\"fkarr\" marker-end=\"url(#fl32a)\" d=\"M312 72 L366 72\"/><path class=\"fkarr\" marker-end=\"url(#fl32a)\" d=\"M542 72 L596 72\"/><text class=\"h s\" x=\"340\" y=\"62\">sí</text><text class=\"h s\" x=\"569\" y=\"62\">sí</text><path class=\"fkarr\" marker-end=\"url(#fl32b)\" style=\"stroke:#d0453f\" d=\"M225 106 L225 150\"/><path class=\"fkarr\" marker-end=\"url(#fl32b)\" style=\"stroke:#d0453f\" d=\"M455 106 L455 150\"/><text class=\"h bad\" x=\"225\" y=\"170\">Error 1045: acceso denegado</text><text class=\"h bad\" x=\"455\" y=\"196\">Error 1142: comando denegado</text></svg><figcaption>MySQL revisa dos cosas: que la cuenta y la contraseña sean válidas, y que esa cuenta tenga el privilegio para lo que pide.</figcaption></figure>\n<div class=\"callout\"><b>Principio del mínimo privilegio:</b> Cada usuario recibe solo los permisos que necesita para su trabajo, ni uno más. La cuenta root se usa solo para administrar, nunca en un programa.</div>\n<h4>Usuarios</h4>\n<p>En MySQL una cuenta se escribe <b>'usuario'@'host'</b>: el host indica desde dónde se puede conectar. 'localhost' es la misma computadora, '192.168.1.%' cualquier equipo de esa red y '%' cualquier lugar.</p>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">USER</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span> <span class=\"kw\">IDENTIFIED</span> <span class=\"kw\">BY</span> <span class=\"st\">'Caja#2026'</span>;\n<span class=\"cm\">-- Perfil de la cuenta: la contraseña vence cada 90 días</span>\n<span class=\"cm\">-- y la cuenta se bloquea un día tras 3 intentos fallidos</span>\n<span class=\"kw\">ALTER</span> <span class=\"kw\">USER</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>\n  <span class=\"kw\">PASSWORD</span> <span class=\"kw\">EXPIRE</span> <span class=\"kw\">INTERVAL</span> 90 <span class=\"kw\">DAY</span>\n  FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME 1;\n<span class=\"kw\">SELECT</span> User, Host <span class=\"kw\">FROM</span> mysql.user;\n<span class=\"kw\">DROP</span> <span class=\"kw\">USER</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;</pre>\n<h4>Privilegios</h4>\n<table class=\"mini\"><tr><th>SELECT</th><td>Consultar.</td></tr><tr><th>INSERT / UPDATE / DELETE</th><td>Agregar, modificar o borrar filas.</td></tr>\n<tr><th>CREATE / ALTER / DROP</th><td>Crear, cambiar o eliminar estructuras.</td></tr>\n<tr><th>ALL PRIVILEGES</th><td>Todos los privilegios del nivel indicado.</td></tr>\n<tr><th>GRANT OPTION</th><td>Permite pasar sus privilegios a otros usuarios.</td></tr></table>\n<p>Un privilegio se puede dar en cuatro niveles: <b>global</b> (*.*), <b>base de datos</b> (papeleria.*), <b>tabla</b> (papeleria.Producto) o <b>columna</b>.</p>\n<pre class=\"sql\"><span class=\"kw\">GRANT</span> <span class=\"kw\">SELECT</span>, <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> papeleria.Venta <span class=\"kw\">TO</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;\n<span class=\"kw\">GRANT</span> <span class=\"kw\">SELECT</span> (Nom_prod, Precio) <span class=\"kw\">ON</span> papeleria.Producto <span class=\"kw\">TO</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;\n<span class=\"kw\">REVOKE</span> <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> papeleria.Venta <span class=\"kw\">FROM</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;\n<span class=\"kw\">SHOW</span> <span class=\"kw\">GRANTS</span> <span class=\"kw\">FOR</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;</pre>\n<h4>Roles y perfiles</h4>\n<p>Un <b>rol</b> es un conjunto de privilegios con nombre. En lugar de dar permisos uno por uno a cada empleado, se le dan al rol y el rol se asigna a los usuarios. Si el puesto cambia, se cambia el rol y todos quedan actualizados.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 770 230\" role=\"img\" aria-label=\"Los usuarios reciben roles y los roles agrupan privilegios\"><defs><marker id=\"fl32c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><g class=\"cd\"><rect x=\"20\" y=\"30\" width=\"140\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"90\" y=\"52\">Rosa</text><text class=\"h b\" x=\"90\" y=\"72\">cajera</text><g class=\"cd\"><rect x=\"20\" y=\"100\" width=\"140\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"90\" y=\"122\">Jorge</text><text class=\"h b\" x=\"90\" y=\"142\">cajero</text><g class=\"cd\"><rect x=\"20\" y=\"170\" width=\"140\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"90\" y=\"192\">Elena</text><text class=\"h b\" x=\"90\" y=\"212\">contadora</text><g class=\"bk\"><rect x=\"270\" y=\"50\" width=\"150\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"345\" y=\"81\">rol_ventas</text><g class=\"bk\"><rect x=\"270\" y=\"150\" width=\"150\" height=\"50\" rx=\"12\"/></g><text class=\"h b\" x=\"345\" y=\"181\">rol_consulta</text><path class=\"fkarr\" marker-end=\"url(#fl32c)\" d=\"M162 55 L266 72\"/><path class=\"fkarr\" marker-end=\"url(#fl32c)\" d=\"M162 125 L266 82\"/><path class=\"fkarr\" marker-end=\"url(#fl32c)\" d=\"M162 195 L266 178\"/><g class=\"ic\"><rect x=\"520\" y=\"30\" width=\"230\" height=\"92\" rx=\"8\"/><rect x=\"520\" y=\"140\" width=\"230\" height=\"70\" rx=\"8\"/></g><text class=\"h c l2\" x=\"534\" y=\"58\">SELECT, INSERT ON Venta</text><text class=\"h c l2\" x=\"534\" y=\"82\">SELECT ON Producto</text><text class=\"h c l2\" x=\"534\" y=\"106\">UPDATE (Existencia) ON Producto</text><text class=\"h c l2\" x=\"534\" y=\"168\">SELECT ON papeleria.*</text><text class=\"h c l2\" x=\"534\" y=\"192\">(solo lectura)</text><path class=\"fkarr\" marker-end=\"url(#fl32c)\" d=\"M422 75 L516 75\"/><path class=\"fkarr\" marker-end=\"url(#fl32c)\" d=\"M422 175 L516 175\"/><text class=\"h s\" x=\"90\" y=\"16\">usuarios</text><text class=\"h s\" x=\"345\" y=\"30\">roles</text><text class=\"h s\" x=\"635\" y=\"18\">privilegios</text></svg><figcaption>Los privilegios se dan una vez al rol; cada usuario nuevo solo recibe el rol que le toca.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">ROLE</span> <span class=\"st\">'rol_ventas'</span>, <span class=\"st\">'rol_consulta'</span>;\n<span class=\"kw\">GRANT</span> <span class=\"kw\">SELECT</span>, <span class=\"kw\">INSERT</span> <span class=\"kw\">ON</span> papeleria.Venta <span class=\"kw\">TO</span> <span class=\"st\">'rol_ventas'</span>;\n<span class=\"kw\">GRANT</span> <span class=\"kw\">SELECT</span> <span class=\"kw\">ON</span> papeleria.* <span class=\"kw\">TO</span> <span class=\"st\">'rol_consulta'</span>;\n<span class=\"kw\">GRANT</span> <span class=\"st\">'rol_ventas'</span> <span class=\"kw\">TO</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;\n<span class=\"kw\">SET</span> <span class=\"kw\">DEFAULT</span> <span class=\"kw\">ROLE</span> <span class=\"st\">'rol_ventas'</span> <span class=\"kw\">TO</span> <span class=\"st\">'cajero'</span>@<span class=\"st\">'localhost'</span>;</pre>\n<div class=\"callout\"><b>¿Y los perfiles?</b> En otros SGBD, como Oracle, un perfil limita las contraseñas y los recursos de un grupo de usuarios. En MySQL eso se configura en cada cuenta con ALTER USER: vencimiento de la contraseña, intentos fallidos y límites como MAX_QUERIES_PER_HOUR.</div>\n<p>Recuerda las <b>vistas</b> del R.A 2.2: si das SELECT sobre una vista y no sobre la tabla, el usuario solo ve las columnas de la vista.</p>\n<h4>Cifrado de información</h4>\n<p>El <b>cifrado</b> convierte los datos en un texto ilegible que solo se recupera con una <b>llave</b>. Así, aunque alguien copie la tabla, no puede leer la información sensible.</p>\n<figure class=\"dib\"><svg viewBox=\"0 0 780 196\" role=\"img\" aria-label=\"Cifrado con AES, que se puede descifrar con la llave, y hash con SHA2, que no tiene regreso\"><defs><marker id=\"fl32d\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"fkm\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><defs><marker id=\"fl32e\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path style=\"fill:#d0453f\" d=\"M0 0 L10 5 L0 10 z\"/></marker></defs><g class=\"cd\"><rect x=\"10\" y=\"40\" width=\"170\" height=\"40\" rx=\"6\"/></g><text class=\"h c\" x=\"95\" y=\"65\">4152 3138 0000 1234</text><g class=\"bk\"><rect x=\"300\" y=\"40\" width=\"170\" height=\"40\" rx=\"6\"/></g><text class=\"h c\" x=\"385\" y=\"65\">0x9F3A7C…E21B</text><g class=\"cd\"><rect x=\"590\" y=\"40\" width=\"170\" height=\"40\" rx=\"6\"/></g><text class=\"h c\" x=\"675\" y=\"65\">4152 3138 0000 1234</text><path class=\"fkarr\" marker-end=\"url(#fl32d)\" d=\"M184 60 L296 60\"/><path class=\"fkarr\" marker-end=\"url(#fl32d)\" d=\"M474 60 L586 60\"/><text class=\"h ok2\" x=\"240\" y=\"34\">AES_ENCRYPT</text><text class=\"h ok2\" x=\"530\" y=\"34\">AES_DECRYPT</text><text class=\"h s\" x=\"240\" y=\"98\">+ llave</text><text class=\"h s\" x=\"530\" y=\"98\">+ misma llave</text><text class=\"h s\" x=\"95\" y=\"28\">texto claro</text><text class=\"h s\" x=\"385\" y=\"28\">texto cifrado</text><g class=\"cd\"><rect x=\"10\" y=\"140\" width=\"170\" height=\"40\" rx=\"6\"/></g><text class=\"h c\" x=\"95\" y=\"165\">MiClave123</text><g class=\"bk\"><rect x=\"300\" y=\"140\" width=\"250\" height=\"40\" rx=\"6\"/></g><text class=\"h c\" x=\"425\" y=\"165\">a7f3…0c9e (64 caracteres)</text><path class=\"fkarr\" marker-end=\"url(#fl32d)\" d=\"M184 160 L296 160\"/><text class=\"h ok2\" x=\"240\" y=\"134\">SHA2(…, 256)</text><path class=\"fkarr\" marker-end=\"url(#fl32e)\" style=\"stroke:#d0453f;stroke-dasharray:6 5\" d=\"M556 160 L640 160\"/><text class=\"h bad l\" x=\"648\" y=\"166\">no hay regreso</text></svg><figcaption>AES cifra y descifra con la misma llave. SHA2 genera una huella que no se puede revertir: sirve para comparar contraseñas.</figcaption></figure>\n<pre class=\"sql\"><span class=\"kw\">CREATE</span> <span class=\"kw\">TABLE</span> Cliente (\n  Id_cli <span class=\"kw\">INT</span> <span class=\"kw\">AUTO_INCREMENT</span> <span class=\"kw\">PRIMARY</span> <span class=\"kw\">KEY</span>,\n  Nom_cli <span class=\"kw\">VARCHAR</span>(80) <span class=\"kw\">NOT</span> <span class=\"kw\">NULL</span>,\n  Tarjeta <span class=\"kw\">VARBINARY</span>(64),\n  Pass_hash <span class=\"kw\">CHAR</span>(64)\n);\n<span class=\"kw\">INSERT</span> <span class=\"kw\">INTO</span> Cliente (Nom_cli, Tarjeta, Pass_hash)\n<span class=\"kw\">VALUES</span> (<span class=\"st\">'Ana Torres'</span>, <span class=\"kw\">AES_ENCRYPT</span>(<span class=\"st\">'4152313800001234'</span>, <span class=\"st\">'Llave_secreta'</span>), <span class=\"kw\">SHA2</span>(<span class=\"st\">'MiClave123'</span>, 256));\n<span class=\"cm\">-- Descifrar (solo quien conoce la llave)</span>\n<span class=\"kw\">SELECT</span> Nom_cli, CAST(<span class=\"kw\">AES_DECRYPT</span>(Tarjeta, <span class=\"st\">'Llave_secreta'</span>) <span class=\"kw\">AS</span> <span class=\"kw\">CHAR</span>) <span class=\"kw\">AS</span> Tarjeta <span class=\"kw\">FROM</span> Cliente;\n<span class=\"cm\">-- Comprobar una contraseña: se compara el hash, nunca el texto</span>\n<span class=\"kw\">SELECT</span> Nom_cli <span class=\"kw\">FROM</span> Cliente <span class=\"kw\">WHERE</span> Pass_hash = <span class=\"kw\">SHA2</span>(<span class=\"st\">'MiClave123'</span>, 256);</pre>\n<table class=\"mini\"><tr><th>AES_ENCRYPT / AES_DECRYPT</th><td>Cifrado simétrico: la misma llave cifra y descifra. Para datos que hay que volver a leer, como una tarjeta o una CURP. El resultado es binario: guárdalo en VARBINARY o BLOB.</td></tr>\n<tr><th>SHA2</th><td>Función hash: genera una huella de largo fijo que no se puede revertir. Para contraseñas, que solo se comparan.</td></tr>\n<tr><th>Conexión cifrada</th><td>MySQL 8 cifra con TLS la comunicación entre cliente y servidor. Con REQUIRE SSL en ALTER USER se obliga a una cuenta a usarla.</td></tr></table>\n<div class=\"callout\"><b>Cuida la llave:</b> Si la llave está escrita junto a los datos, el cifrado no sirve. Guárdala aparte y nunca la compartas por mensaje.</div>\n<h4>Cómo configurar el control de acceso paso a paso</h4>\n<ol class=\"flujo\"><li><b>Haz</b> una lista de puestos y de lo que necesita cada uno.</li><li><b>Crea</b> un rol por puesto con CREATE ROLE.</li><li><b>Asigna</b> al rol solo los privilegios necesarios con GRANT.</li><li><b>Crea</b> los usuarios y dales su rol.</li><li><b>Cifra</b> las columnas sensibles y guarda las contraseñas con hash.</li><li><b>Prueba</b> con cada usuario que lo prohibido se rechace.</li></ol>",
+  "ejemplos": [
+   {
+    "titulo": "Banca en línea",
+    "texto": "Tu número de tarjeta viaja y se guarda cifrado; aunque roben la base, sin la llave no pueden leerlo.",
+    "resultado": "Cifrado AES"
+   },
+   {
+    "titulo": "Redes sociales",
+    "texto": "La red social no conoce tu contraseña: guarda su hash y, al entrar, compara el hash de lo que escribes.",
+    "resultado": "Hash SHA2"
+   },
+   {
+    "titulo": "Cadena de tiendas",
+    "texto": "Todos los cajeros tienen el mismo rol; cuando entra un cajero nuevo, solo se le asigna ese rol.",
+    "resultado": "Roles"
+   },
+   {
+    "titulo": "Escuela",
+    "texto": "Un prefecto puede consultar las faltas, pero no cambiar calificaciones: tiene SELECT, pero no UPDATE.",
+    "resultado": "Mínimo privilegio"
+   }
+  ]
+ },
+ "ejercicios": {
+  "intro": "Caso: <i>“En la papelería La Pluma trabajan dos cajeros, un almacenista y una contadora; la dueña administra la base. Además, la tienda empezará a guardar las tarjetas de sus clientes frecuentes para cobrarles más rápido”.</i>",
+  "items": [
+   {
+    "tipo": "selects",
+    "q": "¿Qué privilegio necesita cada persona?",
+    "ops": [
+     "SELECT",
+     "INSERT",
+     "UPDATE",
+     "GRANT OPTION"
+    ],
+    "pts": 3,
+    "filas": [
+     "El cajero registra ventas",
+     "La contadora consulta las ventas del mes",
+     "El almacenista corrige existencias",
+     "La dueña da permisos a otros"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué instrucción usas?",
+    "ops": [
+     "CREATE USER",
+     "GRANT",
+     "REVOKE",
+     "SHOW GRANTS"
+    ],
+    "pts": 3,
+    "filas": [
+     "Crear la cuenta del almacenista",
+     "Darle UPDATE sobre Producto",
+     "Quitarle un permiso que ya no necesita",
+     "Revisar qué permisos tiene"
+    ]
+   },
+   {
+    "tipo": "selects",
+    "q": "¿Qué función usas con cada dato?",
+    "ops": [
+     "AES_ENCRYPT",
+     "AES_DECRYPT",
+     "SHA2"
+    ],
+    "pts": 4,
+    "filas": [
+     "Guardar el número de tarjeta, que después hay que leer para cobrar",
+     "Leer la tarjeta al momento de cobrar",
+     "Guardar la contraseña del cliente en la tienda en línea",
+     "Comprobar que la contraseña que escribió es la correcta"
+    ]
+   },
+   {
+    "tipo": "multi",
+    "q": "¿Qué prácticas son correctas?",
+    "ops": [
+     "Dar a cada usuario solo los privilegios que necesita",
+     "Usar la cuenta root en el programa de la caja",
+     "Agrupar privilegios en roles por puesto",
+     "Crear todas las cuentas con host '%'",
+     "Hacer que las contraseñas venzan periódicamente"
+    ],
+    "pts": 2
+   },
+   {
+    "tipo": "archivo",
+    "q": "Escribe a mano, en tu cuaderno, el script de seguridad de la papelería: dos roles (rol_caja y rol_almacen) con sus privilegios, tres usuarios con su rol, un REVOKE, la tabla Cliente con la tarjeta cifrada con AES y la contraseña con SHA2, y un SELECT que descifre la tarjeta. Después tómale una foto clara a tu cuaderno y súbela aquí.",
+    "pts": 4
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "La autenticación comprueba…",
+   "ops": [
+    "Qué puede hacer el usuario",
+    "Quién es el usuario",
+    "Cuántas tablas hay"
+   ]
+  },
+  {
+   "q": "¿Qué instrucción quita un privilegio?",
+   "ops": [
+    "GRANT",
+    "REVOKE",
+    "DROP USER"
+   ]
+  },
+  {
+   "q": "Un rol es…",
+   "ops": [
+    "Un conjunto de privilegios con nombre",
+    "Una tabla de usuarios",
+    "Un tipo de respaldo"
+   ]
+  },
+  {
+   "q": "¿Qué función conviene para guardar contraseñas?",
+   "ops": [
+    "AES_ENCRYPT",
+    "SHA2",
+    "UPPER"
+   ]
+  },
+  {
+   "q": "El principio del mínimo privilegio dice que…",
+   "ops": [
+    "Todos usan root",
+    "Cada usuario tiene solo los permisos que necesita",
+    "Nadie tiene permisos"
+   ]
+  }
+ ]
+}

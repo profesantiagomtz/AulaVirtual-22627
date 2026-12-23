@@ -1,0 +1,34 @@
+{
+ "id": "2.1-4",
+ "tipo": "actividad",
+ "instrucciones": "<ol class=\"ej\"><li>Usa la base de datos que implementaste en la actividad 1.3.1.</li>\n<li>Escribe un script .sql que inserte al menos diez filas en cada tabla, en el orden correcto.</li>\n<li>Agrega al script dos UPDATE y dos DELETE con WHERE, y comprueba el resultado con SELECT.</li>\n<li>Escribe ocho consultas que resuelvan preguntas reales de tu organización: al menos dos con operadores de comparación o lógicos, dos con funciones de agregado y GROUP BY, y tres con JOIN.</li>\n<li>Crea tres disparadores: uno que valide datos con SIGNAL, uno que guarde una bitácora y uno que actualice otra tabla.</li>\n<li>Prueba cada disparador con una instrucción que lo active y toma captura del resultado.</li>\n<li>Sube tu archivo .sql y un PDF con las capturas, con el botón <b>Subir evidencia</b>.</li></ol>",
+ "rubrica": [
+  {
+   "criterio": "Inserción y actualización",
+   "puntos": 12,
+   "descripcion": "Los INSERT, UPDATE y DELETE se ejecutan sin errores y respetan las claves."
+  },
+  {
+   "criterio": "Consultas",
+   "puntos": 15,
+   "descripcion": "Las consultas usan operadores, funciones de agregado y agrupación correctamente."
+  },
+  {
+   "criterio": "Combinación de tablas",
+   "puntos": 9,
+   "descripcion": "Los JOIN unen las tablas por su clave foránea y dan el resultado esperado."
+  },
+  {
+   "criterio": "Disparadores",
+   "puntos": 18,
+   "descripcion": "Los tres disparadores funcionan y cumplen su regla del negocio."
+  },
+  {
+   "criterio": "Evidencia",
+   "puntos": 6,
+   "descripcion": "El script está ordenado y comentado, y las capturas muestran cada prueba."
+  }
+ ],
+ "nota": "Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.",
+ "editor": null
+}

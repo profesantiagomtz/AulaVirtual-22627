@@ -1,0 +1,69 @@
+{
+ "id": "2.2-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "ok": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "La vista no guarda datos; los lee de las tablas cada vez."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "DROP VIEW elimina la vista sin tocar las tablas."
+  },
+  {
+   "i": 2,
+   "ok": 0,
+   "retro": "La vista siempre lee los datos actuales de la tabla."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "Con funciones de agregado y GROUP BY, MySQL no sabe qué fila cambiar."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "Asegura que los cambios hechos por la vista cumplan su WHERE."
+  }
+ ]
+}

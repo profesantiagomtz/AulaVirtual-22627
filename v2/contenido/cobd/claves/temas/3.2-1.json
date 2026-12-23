@@ -1,0 +1,71 @@
+{
+ "id": "3.2-1",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 1,
+   "retro": "Autenticación: quién eres. Autorización: qué puedes hacer."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "REVOKE … FROM quita privilegios sin borrar la cuenta."
+  },
+  {
+   "i": 2,
+   "ok": 0,
+   "retro": "Se asigna a los usuarios para no dar permisos uno por uno."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "El hash no se puede revertir; solo se compara."
+  },
+  {
+   "i": 4,
+   "ok": 1,
+   "retro": "Menos permisos, menos daño si una cuenta se ve comprometida."
+  }
+ ]
+}

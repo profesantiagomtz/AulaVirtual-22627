@@ -1,0 +1,71 @@
+{
+ "id": "2.2-2",
+ "ejercicios": [
+  {
+   "i": 0,
+   "filas": [
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "i": 1,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 2,
+   "filas": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "i": 3,
+   "ok": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "i": 4,
+   "manual": true
+  }
+ ],
+ "quiz": [
+  {
+   "i": 0,
+   "ok": 0,
+   "retro": "El formulario es la pantalla de entrada de datos."
+  },
+  {
+   "i": 1,
+   "ok": 1,
+   "retro": "DATE_FORMAT(Fecha, '%d/%m/%Y') da formato día/mes/año."
+  },
+  {
+   "i": 2,
+   "ok": 1,
+   "retro": "Los datos se envían por separado y no se ejecutan como código."
+  },
+  {
+   "i": 3,
+   "ok": 1,
+   "retro": "Un reporte solo lee datos: usa SELECT, muchas veces sobre una vista."
+  },
+  {
+   "i": 4,
+   "ok": 0,
+   "retro": "El botón Export de la cuadrícula de resultados ofrece varios formatos."
+  }
+ ]
+}

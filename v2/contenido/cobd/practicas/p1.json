@@ -1,0 +1,49 @@
+{
+ "n": 1,
+ "u": 1,
+ "ra": "1.1",
+ "h": 2,
+ "nombre": "Elaboración del diagrama entidad/relación",
+ "mat": "Editor de diagramas de la plataforma",
+ "req": [
+  "1.1-2"
+ ],
+ "guia": {
+  "editor": true,
+  "objetivo": "Elaborar el diagrama entidad/relación de una organización a partir de sus reglas del negocio, identificando entidades, atributos, claves primarias, relaciones, cardinalidad y atributos foráneos.",
+  "org": "Liga de fútbol del plantel",
+  "reglas": "1. De cada equipo se guarda su clave, su nombre y el color de su uniforme.\n2. De cada jugador se guarda su matrícula, su nombre y su número de playera.\n3. Cada jugador pertenece a un solo equipo, y un equipo tiene muchos jugadores.\n4. De cada entrenador se guarda su clave, su nombre y su teléfono. Cada equipo tiene un solo entrenador, y cada entrenador dirige un solo equipo.\n5. De cada torneo se guarda su clave, su nombre y su fecha de inicio. Un equipo participa en muchos torneos, y en un torneo participan muchos equipos.",
+  "pasos": [
+   "Lee las reglas del negocio y fíjate en los sustantivos: los que tienen datos propios son tus <b>entidades</b>, y esos datos son sus <b>atributos</b>. Escríbelos abajo, uno por renglón, y presiona <b>Revisar</b>.",
+   "Busca en las reglas qué entidades se relacionan entre sí. Arma abajo cada <b>relación</b> y elige su <b>cardinalidad</b>: 1:1, 1:N o N:M. En una 1:N, pon primero la entidad del lado «uno».",
+   "Indica dónde va el <b>atributo foráneo</b> de cada relación. En una 1:N va en la entidad del lado «muchos», con la clave de la otra entidad y terminación 1 (como Clave_carr1 en los apuntes). En una 1:1 va en una de las dos. En una N:M todavía no se pone: se resuelve al pasar a tablas, en el R.A 1.2.",
+   "Ahora dibuja tu modelo en el editor: cada <b>entidad</b> (rectángulo) con sus atributos (elipses), la <b>clave primaria</b> con la elipse rellena, cada <b>relación</b> (rombo) con su cardinalidad escrita dentro y los <b>atributos foráneos</b> con la elipse medio rellena.",
+   "Revisa tu diagrama con la lista de cotejo y presiona <b>Entregar práctica</b>. Al entregar verás tu calificación: si todo te salió bien al primer intento, es 10."
+  ],
+  "entrega": "Tu diagrama entidad/relación, hecho en el editor de esta página.",
+  "cotejo": [],
+  "verificas": [
+   {
+    "paso": 0,
+    "tipo": "entidades",
+    "titulo": "Entidades y atributos",
+    "puntos": 4,
+    "descuento": 1
+   },
+   {
+    "paso": 1,
+    "tipo": "relaciones",
+    "titulo": "Relaciones y cardinalidad",
+    "puntos": 4,
+    "descuento": 1
+   },
+   {
+    "paso": 2,
+    "tipo": "foraneos",
+    "titulo": "Atributos foráneos",
+    "puntos": 2,
+    "descuento": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "id": "cobd",
+ "clave": "COBD-20",
+ "nombre": "Construcción de Bases de Datos",
+ "semestre": "4.º semestre",
+ "carrera": "PT-B en Informática",
+ "programa": "Material didáctico elaborado por el Ing. Santiago Martínez González",
+ "simulador": true,
+ "editorER": [
+  "1.1-3"
+ ],
+ "practicas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "unidades": [
+  {
+   "n": 1,
+   "nombre": "Diseño de bases de datos relacionales",
+   "horas": 60,
+   "ras": [
+    {
+     "code": "1.1",
+     "horas": 15,
+     "nombre": "Elabora el diseño conceptual de la base de datos, a partir de técnicas de recolección de información y el análisis de los requerimientos funcionales del usuario",
+     "incisos": [
+      {
+       "id": "1.1-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Propósito de la unidad y contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "1.1-1",
+       "tipo": "tema",
+       "titulo": "Antecedentes y evolución de las bases de datos",
+       "resumen": "Características, componentes, tipos de SGBD, arquitectura cliente/servidor, bases de datos distribuidas",
+       "letra": "A"
+      },
+      {
+       "id": "1.1-2",
+       "tipo": "tema",
+       "titulo": "Elaboración del modelo entidad/relación",
+       "resumen": "Entidades y atributos, relaciones, representación gráfica, cardinalidad",
+       "letra": "B"
+      },
+      {
+       "id": "1.1-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 1.1.1",
+       "resumen": "Diseña un esquema conceptual de una base de datos para una organización",
+       "pond": 15,
+       "evid": "Esquema conceptual"
+      }
+     ]
+    },
+    {
+     "code": "1.2",
+     "horas": 25,
+     "nombre": "Diseña la estructura lógica de la base de datos, mediante la normalización de los esquemas relacionales",
+     "incisos": [
+      {
+       "id": "1.2-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "1.2-1",
+       "tipo": "tema",
+       "titulo": "Modelo relacional basado en el modelo entidad/relación",
+       "resumen": "Tablas y tuplas, claves primarias y foráneas, reglas de integridad, transformación de entidades y relaciones",
+       "letra": "A"
+      },
+      {
+       "id": "1.2-2",
+       "tipo": "tema",
+       "titulo": "Normalización del modelo relacional",
+       "resumen": "Primera a quinta forma normal y forma normal de Boyce-Codd",
+       "letra": "B"
+      },
+      {
+       "id": "1.2-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 1.2.1",
+       "resumen": "Diseña y normaliza una base de datos relacional",
+       "pond": 20,
+       "evid": "Estructura lógica normalizada hasta la tercera forma normal"
+      }
+     ]
+    },
+    {
+     "code": "1.3",
+     "horas": 20,
+     "nombre": "Desarrolla el diseño físico de la base de datos partiendo del esquema lógico",
+     "incisos": [
+      {
+       "id": "1.3-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "1.3-1",
+       "tipo": "tema",
+       "titulo": "Instalación y configuración del sistema gestor de bases de datos",
+       "resumen": "Instalación del SGBD y entorno de trabajo",
+       "letra": "A"
+      },
+      {
+       "id": "1.3-2",
+       "tipo": "tema",
+       "titulo": "Diseño físico con el Lenguaje de Definición de Datos (DDL)",
+       "resumen": "Crear, editar y eliminar tablas, relación de tablas, herramientas CASE",
+       "letra": "B"
+      },
+      {
+       "id": "1.3-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 1.3.1",
+       "resumen": "Desarrolla e implementa el diseño físico de la base de datos",
+       "pond": 20,
+       "evid": "Estructuras de bases de datos y base de datos implementada en el SGBD"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Gestión y aprovechamiento de la información de las bases de datos",
+   "horas": 40,
+   "ras": [
+    {
+     "code": "2.1",
+     "horas": 25,
+     "nombre": "Estructura la consulta de información, mediante la selección, inserción, eliminación y actualización de datos en el sistema gestor de bases de datos",
+     "incisos": [
+      {
+       "id": "2.1-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Propósito de la unidad y contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "2.1-1",
+       "tipo": "tema",
+       "titulo": "Actualización de información mediante lenguaje SQL",
+       "resumen": "Operaciones de inserción, eliminación y actualización",
+       "letra": "A"
+      },
+      {
+       "id": "2.1-2",
+       "tipo": "tema",
+       "titulo": "Elaboración de consultas mediante lenguaje SQL",
+       "resumen": "Consultas de selección, operadores aritméticos, de comparación y lógicos, combinación de tablas",
+       "letra": "B"
+      },
+      {
+       "id": "2.1-3",
+       "tipo": "tema",
+       "titulo": "Manejo de disparadores de base de datos",
+       "resumen": "Creación, tipos y opciones de uso de disparadores",
+       "letra": "C"
+      },
+      {
+       "id": "2.1-4",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 2.1.1",
+       "resumen": "Realiza consultas y desarrolla disparadores para una base de datos",
+       "pond": 15,
+       "evid": "Procedimientos de consulta y disparadores generados"
+      }
+     ]
+    },
+    {
+     "code": "2.2",
+     "horas": 15,
+     "nombre": "Diseña formularios y reportes, empleando los recursos que ofrece el sistema gestor de bases de datos",
+     "incisos": [
+      {
+       "id": "2.2-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "2.2-1",
+       "tipo": "tema",
+       "titulo": "Elaboración de aplicaciones con vistas",
+       "resumen": "Definición, creación, eliminación y uso de vistas",
+       "letra": "A"
+      },
+      {
+       "id": "2.2-2",
+       "tipo": "tema",
+       "titulo": "Elaboración de formularios y reportes",
+       "resumen": "Selección y formato de datos, creación, eliminación y uso",
+       "letra": "B"
+      },
+      {
+       "id": "2.2-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 2.2.1",
+       "resumen": "Crea vistas, formularios y reportes para una base de datos",
+       "pond": 10,
+       "evid": "Vistas, formulario y programa para generar un reporte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Aseguramiento de la información contenida en la base de datos",
+   "horas": 26,
+   "ras": [
+    {
+     "code": "3.1",
+     "horas": 16,
+     "nombre": "Programa las transacciones en las bases de datos con base en protocolo, que mantenga la integridad de la información",
+     "incisos": [
+      {
+       "id": "3.1-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Propósito de la unidad y contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "3.1-1",
+       "tipo": "tema",
+       "titulo": "Administración de transacciones",
+       "resumen": "Definición, protocolo de bloqueo en dos fases, recuperación mediante transacciones",
+       "letra": "A"
+      },
+      {
+       "id": "3.1-2",
+       "tipo": "tema",
+       "titulo": "Manejo de concurrencia",
+       "resumen": "Definición, técnicas de bloqueo, serializabilidad con bloqueo en dos fases",
+       "letra": "B"
+      },
+      {
+       "id": "3.1-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 3.1.1",
+       "resumen": "Programa y ejecuta transacciones con bloqueo de dos fases y control de concurrencia",
+       "pond": 10,
+       "evid": "Programación y ejecución de transacciones, incluidas concurrentes"
+      }
+     ]
+    },
+    {
+     "code": "3.2",
+     "horas": 10,
+     "nombre": "Configura controles de acceso y cifrado de información utilizando recursos del manejador, que garantice la confidencialidad de los datos",
+     "incisos": [
+      {
+       "id": "3.2-0",
+       "tipo": "intro",
+       "titulo": "Introducción",
+       "resumen": "Contexto del resultado de aprendizaje"
+      },
+      {
+       "id": "3.2-1",
+       "tipo": "tema",
+       "titulo": "Configuración de controles de acceso",
+       "resumen": "Usuarios, roles y perfiles, asignación de privilegios",
+       "letra": "A"
+      },
+      {
+       "id": "3.2-2",
+       "tipo": "tema",
+       "titulo": "Respaldo de datos",
+       "resumen": "Respaldos incrementales y completos, manuales y automatizados",
+       "letra": "B"
+      },
+      {
+       "id": "3.2-3",
+       "tipo": "actividad",
+       "titulo": "Actividad de evaluación 3.2.1",
+       "resumen": "Configura el control de acceso de usuarios y el cifrado de información",
+       "pond": 10,
+       "evid": "Demostración de restricciones de acceso y del cifrado de datos"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

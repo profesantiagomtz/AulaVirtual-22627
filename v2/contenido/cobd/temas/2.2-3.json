@@ -1,0 +1,29 @@
+{
+ "id": "2.2-3",
+ "tipo": "actividad",
+ "instrucciones": "<ol class=\"ej\"><li>Usa la base de datos de tu organización, ya con los datos de la actividad 2.1.1.</li>\n<li>Crea tres vistas: una que una al menos dos tablas, una que oculte columnas confidenciales y una con totales (GROUP BY).</li>\n<li>Diseña un formulario que capture datos en una de tus tablas, con el control adecuado para cada campo y consultas preparadas.</li>\n<li>Crea un programa (o un reporte exportado desde Workbench, si tu docente lo autoriza) que genere un reporte con título, fecha, datos con formato y totales, a partir de una de tus vistas.</li>\n<li>Prueba el formulario capturando tres registros y genera el reporte.</li>\n<li>Sube tu script de vistas, los archivos del formulario y del reporte, y capturas de las pruebas con el botón <b>Subir evidencia</b>.</li></ol>",
+ "rubrica": [
+  {
+   "criterio": "Vistas",
+   "puntos": 18,
+   "descripcion": "Las tres vistas funcionan y cumplen su propósito: unir, proteger y resumir."
+  },
+  {
+   "criterio": "Formulario",
+   "puntos": 18,
+   "descripcion": "Guarda los datos en la base, usa controles adecuados y consultas preparadas."
+  },
+  {
+   "criterio": "Reporte",
+   "puntos": 18,
+   "descripcion": "Presenta título, fecha, datos con formato, orden y totales correctos."
+  },
+  {
+   "criterio": "Evidencia",
+   "puntos": 6,
+   "descripcion": "Los archivos están completos y las capturas muestran cada prueba."
+  }
+ ],
+ "nota": "Si no alcanzas la calificación mínima o quieres mejorarla, podrás entregar una nueva versión en la sesión de recapitulación al final del R.A.",
+ "editor": null
+}
