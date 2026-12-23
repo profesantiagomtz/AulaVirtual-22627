@@ -501,6 +501,13 @@ body.con-impresion{overflow:hidden}
   .cp .apunte tr,.cp .apunte li{break-inside:avoid}
   .cp .apunte table.junto{break-inside:avoid}
   .cp-ejs{break-inside:avoid}
+  /* Título nunca solo al final de la hoja (Profe 22-dic) */
+  .cp .apunte{display:block}
+  .cp .apunte>*+*{margin-top:4px}
+  .cp .apunte>h4+*{margin-top:0}
+  .cp-blq{break-inside:avoid;page-break-inside:avoid}
+  .cp .apunte .callout{break-inside:avoid}
+  .cp .apunte p{orphans:3;widows:3}
 }
 /* Celular: lectura cómoda */
 @media (max-width:640px){
@@ -1357,6 +1364,17 @@ function verApuntes(id){
   el.querySelectorAll(".apunte > figure").forEach(f=>{const cs=[];let p=f.previousElementSibling;while(p&&p.classList.contains("callout")){cs.unshift(p);p=p.previousElementSibling}
     if(!cs.length)return;const w=document.createElement("div");w.className="lado";f.before(w);const col=document.createElement("div");col.className="lado-txt";cs.forEach(c=>col.append(c));w.append(col,f)});
   el.querySelectorAll(".apunte table").forEach(t=>{if(t.rows.length<=5)t.classList.add("junto")});
+  el.hidden=false;
+  /* Subtítulos y frases que terminan en ":" viajan junto con lo que sigue (si es largo, al menos su primer bloque) */
+  const ata=e=>e&&(e.tagName==="H4"||(e.tagName==="P"&&/:\s*$/.test(e.textContent)));
+  el.querySelectorAll(".apunte").forEach(ap=>{let e=ap.firstElementChild;while(e){
+    if(!ata(e)){e=e.nextElementSibling;continue}
+    const w=document.createElement("div");w.className="cp-blq";e.before(w);let cur=e;
+    while(ata(cur)){const n=cur.nextElementSibling;w.append(cur);cur=n}
+    if(cur){if(cur.offsetHeight<360||!/^(UL|OL)$/.test(cur.tagName))w.append(cur);
+      else{const ini=cur.cloneNode(false);[...cur.children].slice(0,2).forEach(li=>ini.append(li));w.append(ini);
+        if(cur.tagName==="OL"){ini.start=cur.start||1;cur.start=(cur.start||1)+ini.children.length}}}
+    e=w.nextElementSibling}});
   el.querySelectorAll("[data-fin]").forEach(f=>f.remove());
   el.hidden=false;document.body.classList.add("con-impresion");el.scrollTop=0;
   const cerrar=()=>{el.hidden=true;el.innerHTML="";document.body.classList.remove("con-impresion")};
