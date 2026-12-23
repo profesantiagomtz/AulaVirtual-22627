@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aula COBD · Entrar</title>
+<title>Aula virtual · Entrar</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d4ea3">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
@@ -19,6 +19,7 @@ h1{font-family:"Patrick Hand",cursive;font-size:2rem;color:var(--accent);font-we
 .tabs button{flex:1;font:inherit;font-weight:600;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
 .tabs button[aria-selected=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 form .btn{width:100%;margin-top:18px}
+.firma{font-family:"Patrick Hand",cursive;font-size:.95rem;color:var(--muted);text-align:right;margin-top:22px;opacity:.75;transform:rotate(-2deg)}
 .link{background:none;border:0;color:var(--accent);font:inherit;font-size:.88rem;cursor:pointer;padding:0;margin-top:12px;text-decoration:underline}
 </style>
 </head>
@@ -26,7 +27,7 @@ form .btn{width:100%;margin-top:18px}
 <main>
   <div class="card">
     <h1>Aula virtual</h1>
-    <p class="sub">Construcción de Bases de Datos · <mark>COBD-20</mark></p>
+    <p class="sub">Tu cuaderno digital: aquí se aprende <mark>haciendo</mark>. ¡Ábrelo y a darle!</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-modo="entrar">Entrar</button>
       <button role="tab" aria-selected="false" data-modo="registro">Crear cuenta</button>
@@ -51,6 +52,7 @@ form .btn{width:100%;margin-top:18px}
       <button class="btn" type="submit">Crear cuenta</button>
     </form>
     <p class="msg" id="msg" role="status"></p>
+    <p class="firma">✎ Hecho a mano por tu profe</p>
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -92,7 +94,7 @@ async function rolActual() {
   if (session) return destino(await rolActual());
   const { data: ciclo } = await sb.from("ciclos").select("clave").eq("activo", true).maybeSingle();
   const { data } = await sb.from("grupos").select("clave").eq("ciclo", ciclo ? ciclo.clave : "").order("clave");
-  if (ciclo) $(".sub").insertAdjacentHTML("beforeend", ` · Ciclo ${ciclo.clave}`);
+  if (ciclo) $(".sub").insertAdjacentHTML("beforeend", `<br><small>Ciclo ${ciclo.clave}</small>`);
   (data || []).forEach(g => $("#r-grupo").add(new Option("Grupo " + g.clave, g.clave)));
 })();
 
