@@ -11,7 +11,7 @@ function hace(t) { const m = Math.round((Date.now() - new Date(t)) / 6e4); if (m
 function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2600); }
 function nomTema(id) {
   const k = id.lastIndexOf("-"), ra = TODOS_RA.find(r => r.code === id.slice(0, k)), i = +id.slice(k + 1);
-  return ra && ra.incisos[i] ? `${ra.code} · ${ra.incisos[i][0]}` : id;
+  const inc = ra && ra.incisos.find(x => x[3] === id); return inc ? `${ra.code} · ${inc[0]}` : id;
 }
 const ICO_ARCH = { img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>' };
 const icoArch = r => `<svg aria-hidden="true" viewBox="0 0 24 24" class="ico">${ICO_ARCH[Visor.tipo(r)] || '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'}</svg>`;
@@ -23,7 +23,7 @@ function csv(nombre, filas) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/csv" })); a.download = nombre; a.click();
 }
 
-let vista = "hoy", D = { tareas: [], programacion: [], grupos: [], alumnos: [], vistos: [], intentos: [], entregas: [], presencia: [], conexiones: [], notas: [], avisos: [], leidos: [], asistencia: [], feed: [], participacion: [] };
+let vista = sessionStorage.getItem("aula2-vista") || "hoy", D = { tareas: [], programacion: [], grupos: [], alumnos: [], vistos: [], intentos: [], entregas: [], presencia: [], conexiones: [], notas: [], avisos: [], leidos: [], asistencia: [], feed: [], participacion: [] };
 let raPart = "";
 let fechaLista = hoyISO(), soloPend = true;
 
@@ -34,6 +34,7 @@ $("#salir").onclick = async () => {
   try { Object.keys(localStorage).filter(k => k.startsWith("aula-cache-docente")).forEach(k => localStorage.removeItem(k)); if (sb) await sb.auth.signOut(); } catch (e) {}
   location.href = "alumno.html";
 };
+sessionStorage.removeItem("aula2-vista"); document.querySelectorAll("[data-vista]").forEach(x => x.setAttribute("aria-selected", x.dataset.vista === vista));
 document.querySelectorAll("[data-vista]").forEach(b => b.onclick = () => {
   vista = b.dataset.vista; document.querySelectorAll("[data-vista]").forEach(x => x.setAttribute("aria-selected", x === b)); pintar();
 });
@@ -117,7 +118,7 @@ function hoy(v, al) {
   const prox = Object.values((D.programacion || []).filter(p => p.limite && gs.includes(p.grupo_id) && p.limite >= hoyF).sort((p, q) => p.limite.localeCompare(q.limite) || claveGrupo(p.grupo_id).localeCompare(claveGrupo(q.grupo_id)))
     .reduce((m, p) => { const k = p.tipo + p.ref + p.limite; (m[k] = m[k] || { ...p, gs: [] }).gs.push(claveGrupo(p.grupo_id)); return m; }, {})).slice(0, 5);
   const nomProg = p => p.tipo === "practica" ? `Práctica ${p.ref} · ${(PRACTICAS.find(x => String(x.n) === p.ref) || {}).nombre || ""}` : `Actividad de evaluación ${p.ref}.1`;
-  const temas = ra.incisos.slice(0, -1).map((inc, i) => ({ nom: inc[0], v: new Set(D.vistos.filter(x => ids.has(x.user_id) && x.tema === `${ra.code}-${i}`).map(x => x.user_id)).size }));
+  const temas = ra.incisos.slice(0, -1).map((inc, i) => ({ nom: inc[0], v: new Set(D.vistos.filter(x => ids.has(x.user_id) && x.tema === inc[3]).map(x => x.user_id)).size }));
   const avR = n ? temas.reduce((s, t) => s + t.v, 0) / (n * (temas.length || 1)) : 0;
   const situ = f => { const r = f.x.filter(c => c[0] === "rojo"); return r.length > 2 ? [...r.slice(0, 1), ["rojo", `y ${r.length - 1} alertas más`]] : r; };
   $("#subt").textContent = `${new Date().toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" })} · R.A ${ra.code} en curso`;
@@ -187,11 +188,11 @@ function pendientes(v, al) {
 
 /* ───────── Calificaciones: alumnos × temas / prácticas / actividades ───────── */
 let tipoCal = "temas", raCal = "";
-const TITULOS = { hoy: "Hoy", pendientes: "Pendientes", alumnos: "Alumnos", vivo: "En vivo", trabajos: "Calificaciones", asistencia: "Asistencia", boleta: "Boleta parcial", contenido: "Contenido y fechas", reportes: "Reporte de situación", entregas: "Historial de entregas", avisos: "Avisos", tareas: "Tareas", grupos: "Grupos y ciclos" };
+const TITULOS = { editor: "Editor de contenido", hoy: "Hoy", pendientes: "Pendientes", alumnos: "Alumnos", vivo: "En vivo", trabajos: "Calificaciones", asistencia: "Asistencia", boleta: "Boleta parcial", contenido: "Contenido y fechas", reportes: "Reporte de situación", entregas: "Historial de entregas", avisos: "Avisos", tareas: "Tareas", grupos: "Grupos y ciclos" };
 function trabajos(v, al) {
   const ras = TODOS_RA.filter(r => !raCal || r.code === raCal);
   let cols;
-  if (tipoCal === "temas") cols = ras.flatMap(r => temasDeRA(r).map(id => ({ id, t: id.replace("-", "·"), sub: r.incisos[+id.split("-")[1]][0], val: a => { const k = calTemaDatos(id, datosDe(a.id)); return k ? { cal: k.cal, det: `${k.ej ? "Ejercicios ✓" : "Sin ejercicios"} · ${k.qz ? "Mini-eval. ✓" : "Sin mini-eval."}` } : null; } })));
+  if (tipoCal === "temas") cols = ras.flatMap(r => temasDeRA(r).map(id => ({ id, t: id.replace("-", "·"), sub: (r.incisos.find(x => x[3] === id) || [id])[0], val: a => { const k = calTemaDatos(id, datosDe(a.id)); return k ? { cal: k.cal, det: `${k.ej ? "Ejercicios ✓" : "Sin ejercicios"} · ${k.qz ? "Mini-eval. ✓" : "Sin mini-eval."}` } : null; } })));
   else if (tipoCal === "practicas") cols = PRACTICAS.filter(p => ras.some(r => r.code === p.ra)).map(p => ({ id: "p" + p.n, t: "P" + p.n, sub: p.nombre, lim: a => limiteDe(a.grupo_id, "practica", p.n), val: a => { const es = de(D.entregas, a.id).filter(e => e.tipo === "practica" && e.ref === String(p.n)); return es.length ? { cal: calMasReciente(es), det: "Entregada " + fecha(es[0].creado) } : null; } }));
   else cols = ras.map(r => ({ id: r.code, t: r.code + ".1", sub: `R.A ${r.code} · vale 60 % del R.A`, lim: a => limiteDe(a.grupo_id, "ra", r.code), val: a => { const es = de(D.entregas, a.id).filter(e => e.tipo === "evidencia" && e.ref === actividadDeRA(r)); return es.length ? { cal: calMasReciente(es), det: "Entregada " + fecha(es[0].creado) } : null; } }));
   const celda = (c, a) => {
@@ -232,7 +233,7 @@ function contenido(v, al) {
     const r = TODOS_RA.find(x => x.code === ra.code), temas = temasDeRA(r), act = actividadDeRA(r);
     return `<div class="card ra"><div class="ra-h"><h3>R.A ${r.code} <span class="det">· ${r.incisos[r.incisos.length - 1][2].pond} % del módulo</span><small>${esc(r.nombre)}</small></h3><div><label>Apertura para el alumno</label>${selEstado("ra", r.code)}</div></div>
     <div class="wrap"><table><thead><tr><th>Tema</th><th class="n">Lo vieron</th><th class="n">Ejercicios</th><th class="n">Mini-eval. 1.er intento</th><th class="n">Reprobaron</th></tr></thead><tbody>${r.incisos.slice(0, -1).map((inc, i) => {
-      const id = `${r.code}-${i}`, vis = new Set(D.vistos.filter(x => ids.has(x.user_id) && x.tema === id).map(x => x.user_id)).size, conEj = temas.includes(id);
+      const id = inc[3], vis = new Set(D.vistos.filter(x => ids.has(x.user_id) && x.tema === id).map(x => x.user_id)).size, conEj = temas.includes(id);
       const ej = new Set(D.entregas.filter(e => ids.has(e.user_id) && e.tipo === "ejercicios" && e.ref === id).map(e => e.user_id)).size;
       const pr = {}; D.intentos.filter(x => ids.has(x.user_id) && x.tema === id).forEach(x => { if (!pr[x.user_id] || x.intento < pr[x.user_id].intento) pr[x.user_id] = x; });
       const qs = Object.values(pr), pq = qs.length ? qs.reduce((s, x) => s + 10 * x.aciertos / x.total, 0) / qs.length : null, rep = qs.filter(x => x.aciertos / x.total < .6).length;
@@ -300,6 +301,7 @@ function pintar() {
   { const ids = new Set(filtrados().map(a => a.id)), np = porCalificar(ids).length, nv = filtrados().filter(a => enLinea(a.id)).length;
     $("#bd-pendientes").textContent = np || ""; $("#bd-vivo").textContent = nv || ""; }
   const v = $("#vista"), al = filtrados();
+  if (vista === "editor") { $("#filtros").hidden = $("#seps").hidden = true; return window.EditorContenido(v); }
   if (vista === "vivo") return vivo(v, al);
   if (vista === "contenido") return contenido(v, al);
   if (vista === "grupos") return grupos(v);

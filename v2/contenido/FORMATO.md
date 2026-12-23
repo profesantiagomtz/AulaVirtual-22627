@@ -32,3 +32,9 @@ contenido/<id>/
 - El texto puede llevar HTML sencillo: `<p> <b> <i> <ul> <ol> <h4> <table class="mini"> <div class="callout"> <figure>`.
 - Ortografía y notación según las decisiones del documento de especificación.
 - `herramientas/convertir-cobd.cjs` generó COBD desde el boceto y comprobó que no se perdiera nada.
+
+## Editar desde el panel
+El docente edita todo en **Panel → Editor de contenido** (temas, ejercicios y mini-evaluación con sus respuestas,
+actividades y rúbricas, tareas, datos de la materia, materia nueva). `js/servicios/contenido.js` guarda los cambios
+(en modo demo, en el navegador) con historial por guardado para poder deshacer, y la vista del alumno lee lo editado.
+«Exportar» entrega un JSON `{materia, archivos:{ruta: contenido}}` con estos mismos archivos, listo para publicarse.

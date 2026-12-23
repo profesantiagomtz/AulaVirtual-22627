@@ -15,6 +15,7 @@ import { vistaEditor } from "./editor-er.js";
 
 const m = await cargarMateria(D.leerContenido);
 const s = { tab: "apuntes", unidad: 1, leyendo: null };
+{ const q = new URLSearchParams(location.search).get("leer"), r = q && m.inciso(q) && m.raDe(q); if (r) { s.unidad = r.u; s.leyendo = q; } } // vista previa desde el editor
 const ctx = () => ({ vistos: new Set(D.progreso().vistos), entregas: D.progreso().entregas, programacion: D.programacion(), revision: CONFIG.modoRevision, tareas: m.tareas });
 const datos = () => D.datosCalificacion(m.tareas);
 

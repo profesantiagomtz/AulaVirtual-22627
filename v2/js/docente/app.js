@@ -4,14 +4,15 @@ import { CONFIG } from "../config.js";
 import { cargarMateria } from "../nucleo/materia.js";
 import { PESO, calTema, boletaDe, reporteDe } from "../nucleo/calificacion.js";
 import { crearNubeDemo } from "../servicios/nube-demo.js";
+import { MATERIA, lector, listaMaterias } from "../servicios/contenido.js";
+import { montarEditor } from "./editor.js";
 
-const base = `contenido/${CONFIG.materia}/`;
-const m = await cargarMateria(r => fetch(base + r).then(x => { if (!x.ok) throw new Error(r); return x.json(); }));
+const m = await cargarMateria(lector(MATERIA));
 
-// Forma que usa el panel: incisos como [título, resumen, {pond, evid}]
-const UNIDADES = m.unidades.map(u => ({ n: u.n, nombre: u.nombre, ras: u.ras.map(r => ({ ...r, u: u.n, incisos: r.incisos.map(i => i.tipo === "actividad" ? [i.titulo, i.resumen, { pond: i.pond, evid: i.evid }] : [i.titulo, i.resumen]) })) }));
+// Forma que usa el panel: incisos como [título, resumen, {pond, evid} | null, id]
+const UNIDADES = m.unidades.map(u => ({ n: u.n, nombre: u.nombre, ras: u.ras.map(r => ({ ...r, u: u.n, incisos: r.incisos.map(i => [i.titulo, i.resumen, i.tipo === "actividad" ? { pond: i.pond, evid: i.evid } : null, i.id]) })) }));
 Object.assign(window, {
-  MATERIA_ID: m.id, MATERIA: m, MATERIAS: [{ id: m.id, nombre: m.nombre }], UNIDADES,
+  MATERIA_ID: m.id, MATERIA: m, MATERIAS: listaMaterias().map(x => x.id === m.id ? { id: m.id, nombre: m.nombre } : x), UNIDADES,
   TODOS_RA: UNIDADES.flatMap(u => u.ras), PRACTICAS: m.practicas, PESO,
   temasDeRA: ra => m.temasDeRA(m.ras.find(r => r.code === ra.code)),
   actividadDeRA: ra => (m.actividadDeRA(m.ras.find(r => r.code === ra.code)) || {}).id,
@@ -30,11 +31,12 @@ window.supabase = { createClient: () => demo ? crearNubeDemo(m) : null };
 if (demo) {
   const b = document.createElement("div");
   b.className = "demo-aviso no-print";
-  b.innerHTML = `Modo demostración: alumnos de ejemplo + el «Alumno de prueba» de este navegador (lo que hagas en la <a href="alumno.html" target="_blank">vista del alumno</a> aparece aquí). <button type="button" id="demoReset">Reiniciar datos de ejemplo</button>`;
+  b.innerHTML = `Modo demostración: alumnos de ejemplo + el «Alumno de prueba» de este navegador (lo que hagas en la <a href="alumno.html?m=${m.id}" target="_blank">vista del alumno</a> aparece aquí). <button type="button" id="demoReset">Reiniciar datos de ejemplo</button>`;
   document.querySelector(".hoja").prepend(b);
-  b.querySelector("#demoReset").onclick = () => { localStorage.removeItem("aula2-nube-demo"); Object.keys(localStorage).filter(k => k.startsWith("aula-cache-docente")).forEach(k => localStorage.removeItem(k)); location.reload(); };
+  b.querySelector("#demoReset").onclick = () => { localStorage.removeItem(`aula2-nube-demo-${m.id}`); Object.keys(localStorage).filter(k => k.startsWith("aula-cache-docente")).forEach(k => localStorage.removeItem(k)); location.reload(); };
 }
 
+window.EditorContenido = montarEditor(m);
 const s = document.createElement("script");
 s.src = "js/docente/panel.js";
 document.body.append(s);

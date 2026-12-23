@@ -55,7 +55,7 @@ export function vistaUnidad(m, s, p, ctx, datos) {
 // Tareas del R.A que van justo después de su tema (las publicadas por el docente; en demostración, las sugeridas)
 function tareasTras(m, ctx, ra, inc) {
   if (inc.tipo !== "tema") return "";
-  const n = ra.incisos.indexOf(inc), nom = letra(inc) + inc.titulo;
+  const n = +inc.id.split("-").pop(), nom = letra(inc) + inc.titulo;
   return ctx.tareas.filter(t => t.ra === ra.code && t.tema === n).map(t => {
     const e = estadoTarea(m, ctx, t), visto = ctx.vistos.has(inc.id);
     if (e.estado !== "abierto") return `<li class="item tarea-item bloq"><div class="row"><span class="status">${ico("lock")}</span><span class="open" style="cursor:default"><span class="t"><span class="lbl"><span class="tag tag-tarea">Tarea</span> ${esc(t.titulo)}</span></span><span class="s">Se abre cuando termines el tema «${esc(nom)}».</span></span></div></li>`;

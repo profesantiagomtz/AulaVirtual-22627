@@ -3,10 +3,10 @@
 import { CONFIG } from "../config.js";
 import { revisarEjercicios, revisarQuiz } from "../nucleo/revisor.js";
 
-const base = `contenido/${CONFIG.materia}/`;
-export const leerContenido = r => fetch(base + r).then(x => { if (!x.ok) throw Error(r); return x.json(); });
+import { MATERIA, lector } from "./contenido.js";
+export const leerContenido = lector(MATERIA);
 
-const KEY = `aula2-${CONFIG.materia}-demo`;
+const KEY = `aula2-${MATERIA}-demo`;
 const vacio = () => ({ vistos: [], leidos: [], ultimo: null, intentos: [], entregas: [], respuestas: {} });
 let st = (() => { try { return { ...vacio(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return vacio(); } })();
 const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };

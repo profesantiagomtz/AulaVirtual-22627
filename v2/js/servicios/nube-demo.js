@@ -2,7 +2,8 @@
 // con un grupo de alumnos de ejemplo. Incluye al "Alumno de prueba" de este navegador: lo que hagas en la
 // vista del alumno aparece aquí, y lo que califiques aquí lo ve el alumno.
 const LOCAL0 = 900000; // ids de las entregas del alumno de este navegador
-const KEY = "aula2-nube-demo", ALUMNO_LOCAL = "aula2-cobd-demo", UID_LOCAL = "demo-alumno";
+let KEY = "aula2-nube-demo", ALUMNO_LOCAL = "aula2-cobd-demo", MAT = "cobd";
+const UID_LOCAL = "demo-alumno";
 
 let azar = 7; const rnd = () => (azar = (azar * 16807) % 2147483647) / 2147483647;
 const NOMBRES = ["Sofía", "Mateo", "Valentina", "Santiago", "Regina", "Diego", "Ximena", "Emiliano", "Camila", "Leonardo", "Renata", "Iker", "Fernanda", "Ángel", "Daniela", "Gael", "Mariana", "Sebastián", "Andrea", "Ian", "Paola", "Kevin", "Itzel", "Jesús"];
@@ -25,7 +26,7 @@ function sembrar(m) {
       const t = m.temas[tema];
       if (t.tipo === "tema") {
         const tot = t.quiz.length, ac = Math.min(tot, Math.round(tot * (0.4 + nivel * 0.6 * rnd() + 0.2)));
-        T.intentos_eval.push({ user_id: id, tema, intento: 1, aciertos: ac, total: tot, creado: dia(10 - j) });
+        if (tot) T.intentos_eval.push({ user_id: id, tema, intento: 1, aciertos: ac, total: tot, creado: dia(10 - j) });
         T.entregas.push({ id: T.entregas.length + 1, user_id: id, tipo: "ejercicios", ref: tema, respuestas: null, puntos: Math.round(t.ejercicios.items.filter(e => e.tipo === "multi" || e.tipo === "selects").reduce((a, e) => a + e.pts, 0) * (0.5 + nivel / 2)), archivo: null, calificacion: null, comentario: null, creado: dia(10 - j) });
       }
       if (t.tipo === "actividad") T.entregas.push({ id: T.entregas.length + 1, user_id: id, tipo: "evidencia", ref: tema, respuestas: { evid: 1 }, puntos: null, archivo: null, calificacion: rnd() < 0.5 ? Math.round((6 + nivel * 4) * 10) / 10 : null, comentario: null, creado: dia(5) });
@@ -49,7 +50,7 @@ function conLocal(T, tabla) {
   if (tabla === "entregas") return [...T[tabla], ...a.entregas.map((e, i) => ({ id: LOCAL0 + i, user_id: UID_LOCAL, tipo: e.tipo, ref: e.ref,
     respuestas: e.diagrama ? { diagrama: e.diagrama, auto: e.auto } : e.esquema || e.evid ? { esquema: e.esquema, evid: e.evid, auto: e.auto } : null,
     puntos: e.puntos ?? null, archivo: (e.archivos || []).map(x => "idb:" + x.clave + "/" + x.nombre).join("\n") || null, calificacion: e.calificacion ?? null, comentario: e.comentario ?? null, creado: e.creado }))];
-  if (tabla === "presencia") return [...T[tabla], { user_id: UID_LOCAL, ultimo: new Date().toISOString(), materia: "cobd", viendo: a.ultimo ? "Leyendo " + a.ultimo.id : "En la plataforma" }];
+  if (tabla === "presencia") return [...T[tabla], { user_id: UID_LOCAL, ultimo: new Date().toISOString(), materia: MAT, viendo: a.ultimo ? "Leyendo " + a.ultimo.id : "En la plataforma" }];
   if (tabla === "conexiones") { const ahora = new Date().toISOString(); return [...T[tabla], { user_id: UID_LOCAL, fecha: ahora.slice(0, 10), primera: ahora, ultima: ahora, minutos: 1 }]; }
   return T[tabla];
 }
@@ -59,6 +60,7 @@ function escribirLocal(id, cambios) { // calificar una entrega del alumno de est
 }
 
 export function crearNubeDemo(m) {
+  MAT = m.id; KEY = `aula2-nube-demo-${m.id}`; ALUMNO_LOCAL = `aula2-${m.id}-demo`;
   let T; try { T = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!T) { T = sembrar(m); }
   const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
   guardar();
