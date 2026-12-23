@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula COBD · Entrar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4ea3">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<style>
+main{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.card{width:100%;max-width:420px;padding:28px 24px;position:relative}
+.card::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:2px;background:var(--margin-line);opacity:.7}
+.card>*{margin-left:14px}
+h1{font-family:"Patrick Hand",cursive;font-size:2rem;color:var(--accent);font-weight:400}
+.sub{color:var(--muted);margin:2px 0 18px 14px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+form .btn{width:100%;margin-top:18px}
+.link{background:none;border:0;color:var(--accent);font:inherit;font-size:.88rem;cursor:pointer;padding:0;margin-top:12px;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>Aula virtual</h1>
+    <p class="sub">Construcción de Bases de Datos · <mark>COBD-20</mark></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-modo="entrar">Entrar</button>
+      <button role="tab" aria-selected="false" data-modo="registro">Crear cuenta</button>
+    </div>
+
+    <form id="f-entrar">
+      <label for="e-correo">Correo</label><input id="e-correo" type="email" autocomplete="email" required>
+      <label for="e-pass">Contraseña</label><input id="e-pass" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar</button>
+      <button class="link" type="button" id="olvide">Olvidé mi contraseña</button>
+    </form>
+
+    <form id="f-registro" hidden>
+      <label for="r-ap">Apellido paterno</label><input id="r-ap" autocomplete="family-name" required>
+      <label for="r-am">Apellido materno</label><input id="r-am">
+      <label for="r-nom">Nombre(s)</label><input id="r-nom" autocomplete="given-name" required>
+      <label for="r-sexo">Soy</label><select id="r-sexo" required><option value="">Elige</option><option value="M">Alumna</option><option value="H">Alumno</option></select>
+      <label for="r-mat">Matrícula</label><input id="r-mat" inputmode="numeric" required>
+      <label for="r-grupo">Grupo</label><select id="r-grupo" required><option value="">Elige tu grupo</option></select>
+      <label for="r-correo">Correo</label><input id="r-correo" type="email" autocomplete="email" required>
+      <label for="r-pass">Contraseña (mínimo 8 caracteres)</label><input id="r-pass" type="password" minlength="8" autocomplete="new-password" required>
+      <button class="btn" type="submit">Crear cuenta</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/cola.js"></script>
+<script>
+const cfg = window.AULA_CONFIG, demo = !cfg.url || !cfg.anonKey;
+const sb = demo ? null : supabase.createClient(cfg.url, cfg.anonKey);
+const $ = s => document.querySelector(s), msg = (t, c = "") => { $("#msg").textContent = t; $("#msg").className = "msg " + c; };
+const destino = rol => location.href = rol === "docente" ? "docente.html" : "aula.html";
+
+document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-modo]").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#f-entrar").hidden = b.dataset.modo !== "entrar"; $("#f-registro").hidden = b.dataset.modo !== "registro"; msg("");
+});
+
+async function rolActual() {
+  const { data } = await sb.from("perfiles").select("rol").single();
+  return data && data.rol;
+}
+
+(async () => {
+  if (demo) { msg("Modo demostración: entra con cualquier dato.", "ok"); ["1","2","3"].forEach(g => $("#r-grupo").add(new Option("Grupo de prueba " + g, g))); return; }
+  sb.auth.onAuthStateChange(async ev => {
+    if (ev !== "PASSWORD_RECOVERY") return;
+    const nueva = prompt("Escribe tu nueva contraseña (mínimo 8 caracteres):");
+    if (!nueva || nueva.length < 8) return msg("La contraseña debe tener al menos 8 caracteres. Vuelve a abrir el enlace del correo.", "err");
+    const { error } = await sb.auth.updateUser({ password: nueva });
+    if (error) return msg("No se pudo cambiar la contraseña.", "err");
+    destino(await rolActual());
+  });
+  if (/type=recovery/.test(location.hash)) return;
+  if (!navigator.onLine) { // sin internet: entra con lo guardado en este equipo
+    if (Object.keys(localStorage).some(k => k.startsWith("aula-cache-docente"))) return destino("docente");
+    if (Object.keys(localStorage).some(k => k.startsWith("aula-cache-alumno"))) return destino("alumno");
+    return msg("Sin internet. Para entrar la primera vez necesitas conexión.", "err");
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) return destino(await rolActual());
+  const { data: ciclo } = await sb.from("ciclos").select("clave").eq("activo", true).maybeSingle();
+  const { data } = await sb.from("grupos").select("clave").eq("ciclo", ciclo ? ciclo.clave : "").order("clave");
+  if (ciclo) $(".sub").insertAdjacentHTML("beforeend", ` · Ciclo ${ciclo.clave}`);
+  (data || []).forEach(g => $("#r-grupo").add(new Option("Grupo " + g.clave, g.clave)));
+})();
+
+$("#f-entrar").onsubmit = async e => {
+  e.preventDefault();
+  if (demo) return destino("alumno");
+  msg("Entrando…");
+  const { error } = await sb.auth.signInWithPassword({ email: $("#e-correo").value.trim(), password: $("#e-pass").value });
+  if (error) return msg(error.message.includes("confirmed") ? "Primero confirma tu correo con el enlace que te enviamos." : "Correo o contraseña incorrectos.", "err");
+  destino(await rolActual());
+};
+
+$("#f-registro").onsubmit = async e => {
+  e.preventDefault();
+  if (demo) return destino("alumno");
+  msg("Creando tu cuenta…");
+  const { data, error } = await sb.auth.signUp({
+    email: $("#r-correo").value.trim(), password: $("#r-pass").value,
+    options: { emailRedirectTo: location.href.replace(/[^/]*$/, "aula.html"),
+      data: { ap_paterno: $("#r-ap").value.trim(), ap_materno: $("#r-am").value.trim(), nombres: $("#r-nom").value.trim(), sexo: $("#r-sexo").value, matricula: $("#r-mat").value.trim(), grupo: $("#r-grupo").value } }
+  });
+  if (error) return msg(error.message.includes("registered") ? "Ese correo ya tiene cuenta. Usa Entrar." : "No se pudo crear la cuenta: " + error.message, "err");
+  if (data.session) return destino("alumno");
+  msg("Listo. Revisa tu correo y abre el enlace para confirmar tu cuenta.", "ok");
+};
+
+$("#olvide").onclick = async () => {
+  const correo = $("#e-correo").value.trim();
+  if (!correo) return msg("Escribe tu correo arriba y vuelve a presionar.", "err");
+  if (demo) return msg("En modo demostración no se envían correos.", "ok");
+  await sb.auth.resetPasswordForEmail(correo, { redirectTo: location.href.replace(/[^/]*$/, "index.html") });
+  msg("Te enviamos un correo para cambiar tu contraseña.", "ok");
+};
+</script>
+</body>
+</html>
