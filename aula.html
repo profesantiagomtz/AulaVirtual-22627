@@ -508,7 +508,10 @@ body.con-impresion{overflow:hidden}
   .cp-blq{break-inside:avoid;page-break-inside:avoid}
   .cp .apunte .callout{break-inside:avoid}
   .cp .apunte p{orphans:3;widows:3}
+  .cp-pie{position:fixed;left:20mm;right:11mm;bottom:3mm;margin:0;padding-top:1mm;border-top:1px solid #9db6dc;background:transparent}
 }
+.cp-pie{margin-top:8mm;padding-top:2px;border-top:1px solid #9db6dc;font-size:12px;line-height:1.4;color:#5a6b8c;text-align:right;font-family:"Patrick Hand",cursive}
+.cp-pie::before{content:"✎ ";color:#e48a8a}
 /* Celular: lectura cómoda */
 @media (max-width:640px){
   .secnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:8px 4px;gap:6px;-webkit-overflow-scrolling:touch}
@@ -1358,6 +1361,7 @@ function verApuntes(id){
       <header class="cp-enc"><span>Construcción de bases de datos · Unidad ${u.n} · R.A ${code}</span><span>${alumno}</span></header>
       <h2 class="cp-t">${i+1}. ${letra(i,ra.incisos.length)}${nom}</h2>
       ${cuerpo}
+      <footer class="cp-pie">Apuntes elaborados por el Ing. Santiago Martínez González</footer>
     </article>`;
   el.querySelectorAll("figure.dib,figure.fig").forEach(f=>{f.classList.remove("pre");f.classList.add("in")});
   el.querySelectorAll("details").forEach(d=>d.open=true);
