@@ -952,6 +952,26 @@ figure.er figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align
 
 .sim-nota{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 body.sim-on .tabs{position:static}
+
+/* --- R.A decorados estilo cuaderno --- */
+.unit-head.deco h2 .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--uc) 28%,#fff6b8) 58%,color-mix(in srgb,var(--uc) 28%,#fff6b8) 92%,transparent 92%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.unit-head.deco .u{color:var(--uc);font-weight:600}
+.ra.deco{position:relative;overflow:visible;border-top:4px solid var(--uc);margin-top:14px}
+.ra.deco .tape{position:absolute;top:-13px;left:50%;width:92px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--uc) 35%,transparent) 0 6px,color-mix(in srgb,var(--uc) 18%,transparent) 6px 12px);opacity:.85;border-radius:2px;box-shadow:0 1px 2px rgb(0 0 0/.08);pointer-events:none}
+.ra.deco .ra-head{background:linear-gradient(var(--us),color-mix(in srgb,var(--us) 40%,#fff));border-bottom:1.5px dashed color-mix(in srgb,var(--uc) 45%,transparent);border-radius:var(--r) var(--r) 0 0;padding:18px 20px 14px;justify-content:flex-start;flex-wrap:nowrap}
+.ra.deco .ra-head-t{flex:1;gap:4px}
+.ra.deco .ra-code{color:var(--uc);display:flex;align-items:center;gap:8px;font-size:13px}
+.ra-chip{background:var(--uc);color:#fff;font-weight:700;padding:2px 9px;border-radius:999px;transform:rotate(-2deg);display:inline-block;box-shadow:1px 1px 0 rgb(0 0 0/.15)}
+.ra.deco .ra-head h3{font-family:"Patrick Hand",cursive;font-size:21px;font-weight:400;line-height:1.25;color:var(--fg)}
+.ra.deco .ra-head h3 .ul{background-image:linear-gradient(var(--uc),var(--uc));background-size:100% 2px;background-position:0 96%;background-repeat:no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ra.deco .ra-prog{font-family:"Patrick Hand",cursive;font-size:16px;color:var(--uc)}
+.sticker{flex:none;display:grid;place-items:center;width:62px;height:62px;background:#fff;border-radius:16px;box-shadow:0 2px 6px rgb(26 34 51/.18);transform:rotate(var(--rot,-6deg));transition:transform .25s var(--ease);margin-right:6px}
+.ra.deco:hover .sticker{transform:rotate(0deg) scale(1.08)}
+.ra.deco .item .status{border-color:color-mix(in srgb,var(--uc) 55%,#c4ccd8)}
+.ra.deco .item.done .status{background:var(--uc);border-color:var(--uc)}
+.ra.deco .item .n{color:var(--uc)}
+@media (max-width:560px){.sticker{width:46px;height:46px;border-radius:12px}.sticker svg{width:34px;height:34px}.ra.deco .ra-head{padding:16px 14px 12px;gap:10px}.ra.deco .ra-head h3{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.sticker{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1072,9 +1092,8 @@ function pintarSide(){
   const side=$("#side");
   if(tab==="simulador"||tab==="boleta"||tab==="avisos"){side.hidden=true;$("#body").classList.add("full");return}
   side.hidden=false;$("#body").classList.remove("full");
-  const COL=[["#1d4ea3","#e6eefb"],["#1f7a45","#e3f4ea"],["#c2410c","#fdebdd"],["#7c3aed","#efe7fd"],["#be185d","#fce4ef"],["#0e7490","#dff3f7"]];
   side.innerHTML=`<h2>Unidades <small>toca una para abrirla</small></h2>`+UNIDADES.map((u,ix)=>{
-    const t=totalIncisos(u), v=vistosEn(u), [uc,us]=COL[ix%COL.length];
+    const t=totalIncisos(u), v=vistosEn(u), [uc,us]=colU(u.n);
     return `<button class="unit-btn" style="--uc:${uc};--us:${us}" data-u="${u.n}" aria-current="${u.n===unidad}">
       <span class="unit-top"><b><span class="unit-n">${u.n}</span>Unidad ${u.n}${u.n===st.u?'<span class="unit-dot" title="Aquí te quedaste"></span>':""}</b><span class="num">${v}/${t} · ${u.horas} h</span></span>
       <span class="unit-name">${u.nombre}</span>
@@ -1082,14 +1101,35 @@ function pintarSide(){
   side.querySelectorAll(".unit-btn").forEach(b=>b.onclick=()=>{unidad=+b.dataset.u;abierto=null;render()});
 }
 
+
+/* Colores por unidad y "stickers" del cuaderno (genéricos: sirven para cualquier materia) */
+const COL=[["#1d4ea3","#e6eefb"],["#1f7a45","#e3f4ea"],["#c2410c","#fdebdd"],["#7c3aed","#efe7fd"],["#be185d","#fce4ef"],["#0e7490","#dff3f7"]];
+const colU=n=>{const ix=Math.max(0,UNIDADES.findIndex(x=>x.n===n));return COL[ix%COL.length]};
+const L='fill="none" stroke="#1a2233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const STICKERS={
+ db:`<ellipse cx="24" cy="12" rx="13" ry="5" fill="#bfe3ff"/><path d="M11 12v22c0 3 6 5 13 5s13-2 13-5V12" fill="#bfe3ff"/><ellipse cx="24" cy="12" rx="13" ry="5" ${L}/><path d="M11 12v22c0 3 6 5 13 5s13-2 13-5V12M11 23c0 3 6 5 13 5s13-2 13-5" ${L}/>`,
+ diagrama:`<rect x="5" y="8" width="15" height="10" rx="2" fill="#ffe08a"/><rect x="28" y="30" width="15" height="10" rx="2" fill="#c9f2d3"/><path d="M24 17l6 6-6 6-6-6z" fill="#ffc7d9"/><rect x="5" y="8" width="15" height="10" rx="2" ${L}/><rect x="28" y="30" width="15" height="10" rx="2" ${L}/><path d="M24 17l6 6-6 6-6-6zM20 13h4v4M30 23h5v7" ${L}/>`,
+ lupa:`<circle cx="20" cy="20" r="11" fill="#d7ecff"/><circle cx="20" cy="20" r="11" ${L}/><path d="M28 28l11 11M15 17a6 6 0 0 1 6-4" ${L}/>`,
+ foco:`<path d="M24 6a12 12 0 0 0-7 22v5h14v-5A12 12 0 0 0 24 6z" fill="#fff2a8"/><path d="M24 6a12 12 0 0 0-7 22v5h14v-5A12 12 0 0 0 24 6zM18 38h12M20 42h8M5 14l4 2M43 14l-4 2M24 1v2" ${L}/>`,
+ llave:`<circle cx="15" cy="24" r="8" fill="#ffd9a8"/><circle cx="15" cy="24" r="8" ${L}/><path d="M23 24h20M37 24v6M42 24v4" ${L}/><circle cx="15" cy="24" r="2.5" fill="#1a2233"/>`,
+ escudo:`<path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z" fill="#c9f2d3"/><path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z" ${L}/><path d="M17 24l5 5 9-10" ${L}/>`,
+ cohete:`<path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4z" fill="#ffd0e0"/><path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4zM18 30l-6 6 7-1M30 30l6 6-7-1M21 38l3 6 3-6" ${L}/><circle cx="24" cy="17" r="3.5" fill="#bfe3ff" stroke="#1a2233" stroke-width="2"/>`,
+ estrella:`<path d="M24 5l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L24 33.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#ffe08a"/><path d="M24 5l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L24 33.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" ${L}/>`,
+ engrane:`<circle cx="24" cy="24" r="12" fill="#e4dcff"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" ${L}/><circle cx="24" cy="24" r="12" ${L}/><circle cx="24" cy="24" r="4" ${L}/>`
+};
+const ORDEN_STK=["diagrama","db","llave","lupa","engrane","escudo","foco","cohete","estrella"];
+function stickerRA(ra,ix){const k=(ra.sticker&&STICKERS[ra.sticker])?ra.sticker:ORDEN_STK[ix%ORDEN_STK.length];
+  const rot=[-8,6,-4,9,-10,5][ix%6];
+  return `<span class="sticker" aria-hidden="true" style="--rot:${rot}deg"><svg viewBox="0 0 48 48" width="46" height="46">${STICKERS[k]}</svg></span>`}
 function vistaApuntes(){
   const u=UNIDADES.find(x=>x.n===unidad);
-  return `<div class="unit-head"><span class="u">Unidad ${u.n} · ${u.horas} horas</span><h2>${u.nombre}</h2></div>`+
-  u.ras.map(ra=>{
+  const [uc,us]=colU(u.n); let raIx=UNIDADES.flatMap(x=>x.ras).indexOf(u.ras[0]);
+  return `<div class="unit-head deco" style="--uc:${uc};--us:${us}"><span class="u">Unidad ${u.n} · ${u.horas} horas</span><h2><span class="hl">${u.nombre}</span></h2></div>`+
+  u.ras.map(ra=>{const ix=raIx++, tape=`<span class="tape" aria-hidden="true"></span>`;
     const total=ra.incisos.length, v=ra.incisos.filter((_,i)=>st.visto.includes(`${ra.code}-${i}`)).length, est=ESTADO("ra",ra.code);
-    if(est==="cerrado")return `<section class="ra"><div class="ra-head"><div class="ra-head-t"><span class="ra-code">R.A ${ra.code} · ${ra.horas} horas</span><h3>${ra.nombre}</h3></div><span class="ra-prog">${ico("lock")} Cerrado</span></div><p style="margin:10px 16px 14px;color:var(--muted)">Tu docente aún no abre este resultado de aprendizaje.</p></section>`;
-    return `<section class="ra"><div class="ra-head"><div class="ra-head-t"><span class="ra-code">R.A ${ra.code} · ${ra.horas} horas</span><h3>${ra.nombre}</h3></div>
-     <span class="ra-prog num">${v} de ${total} vistos</span></div>
+    if(est==="cerrado")return `<section class="ra deco" style="--uc:${uc};--us:${us}">${tape}<div class="ra-head"><div class="ra-head-t"><span class="ra-code">R.A ${ra.code} · ${ra.horas} horas</span><h3>${ra.nombre}</h3></div><span class="ra-prog">${ico("lock")} Cerrado</span></div><p style="margin:10px 16px 14px;color:var(--muted)">Tu docente aún no abre este resultado de aprendizaje.</p></section>`;
+    return `<section class="ra deco" style="--uc:${uc};--us:${us}">${tape}<div class="ra-head">${stickerRA(ra,ix)}<div class="ra-head-t"><span class="ra-code"><span class="ra-chip">R.A ${ra.code}</span> ${ra.horas} horas</span><h3><span class="ul">${ra.nombre}</span></h3>
+     <span class="ra-prog num">${v===total?"★ ¡Completo! ":""}${v} de ${total} vistos</span></div></div>
      <ol class="items">${ra.incisos.map(([nom,sub,ev],i)=>{
        if(ev&&est==="apuntes")return `<li class="item"><div class="row"><span class="status">${ico("lock")}</span><span class="open" style="cursor:default"><span class="t"><span class="n num">${i+1}.</span><span class="lbl">${nom}</span></span><span class="s">Tu docente la abrirá más adelante.</span></span></div></li>`;
        const id=`${ra.code}-${i}`, cur=st.ra===ra.code&&st.i===i, done=st.visto.includes(id), open=false;
