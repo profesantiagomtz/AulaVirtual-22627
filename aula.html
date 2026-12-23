@@ -1267,7 +1267,7 @@ function partesTarea(txt,esc){
   return `<div class="tarea-box">
     <div class="tb"><h4>${ico("book")}Qué tienes que hacer</h4>${pasos.length>1?`<ol>${pasos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p>${esc(pasos[0]||"")}</p>`}</div>
     ${sube?`<div class="tb tb-sube"><h4>${ico("down")}Qué vas a subir</h4><p>${esc(sube.charAt(0).toUpperCase()+sube.slice(1))}</p></div>`:""}
-    ${crits.length?`<div class="tb tb-cal"><h4>${ico("check")}Cómo se califica <small>(sobre 10)</small></h4><ul>${crits.map(([c,p])=>`<li><span>${esc(c)}</span>${p?`<b class="num">${p} pts</b>`:""}</li>`).join("")}</ul></div>`:""}
+    ${crits.length?`<div class="tb tb-cal"><h4>${ico("check")}Cómo se califica <small>(sobre 10)</small></h4><ul>${crits.map(([c,p])=>`<li><span>${esc(c)}</span>${p?`<b class="num">${p} ${p==="1"?"pt":"pts"}</b>`:""}</li>`).join("")}</ul></div>`:""}
   </div>`}
 function vistaTareas(){
   const N=window.Nube||{datos:{tareas:[],entregas:[]}}, defs=N.datos.tareas||[];
@@ -1284,8 +1284,8 @@ function vistaTareas(){
         return `<li class="item${hecho?" done":""}"><div class="row tarea-row">
           <span class="status" title="${hecho?"Entregada":"Pendiente"}">${hecho?ico("check"):""}</span>
           <div class="open" style="cursor:default"><span class="t"><span class="lbl">${esc(t.titulo)}</span></span>
-            ${t.instrucciones?partesTarea(t.instrucciones,esc):""}
             <span class="s">${tagLimite(t.limite,hecho)}${hecho?`<span class="tag ${cal!=null?"tag-cal":""} num">${cal!=null?"Calificación "+(+cal).toFixed(1):"Entregada · tu docente la revisará"}</span>`:""}${es.length>1?`<span class="tag">${es.length} versiones</span>`:""}</span>
+            ${t.instrucciones?partesTarea(t.instrucciones,esc):""}
             ${ult&&ult.comentario?`<span class="s tarea-com"><b>Comentario:</b> ${esc(ult.comentario)}</span>`:""}
           </div>
           <button class="btn ${hecho?"btn-ghost":"btn-primary"} sm" data-tarea="${t.id}">${ico("down")}${hecho?"Subir otra versión":"Subir tarea"}</button>
