@@ -991,7 +991,7 @@ body.sim-on .tabs{position:static}
 .apunte :where(p, li, .callout){text-align:justify}
 .apunte ol.flujo li{text-align:left;hyphens:manual}
 .apunte table.mini td,.apunte table.mini td *{text-align:left;hyphens:manual}
-.ra.deco .ra-head h3{text-align:justify;text-wrap:pretty;hyphens:manual}
+.ra.deco .ra-head h3{text-align:left;text-wrap:balance;hyphens:manual}
 .ra.deco .ra-head h3 .ul{background-size:100% 2px}
 .unit-name{text-wrap:balance}
 .lector .sub,.lector .lead{text-align:justify;text-wrap:pretty}
@@ -1006,6 +1006,23 @@ body.sim-on .tabs{position:static}
 .tarea-ins{white-space:pre-wrap;color:var(--fg)!important;margin:4px 0}
 .tarea-com{background:var(--hl);border-radius:6px;padding:4px 8px;margin-top:6px;color:var(--fg)!important}
 @media (max-width:560px){.tarea-row{flex-wrap:wrap}.tarea-row .btn.sm{width:100%;justify-content:center}}
+
+.tarea-box{display:grid;gap:10px;margin:10px 0 6px;font-size:14.5px;line-height:1.5;color:var(--fg)}
+.tarea-box .tb{background:#fff;border:1px solid var(--line);border-left:4px solid var(--uc,var(--accent));border-radius:8px;padding:10px 14px}
+.tarea-box h4{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--uc,var(--accent))}
+.tarea-box h4 small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+.tarea-box h4 .i{width:15px;height:15px}
+.tarea-box p{margin:0}
+.tarea-box ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.tarea-box .tb-sube{background:var(--hl);border-left-color:#c9a400}
+.tarea-box .tb-sube h4{color:#7a5600}
+.tarea-box .tb-cal ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tarea-box .tb-cal li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:3px 0;text-align:left!important}
+.tarea-box .tb-cal li:last-child{border-bottom:0}
+.tarea-box .tb-cal b{white-space:nowrap;color:var(--uc,var(--accent))}
+.tarea-row .open{gap:2px}
+.tarea-row .open .lbl{font-size:16px}
+.ra.deco .ra-head h3{text-align:left!important;text-wrap:balance}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1240,6 +1257,18 @@ function vistaAvisos(){
 
 /* ===== Tareas: las publica el docente por R.A, el alumno sube fotos o archivos (valen 20 % del R.A) ===== */
 const tareasPend=()=>{const N=window.Nube;if(!N)return 0;return (N.datos.tareas||[]).filter(t=>!N.datos.entregas.some(e=>e.tipo==="tarea"&&e.ref===String(t.id))).length};
+function partesTarea(txt,esc){
+  /* El texto de la tarea se separa en: pasos (qué hacer), "Sube:" (qué entregar) y "Se califica sobre 10:" (criterios con puntos) */
+  let cuerpo=String(txt), sube="", crit="";
+  const mC=cuerpo.match(/\n?Se califica sobre 10:\s*([\s\S]*)$/);if(mC){crit=mC[1].trim();cuerpo=cuerpo.slice(0,mC.index)}
+  const mS=cuerpo.match(/\n?Sube:\s*([\s\S]*)$/);if(mS){sube=mS[1].trim();cuerpo=cuerpo.slice(0,mS.index)}
+  const pasos=cuerpo.trim().split(/\n+|(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x=>x.trim()).filter(Boolean);
+  const crits=crit?crit.replace(/\.$/,"").split(/;\s*/).map(c=>{const m=c.match(/^(.*)\((\d+(?:\.\d+)?)\)\s*$/);return m?[m[1].trim(),m[2]]:[c,""]}):[];
+  return `<div class="tarea-box">
+    <div class="tb"><h4>${ico("book")}Qué tienes que hacer</h4>${pasos.length>1?`<ol>${pasos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p>${esc(pasos[0]||"")}</p>`}</div>
+    ${sube?`<div class="tb tb-sube"><h4>${ico("down")}Qué vas a subir</h4><p>${esc(sube.charAt(0).toUpperCase()+sube.slice(1))}</p></div>`:""}
+    ${crits.length?`<div class="tb tb-cal"><h4>${ico("check")}Cómo se califica <small>(sobre 10)</small></h4><ul>${crits.map(([c,p])=>`<li><span>${esc(c)}</span>${p?`<b class="num">${p} pts</b>`:""}</li>`).join("")}</ul></div>`:""}
+  </div>`}
 function vistaTareas(){
   const N=window.Nube||{datos:{tareas:[],entregas:[]}}, defs=N.datos.tareas||[];
   const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1255,7 +1284,7 @@ function vistaTareas(){
         return `<li class="item${hecho?" done":""}"><div class="row tarea-row">
           <span class="status" title="${hecho?"Entregada":"Pendiente"}">${hecho?ico("check"):""}</span>
           <div class="open" style="cursor:default"><span class="t"><span class="lbl">${esc(t.titulo)}</span></span>
-            ${t.instrucciones?`<span class="s tarea-ins">${esc(t.instrucciones)}</span>`:""}
+            ${t.instrucciones?partesTarea(t.instrucciones,esc):""}
             <span class="s">${tagLimite(t.limite,hecho)}${hecho?`<span class="tag ${cal!=null?"tag-cal":""} num">${cal!=null?"Calificación "+(+cal).toFixed(1):"Entregada · tu docente la revisará"}</span>`:""}${es.length>1?`<span class="tag">${es.length} versiones</span>`:""}</span>
             ${ult&&ult.comentario?`<span class="s tarea-com"><b>Comentario:</b> ${esc(ult.comentario)}</span>`:""}
           </div>
@@ -2098,7 +2127,7 @@ if(window.Nube&&Nube.noLeidos())setTimeout(()=>toast(`Tienes ${Nube.noLeidos()} 
 
 <script>
 /* Justificado solo donde la línea es ancha; en columnas angostas se alinea a la izquierda para evitar huecos */
-(function(){const SEL=".main p,.main li,.lector p,.lector li,.ra-head h3";let t;
+(function(){const SEL=".main p,.main li,.lector p,.lector li";let t;
  function ajustar(){document.querySelectorAll(SEL).forEach(e=>{const w=e.clientWidth;if(w)e.classList.toggle("angosto",w<430)})}
  function pronto(){clearTimeout(t);t=setTimeout(ajustar,60)}
  new MutationObserver(pronto).observe(document.body,{childList:true,subtree:true});addEventListener("resize",pronto);addEventListener("load",ajustar)})();

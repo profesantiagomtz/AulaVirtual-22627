@@ -157,7 +157,7 @@
       pintarPerfil({ nombre: "Alumno de prueba", grupo: "000", matricula: "demo" });
       N.avisos = [{ id: 1, titulo: "Bienvenidos a la plataforma", texto: "Aquí verás los avisos de tu docente.", creado: new Date().toISOString() }];
       const en7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
-      N.datos.tareas = [{ id: 1, ra: "1.1", titulo: "Ejemplo: investiga tres SGBD", instrucciones: "Busca tres sistemas gestores de bases de datos (uno libre, uno comercial y uno NoSQL). Escribe en tu cuaderno para qué sirve cada uno y toma foto de tu página.", limite: en7, creado: new Date().toISOString() }];
+      N.datos.tareas = (typeof TAREAS_SUGERIDAS !== "undefined" ? TAREAS_SUGERIDAS : []).filter(t => t.ra === "1.1" || t.ra === "1.2").map((t, i) => ({ id: i + 1, ra: t.ra, titulo: t.titulo, instrucciones: t.instrucciones, limite: en7, creado: new Date().toISOString() }));
       botonSalir("Salir", () => { localStorage.removeItem(KEY); location.href = "index.html"; });
       arrancar(); return;
     }
