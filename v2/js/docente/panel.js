@@ -360,6 +360,24 @@ function avanceLista(v, al) {
 }
 function primeros(id) { const m = {}; de(D.intentos, id).forEach(i => { if (!m[i.tema] || i.intento < m[i.tema].intento) m[i.tema] = i; }); return Object.values(m); }
 
+// Hoja formal para imprimir (una sola hoja carta hasta 35 alumnos)
+function hojaAsistencia(al, est) {
+  const n = e => al.filter(a => est(a.id) === e).length, g = $("#grupo").value;
+  const f = new Date(fechaLista + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const filas = al.map((a, i) => `<tr><td class="c">${i + 1}</td><td class="c">${esc(a.matricula || "")}</td><td>${esc(a.ap_paterno)}</td><td>${esc(a.ap_materno)}</td><td>${esc(a.nombres)}</td><td class="c b">${est(a.id) || ""}</td><td></td></tr>`).join("");
+  const vacias = Array.from({ length: Math.max(0, Math.min(35, al.length + 2) - al.length) }, (_, k) => `<tr><td class="c">${al.length + k + 1}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("");
+  return `<section class="hoja-asist">
+    <header><h1>Lista de asistencia</h1>
+      <table class="datos"><tr><th>Materia</th><td colspan="3">${esc(MATERIA.nombre)}${MATERIA.clave ? ` (${esc(MATERIA.clave)})` : ""}</td><th>Fecha</th><td>${f}</td></tr>
+      <tr><th>Grupo</th><td>${g ? esc(claveGrupo(+g)) : "Todos"}</td><th>Ciclo</th><td>${esc(CICLO || "")}</td><th>Docente</th><td>${esc(D.yo || "")}</td></tr></table></header>
+    <table class="lista"><colgroup><col style="width:5%"><col style="width:10%"><col style="width:17%"><col style="width:21%"><col style="width:29%"><col style="width:6%"><col></colgroup>
+      <thead><tr><th>No.</th><th>Matrícula</th><th>Apellido paterno</th><th>Apellido materno</th><th>Nombre(s)</th><th>Asist.</th><th>Observaciones</th></tr></thead>
+      <tbody>${filas}${vacias}</tbody></table>
+    <footer><p><b>Asistencias:</b> ${n("A")} &nbsp; <b>Retardos:</b> ${n("R")} &nbsp; <b>Faltas:</b> ${n("F")} &nbsp; <b>Justificadas:</b> ${n("J")} &nbsp; <b>Total:</b> ${al.length}</p>
+      <p class="clave">A = Asistencia · R = Retardo · F = Falta · J = Justificada</p>
+      <div class="firma"><span></span>${esc(D.yo || "Firma del docente")}</div></footer>
+  </section>`;
+}
 function asistencia(v, al) {
   const cx = id => D.conexiones.find(c => c.user_id === id && c.fecha === fechaLista);
   const est = id => (D.asistencia.find(x => x.user_id === id && x.fecha === fechaLista) || {}).estado;
@@ -367,12 +385,11 @@ function asistencia(v, al) {
   v.innerHTML = `<div class="bar no-print"><div><label for="fl">Fecha</label><input type="date" id="fl" value="${fechaLista}"></div>
     <button class="btn btn-ghost sm" id="sugerir">Llenar según conexiones</button><button class="btn btn-ghost sm" id="mes">Descargar mes (CSV)</button><button class="btn btn-ghost sm" onclick="print()">Imprimir</button></div>
   <p class="det no-print" style="margin:0 0 8px">A = asistió · R = retardo · F = faltó · J = justificó. Asistieron ${cuenta("A")}, retardos ${cuenta("R")}, faltas ${cuenta("F")}, justificadas ${cuenta("J")}, sin marcar ${al.length - cuenta("A") - cuenta("R") - cuenta("F") - cuenta("J")}.</p>
-  <div class="solo-imp imp-cab"><b>Lista de asistencia · ${esc(MATERIA.nombre)}</b><span>Grupo ${$("#grupo").value ? esc(claveGrupo(+$("#grupo").value)) : "todos"} · ${new Date(fechaLista + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span><span class="det">A = asistió · R = retardo · F = faltó · J = justificó</span></div>
-  <div class="card wrap lista-as"><table><thead><tr><th>#</th><th>Apellido paterno</th><th>Apellido materno</th><th>Nombre(s)</th><th>Matrícula</th><th>Conexión ese día</th><th>Asistencia</th></tr></thead><tbody>${al.map((a, i) => {
+  <div class="card wrap lista-as no-print"><table><thead><tr><th>#</th><th>Apellido paterno</th><th>Apellido materno</th><th>Nombre(s)</th><th>Matrícula</th><th>Conexión ese día</th><th>Asistencia</th></tr></thead><tbody>${al.map((a, i) => {
     const c = cx(a.id), e = est(a.id);
     return `<tr><td class="det">${i + 1}</td><td>${esc(a.ap_paterno)}</td><td>${esc(a.ap_materno)}</td><td>${esc(a.nombres)}</td><td class="det">${esc(a.matricula || "")}</td><td class="det">${c ? `${hora(c.primera)}–${hora(c.ultima)} · ${c.minutos} min` : "—"}</td>
-      <td class="as" data-as="${a.id}">${["A", "R", "F", "J"].map(x => `<button data-e="${x}" aria-pressed="${e === x}">${x}</button>`).join(" ")}<b class="solo-imp">${e || ""}</b></td></tr>`;
-  }).join("")}</tbody></table></div>`;
+      <td class="as" data-as="${a.id}">${["A", "R", "F", "J"].map(x => `<button data-e="${x}" aria-pressed="${e === x}">${x}</button>`).join(" ")}</td></tr>`;
+  }).join("")}</tbody></table></div>${hojaAsistencia(al, est)}`;
   $("#fl").onchange = async e => { fechaLista = e.target.value; if (navigator.onLine) try { await cargarAsistencia(); } catch (x) {} pintar(); };
   v.querySelectorAll("[data-as] button").forEach(b => b.onclick = () => marcar(b.closest("[data-as]").dataset.as, b.dataset.e));
   $("#sugerir").onclick = async () => {

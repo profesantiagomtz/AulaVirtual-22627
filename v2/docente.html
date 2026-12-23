@@ -151,17 +151,25 @@ a.arch{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellips
   .buscar input{min-width:0;width:100%}.buscar{flex:1}
 }
 @media print{.rail,.seps,.bar,.no-print{display:none!important}.app{display:block}.hoja::before{display:none}body{background:#fff}}
-.solo-imp{display:none}
+.hoja-asist{display:none}
 @media print{
   .demo-aviso,.cabeza,#filtros,.toast{display:none!important}
-  .solo-imp{display:block}.as .solo-imp{display:inline;font-size:10pt;line-height:1}
   .hoja{padding:0!important;margin:0!important;background:none!important}
-  .imp-cab{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:0 0 4px;font-size:10pt}.imp-cab b{font-size:12pt;width:100%}
-  .lista-as{box-shadow:none!important;border:0!important;overflow:visible!important}
-  .lista-as table{font-size:9pt;width:100%;border-collapse:collapse}
-  .lista-as th,.lista-as td{padding:1.15mm 2mm!important;line-height:1.1;border-bottom:1px solid #ccc;white-space:nowrap}
-  .lista-as tr{break-inside:avoid}
-  .lista-as .as button{display:none}
+  .hoja-asist{display:block;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:9.5pt}
+  .hoja-asist h1{font-size:14pt;text-align:center;text-transform:uppercase;letter-spacing:.08em;margin:0 0 3mm;font-weight:700}
+  .hoja-asist table{width:100%;border-collapse:collapse}
+  .hoja-asist .datos{margin-bottom:3mm;font-size:9pt}
+  .hoja-asist .datos th{text-align:left;font-weight:700;padding:1mm 2mm;background:#ececec;border:.6pt solid #000;white-space:nowrap;width:1%}
+  .hoja-asist .datos td{padding:1mm 2mm;border:.6pt solid #000}
+  .hoja-asist .lista{table-layout:fixed}
+  .hoja-asist .lista th{background:#ececec;font-weight:700;font-size:8.5pt;border:.6pt solid #000;padding:1.2mm 1.5mm;text-align:center}
+  .hoja-asist .lista td{border:.6pt solid #000;padding:0 1.5mm;line-height:1.2;height:5.4mm;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .hoja-asist .lista tbody tr:nth-child(even) td{background:#f6f6f6}
+  .hoja-asist .c{text-align:center}.hoja-asist .b{font-weight:700}
+  .hoja-asist tr{break-inside:avoid}
+  .hoja-asist footer{margin-top:2mm;font-size:9pt}.hoja-asist footer p{margin:0 0 1mm}.hoja-asist .clave{color:#333;font-size:8pt}
+  .hoja-asist .firma{width:70mm;margin:9mm 0 0 auto;text-align:center;font-size:9pt}.hoja-asist .firma span{display:block;border-top:.6pt solid #000;margin-bottom:1mm}
+  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @page{size:letter;margin:10mm 12mm}
 .demo-aviso{background:#fff6b8;border:1px solid #e8d77a;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.86rem;color:#5c4700}
