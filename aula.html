@@ -1035,6 +1035,35 @@ body.sim-on .tabs{position:static}
 .tarea-det .tarea-com{margin:0;background:var(--hl);border-radius:6px;padding:6px 10px}
 .tarea-item.bloq{opacity:.75}
 @media (max-width:560px){.tarea-det{padding:0 14px 14px}.tarea-det .btn.sm{width:100%;justify-content:center}}
+
+/* --- Responsive (Profe 22-dic) --- */
+.tabs{display:flex!important}
+.tab{flex:1 1 auto;min-width:0}
+.tab>span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1240px){.tab .t-lg{display:none}.tab{padding:12px 10px;gap:8px;font-size:15px}}
+@media (max-width:860px){.tab{font-size:14px;padding:11px 6px;gap:6px}}
+@media (max-width:560px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .tabs,body.sim-on .tabs{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;margin:0!important;z-index:40;border-radius:14px 14px 0 0;border-bottom:0;
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -4px 16px rgb(26 34 51/.12)}
+  .tab{flex:1 1 0;flex-direction:column;gap:2px;padding:7px 2px;font-size:11px;line-height:1.15;white-space:nowrap;position:relative}
+  .tab svg.i{width:20px;height:20px}
+  .tab .badge{position:absolute;top:2px;right:calc(50% - 22px);margin:0;min-width:16px;height:16px;font-size:10px}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 32px)}
+  .side{gap:8px}
+  .unit-btn{min-width:250px!important;max-width:78vw}
+  .unit-top{white-space:nowrap}
+  .unit-top b{flex:none}
+  /* Boleta como tarjetas */
+  .bol table,.bol tbody,.bol tr,.bol td{display:block;width:100%}
+  .bol thead{display:none}
+  .bol tr{border-top:1px solid var(--line);padding:10px 14px}
+  .bol td{border:0;padding:5px 0;text-align:right!important;white-space:nowrap!important;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline}
+  .bol td:first-child{display:block;text-align:left!important;white-space:normal!important;padding-bottom:6px}
+  .bol td[data-l]::before{content:attr(data-l);text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .bol td[data-l] .det{grid-column:1/-1;text-align:left;white-space:normal;margin-top:0}
+  .bol-wrap{overflow:visible}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1084,7 +1113,7 @@ body.sim-on .tabs{position:static}
   <section class="resume" id="resume" aria-live="polite"></section>
 
   <nav class="tabs" role="tablist" aria-label="Secciones de la materia">
-    <button class="tab" role="tab" data-tab="apuntes"><svg class="i"><use href="#i-book"/></svg>Apuntes y ejercicios</button>
+    <button class="tab" role="tab" data-tab="apuntes"><svg class="i"><use href="#i-book"/></svg><span>Apuntes<span class="t-lg"> y ejercicios</span></span></button>
     <button class="tab" role="tab" data-tab="practicas"><svg class="i"><use href="#i-flask"/></svg>Prácticas</button>
     <button class="tab" role="tab" data-tab="simulador"><svg class="i"><use href="#i-sliders"/></svg>Simulador</button>
     <button class="tab" role="tab" data-tab="boleta"><svg class="i"><use href="#i-check"/></svg>Boleta</button>
@@ -2168,4 +2197,10 @@ if(window.Nube&&Nube.noLeidos())setTimeout(()=>toast(`Tienes ${Nube.noLeidos()} 
  function ajustar(){document.querySelectorAll(SEL).forEach(e=>{const w=e.clientWidth;if(w)e.classList.toggle("angosto",w<430)})}
  function pronto(){clearTimeout(t);t=setTimeout(ajustar,60)}
  new MutationObserver(pronto).observe(document.body,{childList:true,subtree:true});addEventListener("resize",pronto);addEventListener("load",ajustar)})();
+</script>
+
+<script>
+/* Boleta en celular: cada celda lleva el nombre de su columna */
+(function(){function et(){document.querySelectorAll(".bol table").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(h=>h.textContent.trim());t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,i)=>{if(i>0&&hs[i]&&!td.dataset.l)td.dataset.l=hs[i]}))})}
+ new MutationObserver(()=>setTimeout(et,30)).observe(document.body,{childList:true,subtree:true});})();
 </script>

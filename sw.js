@@ -1,5 +1,5 @@
 // Guarda la plataforma en el equipo para que abra sin internet.
-const VERSION = "aula-v20";
+const VERSION = "aula-v21";
 const BASE = ["./", "index.html", "aula.html", "docente.html", "css/base.css",
   "js/config.js", "js/materias/index.js", "js/materia.js", "js/motor.js", "js/materias/cobd.js", "js/nube.js", "js/cola.js", "js/visor.js", "js/sellos.js", "js/sim/sql-wasm.js", "js/sim/simulador.js", "js/sim/sql-wasm.wasm", "manifest.webmanifest", "icono.svg",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"];
